@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaving Certificate Higher Level (LCHL) Maths — Confidence & Mastery Hub</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-accent: #2563eb;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 4rem;
+    }
+
+    /* Header & Readiness Dashboard */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem 2.5rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 680px;
+      margin-top: 0.35rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Dashboard Cards */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 820px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dash-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .dash-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .dash-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0.35rem 0 0.6rem;
+    }
+
+    .dash-big {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .dash-status-text {
+      font-size: 0.85rem;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .traffic-summary {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Filter & Search Bar */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin: -1.35rem auto 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .search-box input, .search-box select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    /* Strand Sections */
+    .strand-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .strand-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      background: #ffffff;
+      transition: background 0.15s;
+    }
+
+    .strand-header:hover {
+      background: #f8fafc;
+    }
+
+    .strand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .strand-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .strand-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .strand-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .strand-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .strand-meter {
+      text-align: right;
+      min-width: 120px;
+    }
+
+    .strand-pct {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .mini-track {
+      width: 120px;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.3s ease;
+    }
+
+    .chevron {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+
+    .strand-card.collapsed .strand-body {
+      display: none;
+    }
+
+    .strand-card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .strand-body {
+      padding: 1.5rem;
+    }
+
+    .strand-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .strand-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-heading {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Topic Checklist Items */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .topic-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: #ffffff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .topic-item.status-green {
+      border-left: 4px solid var(--green);
+      background: #f0fdf4;
+    }
+
+    .topic-item.status-amber {
+      border-left: 4px solid var(--amber);
+      background: #fffbeb;
+    }
+
+    .topic-item.status-red {
+      border-left: 4px solid var(--red);
+      background: #fef2f2;
+    }
+
+    .topic-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .topic-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .topic-detail {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .paper-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* Traffic Light Buttons */
+    .traffic-group {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .tl-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 0.32rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.12s;
+    }
+
+    .tl-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .tl-btn.active-red {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .tl-btn.active-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .tl-btn.active-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    /* Confidence Booster Quiz Card */
+    .quiz-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quiz-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .quiz-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .quiz-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .quiz-question {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      background: #fff;
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s;
+      color: var(--text);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary-accent);
+      background: var(--primary-light);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #7f1d1d;
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary-small {
+      background: var(--primary-accent);
+      color: #fff;
+      border: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary-small:hover {
+      background: var(--primary);
+    }
+
+    .hint-box, .solution-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .hint-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #713f12;
+    }
+
+    .solution-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .solution-box.visible, .hint-box.visible {
+      display: block;
+    }
+
+    /* Exam Formula & Strategy Footer Box */
+    .exam-tip-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary-accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-top: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .exam-tip-banner h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    .exam-tip-banner ul {
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .exam-tip-banner li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Celebration Banner */
+    .celebration {
+      display: none;
+      background: linear-gradient(135deg, #15803d, #166534);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .celebration.show {
+      display: block;
+    }
+
+    .math {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <span class="badge">Irish Leaving Certificate • Higher Level</span>
+        <h1 id="page-title">LCHL Mathematics — Exam Confidence & Mastery Hub</h1>
+        <p class="subtitle" id="page-subtitle">
+          Track every syllabus learning outcome across all 5 strands, test yourself with Paper 1 & Paper 2 confidence boosters, and walk into June knowing you are ready.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="expandAll(true)">Expand All</button>
+        <button class="btn-ghost" onclick="expandAll(false)">Collapse All</button>
+        <button class="btn-ghost" onclick="resetProgress()">Reset Progress</button>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <div class="dash-label">Overall Exam Readiness</div>
+        <div class="dash-value-row">
+          <span class="dash-big" id="overall-pct">0%</span>
+          <span class="dash-status-text" id="readiness-msg">Let's build momentum!</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-bar"></div>
+        </div>
+        <div class="traffic-summary">
+          <span class="pill-stat"><span class="dot" style="background:#4ade80;"></span> <span id="count-green">0</span> Confident</span>
+          <span class="pill-stat"><span class="dot" style="background:#fbbf24;"></span> <span id="count-amber">0</span> Revising</span>
+          <span class="pill-stat"><span class="dot" style="background:#f87171;"></span> <span id="count-red">0</span> Focus Needed</span>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-label">Syllabus Topics Mastered</div>
+        <div class="dash-value-row">
+          <span class="dash-big" id="topics-mastered">0 / 30</span>
+        </div>
+        <p style="font-size:0.82rem; color:#cbd5e1;">
+          Green = 100% credit, Amber = 50% credit towards readiness.
+        </p>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-label">Confidence Boosters Solved</div>
+        <div class="dash-value-row">
+          <span class="dash-big" id="quizzes-solved">0 / 15</span>
+        </div>
+        <p style="font-size:0.82rem; color:#cbd5e1;">
+          Quick exam-style checks with step-by-step hints.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Filter & Search Controls -->
+  <div class="controls-bar">
+    <div class="filter-tabs" id="paper-filters">
+      <button class="tab-btn active" data-filter="all" onclick="setPaperFilter('all', this)">All Strands (5)</button>
+      <button class="tab-btn" data-filter="P1" onclick="setPaperFilter('P1', this)">Paper 1 Focus</button>
+      <button class="tab-btn" data-filter="P2" onclick="setPaperFilter('P2', this)">Paper 2 Focus</button>
+    </div>
+
+    <div class="search-box">
+      <select id="status-filter" onchange="renderStrands()">
+        <option value="all">All Confidence Levels</option>
+        <option value="unrated">Not Rated Yet</option>
+        <option value="red">Red — Focus Needed</option>
+        <option value="amber">Amber — Revising</option>
+        <option value="green">Green — Confident</option>
+      </select>
+      <input type="text" id="search-input" placeholder="Search topic (e.g. Induction, Trig)..." oninput="renderStrands()" />
+    </div>
+  </div>
+
+  <!-- 100% Readiness Celebration Banner -->
+  <div class="celebration" id="celebration-banner">
+    <h2 style="font-size:1.25rem; margin-bottom:0.25rem;">🎉 You have completed the entire LCHL Mathematics syllabus!</h2>
+    <p style="font-size:0.94rem; opacity:0.95;">
+      Every single topic across Strands 1–5 is marked Confident and all Confidence Boosters are solved. Trust your preparation, show every step for attempt marks, and go ace both papers!
+    </p>
+  </div>
+
+  <!-- Strands Container -->
+  <div id="strands-container"></div>
+
+  <!-- SEC Exam Strategy Reminder -->
+  <div class="exam-tip-banner">
+    <h3>SEC Exam Day Confidence Checklist (H1–H4 Strategy)</h3>
+    <ul>
+      <li><strong>Always write down a relevant formula or first step:</strong> In the SEC marking scheme, Low Partial Credit (usually 3–4/10 marks) is awarded simply for substituting into the correct <em>Formulae and Tables</em> equation or drawing a labelled diagram.</li>
+      <li><strong>Check Paper 1 vs Paper 2 balance:</strong> Paper 1 tests Algebra, Functions, Calculus, Number & Financial Maths. Paper 2 tests Probability, Statistics, Geometry, Trigonometry & Coordinate Geometry.</li>
+      <li><strong>Turn Red topics into Amber first:</strong> You don't need perfection overnight—moving a topic from Red to Amber by doing 2 past-paper Section A questions builds immediate exam momentum.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+  /**
+   * ============================================================================
+   * SYLLABUS DATA CONFIGURATION (Easy to duplicate/edit for LCOL or JC Maths!)
+   * ============================================================================
+   */
+  const COURSE_CONFIG = {
+    storageKey: "lchl_maths_confidence_v1",
+    strands: [
+      {
+        id: "strand-1",
+        number: "1",
+        title: "Statistics and Probability",
+        paper: "P2",
+        subtitle: "Mainly Paper 2 • Counting, Distributions, Hypothesis Testing & Correlation",
+        topics: [
+          { id: "s1-t1", name: "Fundamental Principle of Counting, Permutations & Combinations", detail: "nPr, nCr, arrangements with restrictions, selection problems", paper: "P2" },
+          { id: "s1-t2", name: "Probability Rules, Conditional Probability & Independence", detail: "P(A ∪ B), P(A|B), tree diagrams, Venn diagrams, mutually exclusive events", paper: "P2" },
+          { id: "s1-t3", name: "Bernoulli Trials, Binomial & Normal Distributions", detail: "Expected value E(X), z-scores, Empirical Rule, reading Normal tables", paper: "P2" },
+          { id: "s1-t4", name: "Data Representation, Spread & Correlation", detail: "Histograms, box plots, standard deviation, interquartile range, correlation coefficient r, line of best fit", paper: "P2" },
+          { id: "s1-t5", name: "Sampling, Confidence Intervals & Hypothesis Testing", detail: "95% confidence intervals for proportions & means, p-values, H0 vs H1 at 5% significance", paper: "P2" }
+        ],
+        quizzes: [
+          {
+            id: "q1-1",
+            question: "A fair coin is tossed 5 times. What is the probability of getting exactly 3 heads?",
+            options: ["5/16", "3/5", "1/2", "10/16"],
+            answer: 0,
+            hint: "Use Bernoulli trials: C(5, 3) × (1/2)³ × (1/2)².",
+            solution: "C(5, 3) = 10. Multiply by (0.5)⁵ = 1/32. So 10/32 = 5/16."
+          },
+          {
+            id: "q1-2",
+            question: "In a sample of n = 400 voters, 240 support a proposal. What is the margin of error (1/√n) for a 95% confidence interval?",
+            options: ["± 0.05 (5%)", "± 0.025 (2.5%)", "± 0.0025 (0.25%)", "± 0.10 (10%)"],
+            answer: 0,
+            hint: "At LCHL, the quick margin of error approximation is 1 / √n.",
+            solution: "1 / √400 = 1 / 20 = 0.05, or ±5%."
+          },
+          {
+            id: "q1-3",
+            question: "If P(A) = 0.4, P(B) = 0.5, and A and B are independent events, what is P(A ∪ B)?",
+            options: ["0.70", "0.90", "0.20", "0.75"],
+            answer: 0,
+            hint: "First find P(A ∩ B) = P(A) × P(B), then use P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+            solution: "P(A ∩ B) = 0.4 × 0.5 = 0.20. Then P(A ∪ B) = 0.4 + 0.5 − 0.20 = 0.70."
+          }
+        ]
+      },
+      {
+        id: "strand-2",
+        number: "2",
+        title: "Geometry and Trigonometry",
+        paper: "P2",
+        subtitle: "Mainly Paper 2 • Synthetic Geometry, Coordinate Line & Circle, Trig Identities",
+        topics: [
+          { id: "s2-t1", name: "Synthetic Geometry Theorems, Enlargements & Constructions", detail: "Theorems 11, 12, 13 (formal proofs), circumcentre, incentre, centroid, orthocentre", paper: "P2" },
+          { id: "s2-t2", name: "Coordinate Geometry of the Line", detail: "Distance, midpoint, slope, perpendicular distance from point to line, angle between two lines, area of triangle", paper: "P2" },
+          { id: "s2-t3", name: "Coordinate Geometry of the Circle", detail: "(x − h)² + (y − k)² = r², x² + y² + 2gx + 2fy + c = 0, tangents, touching circles", paper: "P2" },
+          { id: "s2-t4", name: "Trigonometry: Radian Measure, Arc Length, Sector Area & Graphs", detail: "l = rθ, A = ½r²θ, period & range of a + b sin(cx), unit circle & CAST rule", paper: "P2" },
+          { id: "s2-t5", name: "Sine Rule, Cosine Rule & 3D Trigonometry", detail: "Area = ½ab sin C, solving non-right-angled triangles, angles of elevation/depression in 3D", paper: "P2" },
+          { id: "s2-t6", name: "Trigonometric Identities & Solving Trig Equations", detail: "Compound angles, double angles, cos²A + sin²A = 1, general solutions on [0, 2π]", paper: "P2" }
+        ],
+        quizzes: [
+          {
+            id: "q2-1",
+            question: "What is the radius of the circle with equation x² + y² − 6x + 8y − 11 = 0?",
+            options: ["6", "√11", "36", "5"],
+            answer: 0,
+            hint: "Compare with x² + y² + 2gx + 2fy + c = 0, so g = −3, f = 4, c = −11. Use r = √(g² + f² − c).",
+            solution: "r = √((−3)² + 4² − (−11)) = √(9 + 16 + 11) = √36 = 6."
+          },
+          {
+            id: "q2-2",
+            question: "What is the period of the function f(x) = 4 − 3 cos(2x)?",
+            options: ["π", "2π", "4π", "3"],
+            answer: 0,
+            hint: "For a function a + b cos(cx), the period is 2π / c.",
+            solution: "Here c = 2, so the period is 2π / 2 = π."
+          },
+          {
+            id: "q2-3",
+            question: "A sector of a circle of radius 6 cm has an arc length of 9 cm. What is the area of the sector?",
+            options: ["27 cm²", "54 cm²", "13.5 cm²", "18 cm²"],
+            answer: 0,
+            hint: "Find θ in radians using l = rθ, then substitute into A = ½r²θ (or A = ½rl).",
+            solution: "θ = 9/6 = 1.5 rad. Area = ½(6)²(1.5) = 18 × 1.5 = 27 cm²."
+          }
+        ]
+      },
+      {
+        id: "strand-3",
+        number: "3",
+        title: "Number",
+        paper: "P1",
+        subtitle: "Mainly Paper 1 • Complex Numbers, Sequences & Series, Financial Maths & Induction",
+        topics: [
+          { id: "s3-t1", name: "Number Systems, Indices, Surds & Logarithms", detail: "ℕ, ℤ, ℚ, ℝ, ℂ, laws of logs & indices, solving exponential and log equations", paper: "P1" },
+          { id: "s3-t2", name: "Complex Numbers: Argand Diagram, Modulus & Conjugates", detail: "z = a + bi, |z| = √(a² + b²), division by conjugate, Conjugate Root Theorem", paper: "P1" },
+          { id: "s3-t3", name: "Polar Form & De Moivre's Theorem", detail: "z = r(cos θ + i sin θ), powers [r(cos θ + i sin θ)]ⁿ, finding roots of complex numbers", paper: "P1" },
+          { id: "s3-t4", name: "Arithmetic & Geometric Sequences and Series", detail: "Tn and Sn formulas, sum to infinity S∞ = a/(1 − r) for |r| < 1, recurring decimals", paper: "P1" },
+          { id: "s3-t5", name: "Financial Mathematics: Compound Interest, Savings & Amortisation", detail: "F = P(1 + i)ᵗ, AER, present value of future payments, mortgage amortisation formula", paper: "P1" },
+          { id: "s3-t6", name: "Proof by Mathematical Induction", detail: "Divisibility proofs, series summation proofs, and inequality proofs for n ∈ ℕ", paper: "P1" }
+        ],
+        quizzes: [
+          {
+            id: "q3-1",
+            question: "Express z = −1 + √3 i in polar form r(cos θ + i sin θ), where 0 ≤ θ < 2π.",
+            options: ["2(cos 2π/3 + i sin 2π/3)", "2(cos π/3 + i sin π/3)", "2(cos 4π/3 + i sin 4π/3)", "4(cos 2π/3 + i sin 2π/3)"],
+            answer: 0,
+            hint: "Find r = √((−1)² + (√3)²). Note that (−1, √3) lies in the 2nd quadrant.",
+            solution: "r = √(1 + 3) = 2. Reference angle α = tan⁻¹(√3) = π/3. In Quadrant 2, θ = π − π/3 = 2π/3."
+          },
+          {
+            id: "q3-2",
+            question: "Find the sum to infinity of the geometric series 12 + 4 + 4/3 + 4/9 + ...",
+            options: ["18", "16", "36", "24"],
+            answer: 0,
+            hint: "Identify a = 12 and common ratio r = 4/12 = 1/3, then use S∞ = a / (1 − r).",
+            solution: "S∞ = 12 / (1 − 1/3) = 12 / (2/3) = 18."
+          },
+          {
+            id: "q3-3",
+            question: "Solve for x: log₂(x) + log₂(x − 2) = 3 (for x > 2).",
+            options: ["x = 4", "x = 5", "x = 8", "x = 3"],
+            answer: 0,
+            hint: "Combine logs using log(A) + log(B) = log(AB), then convert to exponential form 2³ = x(x − 2).",
+            solution: "x(x − 2) = 8 ⇒ x² − 2x − 8 = 0 ⇒ (x − 4)(x + 2) = 0. Since x > 2, x = 4."
+          }
+        ]
+      },
+      {
+        id: "strand-4",
+        number: "4",
+        title: "Algebra",
+        paper: "P1",
+        subtitle: "Mainly Paper 1 • Expressions, Quadratics, Polynomials, Simultaneous Equations & Inequalities",
+        topics: [
+          { id: "s4-t1", name: "Algebraic Manipulation, Factorising & Algebraic Fractions", detail: "Difference of two squares, sum/difference of cubes, simplifying rational expressions", paper: "P1" },
+          { id: "s4-t2", name: "Quadratics: Completing the Square, Discriminant & Roots", detail: "b² − 4ac nature of roots, vertex form a(x − h)² + k, forming quadratics from α and β", paper: "P1" },
+          { id: "s4-t3", name: "Cubic Equations & the Factor Theorem", detail: "Finding a root by trial, polynomial long division / array method, solving cubics", paper: "P1" },
+          { id: "s4-t4", name: "Simultaneous Equations (2 Linear, 3 Linear, and Linear + Non-Linear)", detail: "Elimination/substitution for 3 unknowns (x, y, z), line intersecting a circle/curve", paper: "P1" },
+          { id: "s4-t5", name: "Inequalities: Quadratic, Rational & Modulus Inequalities", detail: "Squaring both sides for |ax + b| < c, multiplying by denominator squared (x − a)² > 0", paper: "P1" }
+        ],
+        quizzes: [
+          {
+            id: "q4-1",
+            question: "For what values of k does the quadratic equation x² + kx + 9 = 0 have two distinct real roots?",
+            options: ["k < −6 or k > 6", "−6 < k < 6", "k > 6 only", "k = ±6"],
+            answer: 0,
+            hint: "Two distinct real roots require the discriminant b² − 4ac > 0.",
+            solution: "k² − 4(1)(9) > 0 ⇒ k² − 36 > 0 ⇒ k < −6 or k > 6."
+          },
+          {
+            id: "q4-2",
+            question: "When solving (2x − 1)/(x + 3) ≤ 1 algebraically, what should you multiply both sides by to avoid sign errors?",
+            options: ["(x + 3)²", "(x + 3)", "(2x − 1)", "−1"],
+            answer: 0,
+            hint: "Because (x + 3) could be negative, multiplying by it directly risks flipping the inequality sign.",
+            solution: "Multiply both sides by (x + 3)² (where x ≠ −3), which is guaranteed positive."
+          },
+          {
+            id: "q4-3",
+            question: "If (x − 2) is a factor of f(x) = x³ − 4x² + kx + 6, find the value of k.",
+            options: ["k = 1", "k = −1", "k = 7", "k = 5"],
+            answer: 0,
+            hint: "By the Factor Theorem, if (x − 2) is a factor, then f(2) = 0.",
+            solution: "f(2) = 2³ − 4(2)² + 2k + 6 = 8 − 16 + 2k + 6 = 2k − 2 = 0 ⇒ k = 1."
+          }
+        ]
+      },
+      {
+        id: "strand-5",
+        number: "5",
+        title: "Functions and Calculus",
+        paper: "P1",
+        subtitle: "Mainly Paper 1 • Functions, Limits, Differentiation, Optimisation & Integration",
+        topics: [
+          { id: "s5-t1", name: "Functions: Domain, Range, Injective/Surjective/Bijective & Inverses", detail: "f(g(x)) composite functions, finding f⁻¹(x), vertical & horizontal line tests", paper: "P1" },
+          { id: "s5-t2", name: "Differentiation from First Principles & Standard Rules", detail: "lim(h→0) [f(x+h)−f(x)]/h, Power, Product, Quotient, and Chain Rules", paper: "P1" },
+          { id: "s5-t3", name: "Differentiating Trig, Exponential & Logarithmic Functions", detail: "d/dx(sin x), d/dx(cos x), d/dx(eᵏˣ), d/dx(ln x) combined with Chain Rule", paper: "P1" },
+          { id: "s5-t4", name: "Applications of Differentiation: Tangents, Turning Points & Rates of Change", detail: "dy/dx = 0 for local max/min, d²y/dx² test, inflection points, related rates of change", paper: "P1" },
+          { id: "s5-t5", name: "Indefinite & Definite Integration", detail: "Reverse power rule, integrating eᵏˣ, sin(kx), cos(kx), finding constant c", paper: "P1" },
+          { id: "s5-t6", name: "Applications of Integration: Area Under/Between Curves & Average Value", detail: "∫[a to b] f(x) dx, area between two curves, average value formula 1/(b−a) ∫[a to b] f(x) dx", paper: "P1" }
+        ],
+        quizzes: [
+          {
+            id: "q5-1",
+            question: "Differentiate y = e^(3x) · sin(2x) with respect to x.",
+            options: ["e^(3x)[3 sin(2x) + 2 cos(2x)]", "6e^(3x) cos(2x)", "e^(3x)[3 sin(2x) − 2 cos(2x)]", "3e^(3x) sin(2x) + cos(2x)"],
+            answer: 0,
+            hint: "Use the Product Rule: u·dv/dx + v·du/dx, applying the Chain Rule to each part.",
+            solution: "u = e^(3x) ⇒ u' = 3e^(3x). v = sin(2x) ⇒ v' = 2cos(2x). Factoring out e^(3x) gives e^(3x)[3 sin(2x) + 2 cos(2x)]."
+          },
+          {
+            id: "q5-2",
+            question: "Find the average value of f(x) = 3x² over the interval [1, 3].",
+            options: ["13", "26", "9", "27"],
+            answer: 0,
+            hint: "Average value = 1/(b − a) ∫[1 to 3] 3x² dx.",
+            solution: "∫ 3x² dx = x³. Evaluated from 1 to 3: 3³ − 1³ = 27 − 1 = 26. Divide by (3 − 1) = 2 to get 13."
+          },
+          {
+            id: "q5-3",
+            question: "At a point of inflection on a curve y = f(x), which statement is always true?",
+            options: ["f''(x) = 0 and f''(x) changes sign", "f'(x) = 0 always", "f''(x) > 0", "f(x) = 0"],
+            answer: 0,
+            hint: "An inflection point is where concavity changes from concave up to concave down (or vice versa).",
+            solution: "Concavity changes sign where the second derivative f''(x) = 0 and changes sign across that x-value."
+          }
+        ]
+      }
+    ]
+  };
+
+  /**
+   * ============================================================================
+   * STATE MANAGEMENT (Saved automatically in browser localStorage)
+   * ============================================================================
+   */
+  let state = {
+    ratings: {},       // { "s1-t1": "green" | "amber" | "red" }
+    quizIndex: {},     // { "strand-1": 0 }
+    quizSolved: {},    // { "q1-1": true }
+    collapsed: {}      // { "strand-1": false }
+  };
+
+  let activePaperFilter = "all";
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(COURSE_CONFIG.storageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+      }
+    } catch (e) {
+      console.warn("Could not load saved state:", e);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(COURSE_CONFIG.storageKey, JSON.stringify(state));
+    } catch (e) {
+      console.warn("Could not save state:", e);
+    }
+  }
+
+  /**
+   * ============================================================================
+   * INTERACTIONS
+   * ============================================================================
+   */
+  function setTopicRating(topicId, rating) {
+    if (state.ratings[topicId] === rating) {
+      delete state.ratings[topicId]; // toggle off if clicked again
+    } else {
+      state.ratings[topicId] = rating;
+    }
+    saveState();
+    renderStrands();
+    updateDashboard();
+  }
+
+  function toggleStrand(strandId) {
+    state.collapsed[strandId] = !state.collapsed[strandId];
+    saveState();
+    renderStrands();
+  }
+
+  function expandAll(expand) {
+    COURSE_CONFIG.strands.forEach(s => {
+      state.collapsed[s.id] = !expand;
+    });
+    saveState();
+    renderStrands();
+  }
+
+  function setPaperFilter(filter, btn) {
+    activePaperFilter = filter;
+    document.querySelectorAll("#paper-filters .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderStrands();
+  }
+
+  function selectQuizOption(strandId, quizId, optionIdx, correctIdx) {
+    const container = document.getElementById(`quiz-panel-${strandId}`);
+    const buttons = container.querySelectorAll(".quiz-opt");
+    buttons.forEach((btn, idx) => {
+      btn.classList.remove("wrong", "correct");
+      if (idx === optionIdx) {
+        btn.classList.add(optionIdx === correctIdx ? "correct" : "wrong");
+      }
+      if (idx === correctIdx && optionIdx !== correctIdx) {
+        // Keep subtle until they get it or check solution
+      }
+    });
+
+    if (optionIdx === correctIdx) {
+      state.quizSolved[quizId] = true;
+      saveState();
+      updateDashboard();
+      const sol = document.getElementById(`sol-${strandId}`);
+      if (sol) sol.classList.add("visible");
+    }
+  }
+
+  function toggleHint(strandId) {
+    const hint = document.getElementById(`hint-${strandId}`);
+    if (hint) hint.classList.toggle("visible");
+  }
+
+  function toggleSolution(strandId) {
+    const sol = document.getElementById(`sol-${strandId}`);
+    if (sol) sol.classList.toggle("visible");
+  }
+
+  function nextQuiz(strandId, total) {
+    const current = state.quizIndex[strandId] || 0;
+    state.quizIndex[strandId] = (current + 1) % total;
+    saveState();
+    renderStrands();
+  }
+
+  function resetProgress() {
+    if (!confirm("Reset all traffic-light confidence ratings and quiz progress?")) return;
+    state = { ratings: {}, quizIndex: {}, quizSolved: {}, collapsed: {} };
+    saveState();
+    renderStrands();
+    updateDashboard();
+  }
+
+  /**
+   * ============================================================================
+   * DASHBOARD & RENDERING
+   * ============================================================================
+   */
+  function updateDashboard() {
+    let totalTopics = 0;
+    let greenCount = 0;
+    let amberCount = 0;
+    let redCount = 0;
+    let totalQuizzes = 0;
+    let solvedQuizzes = 0;
+
+    COURSE_CONFIG.strands.forEach(strand => {
+      strand.topics.forEach(t => {
+        totalTopics++;
+        const r = state.ratings[t.id];
+        if (r === "green") greenCount++;
+        else if (r === "amber") amberCount++;
+        else if (r === "red") redCount++;
+      });
+      strand.quizzes.forEach(q => {
+        totalQuizzes++;
+        if (state.quizSolved[q.id]) solvedQuizzes++;
+      });
+    });
+
+    // Weighted confidence: Green = 1.0, Amber = 0.5, Red = 0.15 (started), plus quiz bonus
+    const topicScore = (greenCount * 1.0 + amberCount * 0.5 + redCount * 0.1) / totalTopics;
+    const quizScore = solvedQuizzes / totalQuizzes;
+    const readiness = Math.round((topicScore * 0.85 + quizScore * 0.15) * 100);
+
+    document.getElementById("overall-pct").textContent = `${readiness}%`;
+    document.getElementById("overall-bar").style.width = `${readiness}%`;
+    document.getElementById("count-green").textContent = greenCount;
+    document.getElementById("count-amber").textContent = amberCount;
+    document.getElementById("count-red").textContent = redCount;
+    document.getElementById("topics-mastered").textContent = `${greenCount} / ${totalTopics}`;
+    document.getElementById("quizzes-solved").textContent = `${solvedQuizzes} / ${totalQuizzes}`;
+
+    const msgEl = document.getElementById("readiness-msg");
+    if (readiness === 0) msgEl.textContent = "Rate your first topic below to start!";
+    else if (readiness < 30) msgEl.textContent = "Great start — keep building momentum!";
+    else if (readiness < 60) msgEl.textContent = "Solid foundation forming!";
+    else if (readiness < 90) msgEl.textContent = "Strong exam readiness — polish those Ambers!";
+    else if (readiness < 100) msgEl.textContent = "Almost at 100% mastery!";
+    else msgEl.textContent = "Exam Ready — H1 Mindset Unlocked!";
+
+    const celeb = document.getElementById("celebration-banner");
+    if (greenCount === totalTopics && solvedQuizzes === totalQuizzes) {
+      celeb.classList.add("show");
+    } else {
+      celeb.classList.remove("show");
+    }
+  }
+
+  function renderStrands() {
+    const container = document.getElementById("strands-container");
+    const statusFilter = document.getElementById("status-filter").value;
+    const searchQuery = document.getElementById("search-input").value.trim().toLowerCase();
+
+    container.innerHTML = "";
+
+    COURSE_CONFIG.strands.forEach(strand => {
+      if (activePaperFilter !== "all" && strand.paper !== activePaperFilter) {
+        return;
+      }
+
+      // Filter topics within strand
+      const filteredTopics = strand.topics.filter(t => {
+        const rating = state.ratings[t.id] || "unrated";
+        const matchesStatus = statusFilter === "all" || rating === statusFilter;
+        const matchesSearch =
+          !searchQuery ||
+          t.name.toLowerCase().includes(searchQuery) ||
+          t.detail.toLowerCase().includes(searchQuery) ||
+          strand.title.toLowerCase().includes(searchQuery);
+        return matchesStatus && matchesSearch;
+      });
+
+      if (filteredTopics.length === 0 && (statusFilter !== "all" || searchQuery)) {
+        return;
+      }
+
+      // Strand progress calculation
+      const strandGreen = strand.topics.filter(t => state.ratings[t.id] === "green").length;
+      const strandAmber = strand.topics.filter(t => state.ratings[t.id] === "amber").length;
+      const strandPct = Math.round(((strandGreen + strandAmber * 0.5) / strand.topics.length) * 100);
+
+      const isCollapsed = !!state.collapsed[strand.id];
+      const qIdx = state.quizIndex[strand.id] || 0;
+      const currentQuiz = strand.quizzes[qIdx];
+      const isQuizSolved = !!state.quizSolved[currentQuiz.id];
+
+      const card = document.createElement("section");
+      card.className = `strand-card ${isCollapsed ? "collapsed" : ""}`;
+
+      card.innerHTML = `
+        <div class="strand-header" onclick="toggleStrand('${strand.id}')">
+          <div class="strand-title-wrap">
+            <div class="strand-num">${strand.number}</div>
+            <div>
+              <div class="strand-title">Strand ${strand.number}: ${strand.title}</div>
+              <div class="strand-meta">${strand.subtitle}</div>
+            </div>
+          </div>
+          <div class="strand-right">
+            <div class="strand-meter">
+              <div class="strand-pct">${strandPct}% Ready (${strandGreen}/${strand.topics.length} Green)</div>
+              <div class="mini-track">
+                <div class="mini-fill" style="width: ${strandPct}%"></div>
+              </div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+
+        <div class="strand-body">
+          <div class="strand-grid">
+            <div>
+              <div class="sub-heading">
+                <span>Syllabus Learning Outcomes & Self-Check</span>
+                <span>Rate Confidence</span>
+              </div>
+              <div class="topic-list">
+                ${filteredTopics.map(t => {
+                  const r = state.ratings[t.id] || "";
+                  return `
+                    <div class="topic-item ${r ? "status-" + r : ""}">
+                      <div class="topic-info">
+                        <div class="topic-name">
+                          ${t.name}
+                          <span class="paper-tag">${t.paper}</span>
+                        </div>
+                        <div class="topic-detail">${t.detail}</div>
+                      </div>
+                      <div class="traffic-group">
+                        <button class="tl-btn ${r === "red" ? "active-red" : ""}" onclick="setTopicRating('${t.id}', 'red')" title="Need revision">Red</button>
+                        <button class="tl-btn ${r === "amber" ? "active-amber" : ""}" onclick="setTopicRating('${t.id}', 'amber')" title="Getting there">Amber</button>
+                        <button class="tl-btn ${r === "green" ? "active-green" : ""}" onclick="setTopicRating('${t.id}', 'green')" title="Exam confident">Green</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="quiz-panel" id="quiz-panel-${strand.id}">
+              <div>
+                <div class="quiz-header-row">
+                  <span class="quiz-badge">Confidence Booster ${isQuizSolved ? "✓ Solved" : ""}</span>
+                  <span class="quiz-counter">Question ${qIdx + 1} of ${strand.quizzes.length}</span>
+                </div>
+                <div class="quiz-question">${currentQuiz.question}</div>
+                <div class="quiz-options">
+                  ${currentQuiz.options.map((opt, idx) => `
+                    <button class="quiz-opt ${isQuizSolved && idx === currentQuiz.answer ? "correct" : ""}"
+                      onclick="selectQuizOption('${strand.id}', '${currentQuiz.id}', ${idx}, ${currentQuiz.answer})">
+                      ${String.fromCharCode(65 + idx)}. ${opt}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div>
+                <div class="quiz-controls">
+                  <div style="display:flex; gap:0.4rem;">
+                    <button class="btn-small" onclick="toggleHint('${strand.id}')">💡 Hint</button>
+                    <button class="btn-small" onclick="toggleSolution('${strand.id}')">📝 Steps</button>
+                  </div>
+                  <button class="btn-primary-small" onclick="nextQuiz('${strand.id}', ${strand.quizzes.length})">Next Question →</button>
+                </div>
+
+                <div class="hint-box" id="hint-${strand.id}">
+                  <strong>Hint:</strong> ${currentQuiz.hint}
+                </div>
+                <div class="solution-box ${isQuizSolved ? "visible" : ""}" id="sol-${strand.id}">
+                  <strong>Step-by-Step Check:</strong> ${currentQuiz.solution}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+  }
+
+  // Initialize on load
+  loadState();
+  renderStrands();
+  updateDashboard();
+</script>
+</body>
+</html>
