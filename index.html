@@ -105,6 +105,127 @@
             color: #FFFFFF;
             box-shadow: 0 2px 6px rgba(0, 38, 153, 0.28);
         }
+        .top-switch-btn.active-gold {
+            background: var(--gold-dark);
+            color: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.32);
+        }
+
+        /* Non-Tables Formulae Cards & Native Math Layout */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 0.95rem;
+            margin-top: 0.85rem;
+        }
+        @media (max-width: 480px) {
+            .formula-grid { grid-template-columns: 1fr; }
+        }
+        .non-table-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-top: 4px solid var(--gold);
+            border-radius: 0.85rem;
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.7rem;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .non-table-card.memorised {
+            border-top-color: #10B981;
+            background: #FAFFFD;
+        }
+        .math-display-box {
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 0.65rem;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--royal-deep);
+            overflow-x: auto;
+            line-height: 1.65;
+        }
+        .math-hidden-blur {
+            filter: blur(7px);
+            user-select: none;
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+        .math-hidden-blur.revealed {
+            filter: none;
+            user-select: auto;
+        }
+        .m-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.18em;
+            line-height: 1.15;
+            font-size: 0.88em;
+        }
+        .m-frac > span:first-child {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.22em 2px;
+        }
+        .m-frac > span:last-child {
+            padding: 2px 0.22em 0;
+        }
+        .m-sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+            margin: 0 0.1em;
+        }
+        .m-sqrt-rad {
+            font-weight: 800;
+            padding-right: 1px;
+        }
+        .m-sqrt-body {
+            border-top: 1.5px solid currentColor;
+            padding: 1px 0.2em 0;
+        }
+        .m-bar {
+            display: inline-block;
+            border-top: 1.5px solid currentColor;
+            line-height: 1.05;
+            padding-top: 1px;
+        }
+        .m-lim {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1.05;
+            margin-right: 0.22em;
+        }
+        .m-lim-sub {
+            font-size: 0.72em;
+            font-weight: 700;
+        }
+        .m-int {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin-right: 0.15em;
+        }
+        .m-int-sym {
+            font-size: 1.45em;
+            line-height: 1;
+            font-weight: 400;
+        }
+        .m-int-lims {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.68em;
+            line-height: 1.05;
+            margin-left: 1px;
+            height: 1.75em;
+        }
 
         /* Main Workspace Grid */
         .app-shell {
@@ -502,6 +623,7 @@
     <div class="top-switch-group">
         <button id="view-btn-curriculum" class="top-switch-btn active" onclick="switchTopView('curriculum')">1. Curriculum Units &amp; Topic Recaps (22 Units)</button>
         <button id="view-btn-sec" class="top-switch-btn" onclick="switchTopView('sec')">2. Full SEC Past Papers Archive (2025&ndash;2021)</button>
+        <button id="view-btn-nontables" class="top-switch-btn" onclick="switchTopView('nontables')">3. Formulae Not in Log Tables <span class="badge badge-gold-solid" style="margin-left:0.3rem; font-size:0.65rem;">Must Memorise</span></button>
     </div>
     <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
         <a href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-royal" style="text-decoration:none;">Official SEC Archive (examinations.ie) &#8599;</a>
@@ -527,6 +649,9 @@
 
 <!-- VIEW 2: FULL SEC PAST PAPERS ARCHIVE (2025–2021) -->
 <div id="sec-papers-shell" class="sec-archive-shell hidden"></div>
+
+<!-- VIEW 3: FORMULAE NOT IN THE LOG TABLES -->
+<div id="nontables-shell" class="sec-archive-shell hidden"></div>
 
 <!-- CONFIRMATION MODAL -->
 <div id="confirm-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeConfirmModal()">
@@ -1744,10 +1869,202 @@ function buildFullSecArchive() {
 const SEC_PAST_PAPERS = buildFullSecArchive();
 
 /* ============================================================================
+   4B. ESSENTIAL LCHL FORMULAE NOT IN THE OFFICIAL SEC LOG TABLES
+   ============================================================================ */
+function mFrac(num, den) {
+    return `<span class="m-frac"><span>${num}</span><span>${den}</span></span>`;
+}
+function mSqrt(expr) {
+    return `<span class="m-sqrt"><span class="m-sqrt-rad">&radic;</span><span class="m-sqrt-body">${expr}</span></span>`;
+}
+function mInt(lower, upper) {
+    return `<span class="m-int"><span class="m-int-sym">&int;</span><span class="m-int-lims"><span>${upper}</span><span>${lower}</span></span></span>`;
+}
+
+const NON_TABLE_FORMULAE = [
+    // PAPER 1
+    {
+        id: "nt-alg-quad", paper: "Paper 1", topic: "Algebra", unitId: "u2",
+        title: "Forming a Quadratic Equation from Given Roots",
+        prompt: "Given any two roots &alpha; and &beta; of a quadratic equation:",
+        formulaHtml: `x<sup>2</sup> &minus; (sum of roots)x + (product of roots) = 0`,
+        note: "If roots are &alpha; and &beta;, then x<sup>2</sup> &minus; (&alpha; + &beta;)x + &alpha;&beta; = 0."
+    },
+    {
+        id: "nt-alg-disc", paper: "Paper 1", topic: "Algebra", unitId: "u2",
+        title: "Discriminant &amp; Nature of Quadratic Roots",
+        prompt: "For ax<sup>2</sup> + bx + c = 0 (a &ne; 0), the discriminant &Delta; is:",
+        formulaHtml: `&Delta; = b<sup>2</sup> &minus; 4ac`,
+        note: "&Delta; &gt; 0 &rArr; 2 distinct real roots; &Delta; = 0 &rArr; 2 equal real roots (tangent); &Delta; &lt; 0 &rArr; complex conjugate roots."
+    },
+    {
+        id: "nt-seq-quad", paper: "Paper 1", topic: "Sequences & Series", unitId: "u9",
+        title: "General Term of a Quadratic Sequence",
+        prompt: "When the second differences of a sequence are constant:",
+        formulaHtml: `T<sub>n</sub> = an<sup>2</sup> + bn + c &nbsp;&nbsp;(where 2a = 2<sup>nd</sup> difference)`,
+        note: "Find a first from 2a = 2nd difference, then substitute n = 1 and n = 2 to solve for b and c."
+    },
+    {
+        id: "nt-comp-mod", paper: "Paper 1", topic: "Complex Numbers", unitId: "u13",
+        title: "Modulus of a Complex Number",
+        prompt: "Distance from the origin (0, 0) to z = a + bi on the Argand diagram:",
+        formulaHtml: `|a + bi| = ${mSqrt("a<sup>2</sup> + b<sup>2</sup>")}`,
+        note: "Always a non-negative real number; represents the radial length r in polar form."
+    },
+    {
+        id: "nt-comp-conj", paper: "Paper 1", topic: "Complex Numbers", unitId: "u13",
+        title: "Complex Conjugate &amp; Division Identity",
+        prompt: "For z = a + bi and its conjugate z&#772; = a &minus; bi:",
+        formulaHtml: `z &middot; z&#772; = (a + bi)(a &minus; bi) = a<sup>2</sup> + b<sup>2</sup> = |z|<sup>2</sup>`,
+        note: "To divide w / z, multiply numerator and denominator by the conjugate z&#772;."
+    },
+    {
+        id: "nt-diff-fp", paper: "Paper 1", topic: "Differential Calculus", unitId: "u7",
+        title: "Differentiation from First Principles",
+        prompt: "Formal limit definition of the derivative of y = f(x):",
+        formulaHtml: `f'(x) = ${mFrac("dy", "dx")} = <span class="m-lim"><span>lim</span><span class="m-lim-sub">h &rarr; 0</span></span>${mFrac("f(x + h) &minus; f(x)", "h")}`,
+        note: "Required for linear, quadratic, and cubic functions in Paper 1."
+    },
+    {
+        id: "nt-diff-stat", paper: "Paper 1", topic: "Applications of Calculus", unitId: "u16",
+        title: "Stationary Points &amp; Second Derivative Test",
+        prompt: "Turning points occur where f'(x) = 0, classified by f''(x):",
+        formulaHtml: `f'(x) = 0 &nbsp;and&nbsp; f''(x) &lt; 0 &rArr; Local Max &nbsp;|&nbsp; f''(x) &gt; 0 &rArr; Local Min`,
+        note: "A point of inflection occurs where f''(x) = 0 and f''(x) changes sign."
+    },
+    {
+        id: "nt-int-avg", paper: "Paper 1", topic: "Integration", unitId: "u15",
+        title: "Average Value of a Function on [a, b]",
+        prompt: "Mean height of continuous function f(x) over the interval [a, b]:",
+        formulaHtml: `Average Value = ${mFrac("1", "b &minus; a")} ${mInt("a", "b")} f(x) dx`,
+        note: "Divide the definite integral on [a, b] by the interval width (b &minus; a)."
+    },
+    {
+        id: "nt-int-area", paper: "Paper 1", topic: "Integration", unitId: "u15",
+        title: "Area Enclosed Between Two Curves",
+        prompt: "For f(x) &ge; g(x) intersecting at x = a and x = b:",
+        formulaHtml: `Area = ${mInt("a", "b")} [f(x) &minus; g(x)] dx`,
+        note: "Solve f(x) = g(x) first to find the intersection limits a and b."
+    },
+    {
+        id: "nt-fin-aer", paper: "Paper 1", topic: "Financial Maths", unitId: "u17",
+        title: "Periodic / Monthly Interest Rate Conversion from AER",
+        prompt: "Converting annual equivalent rate i<sub>annual</sub> to monthly rate i<sub>m</sub>:",
+        formulaHtml: `(1 + i<sub>m</sub>)<sup>12</sup> = 1 + i<sub>annual</sub> &nbsp;&rArr;&nbsp; i<sub>m</sub> = (1 + i<sub>annual</sub>)<sup>1/12</sup> &minus; 1`,
+        note: "Always convert annual rates to monthly rates before using the amortisation formula for monthly loans."
+    },
+
+    // PAPER 2
+    {
+        id: "nt-coord-cent", paper: "Paper 2", topic: "Coordinate Geometry: The Line", unitId: "u4",
+        title: "Centroid of a Triangle",
+        prompt: "Intersection of the three medians of triangle with vertices (x<sub>1</sub>, y<sub>1</sub>), (x<sub>2</sub>, y<sub>2</sub>), (x<sub>3</sub>, y<sub>3</sub>):",
+        formulaHtml: `Centroid G = &#40;${mFrac("x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub>", "3")},&nbsp; ${mFrac("y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub>", "3")}&#41;`,
+        note: "Divides each median in the ratio 2 : 1 from the vertex."
+    },
+    {
+        id: "nt-coord-perp", paper: "Paper 2", topic: "Coordinate Geometry: The Line", unitId: "u4",
+        title: "Parallel &amp; Perpendicular Line Slope Conditions",
+        prompt: "For two non-vertical lines with slopes m<sub>1</sub> and m<sub>2</sub>:",
+        formulaHtml: `Parallel: m<sub>1</sub> = m<sub>2</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Perpendicular: m<sub>1</sub> &times; m<sub>2</sub> = &minus;1`,
+        note: "For ax + by + c = 0, the slope is m = &minus;a/b and perpendicular slope is b/a."
+    },
+    {
+        id: "nt-coord-circ", paper: "Paper 2", topic: "Coordinate Geometry: The Circle", unitId: "u11",
+        title: "Touching Circles Conditions (External &amp; Internal)",
+        prompt: "Let d be the distance between centres C<sub>1</sub> and C<sub>2</sub> with radii r<sub>1</sub>, r<sub>2</sub>:",
+        formulaHtml: `External Contact: d = r<sub>1</sub> + r<sub>2</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Internal Contact: d = |r<sub>1</sub> &minus; r<sub>2</sub>|`,
+        note: "Also remember: if a circle touches the x-axis, r = |k|; if it touches the y-axis, r = |h|."
+    },
+    {
+        id: "nt-trig-periodic", paper: "Paper 2", topic: "Trigonometric Periodic Functions", unitId: "u3",
+        title: "Periodic Wave Properties: f(x) = a + b sin(cx) or a + b cos(cx)",
+        prompt: "Four core wave parameters (not listed in the Log Tables):",
+        formulaHtml: `
+            1. Range = [a &minus; |b|,&nbsp; a + |b|] &nbsp;&nbsp;&nbsp;
+            2. Period = ${mFrac("2&pi;", "c")} &nbsp;(or ${mFrac("360&deg;", "c")})<br>
+            3. Equation of Midline: y = a &nbsp;&nbsp;&nbsp;
+            4. Amplitude = |b|
+        `,
+        note: "Maximum value is a + |b| and minimum value is a &minus; |b|."
+    },
+    {
+        id: "nt-area-litre", paper: "Paper 2", topic: "Area and Volume", unitId: "u18",
+        title: "Metric Capacity &amp; Volume Unit Conversions",
+        prompt: "Essential conversions between cubic centimetres, litres, and cubic metres:",
+        formulaHtml: `1 Litre = 1000 cm<sup>3</sup> &nbsp;&nbsp;|&nbsp;&nbsp; 1 m<sup>3</sup> = 1000 Litres = 1,000,000 cm<sup>3</sup>`,
+        note: "1 ml = 1 cm<sup>3</sup>."
+    },
+    {
+        id: "nt-area-cuboid-vol", paper: "Paper 2", topic: "Area and Volume", unitId: "u18",
+        title: "Volume of a Cuboid (or Cube)",
+        prompt: "For a rectangular prism of Length L, Width W, and Height H:",
+        formulaHtml: `Volume = L &times; W &times; H`,
+        note: "For a cube of side L, Volume = L<sup>3</sup>."
+    },
+    {
+        id: "nt-area-cuboid-sa", paper: "Paper 2", topic: "Area and Volume", unitId: "u18",
+        title: "Total Surface Area of a Cuboid (or Cube)",
+        prompt: "Sum of the areas of all six rectangular faces:",
+        formulaHtml: `Surface Area = 2(L &times; W) + 2(L &times; H) + 2(W &times; H)`,
+        note: "For an open-top box, omit one (L &times; W) base face."
+    },
+    {
+        id: "nt-prob-me", paper: "Paper 2", topic: "Probability", unitId: "u5",
+        title: "Addition Rule for Mutually Exclusive Events",
+        prompt: "When events E and F cannot occur together (E &cap; F = &empty;):",
+        formulaHtml: `P(E &cup; F) = P(E) + P(F)`,
+        note: "Mutually exclusive means P(E &cap; F) = 0."
+    },
+    {
+        id: "nt-prob-nonme", paper: "Paper 2", topic: "Probability", unitId: "u5",
+        title: "General Addition Rule (Non-Mutually Exclusive Events)",
+        prompt: "When events E and F can occur simultaneously:",
+        formulaHtml: `P(E &cup; F) = P(E) + P(F) &minus; P(E &cap; F)`,
+        note: "Subtract P(E &cap; F) so the overlap is not double-counted."
+    },
+    {
+        id: "nt-prob-cond", paper: "Paper 2", topic: "Probability", unitId: "u5",
+        title: "Conditional Probability Formula",
+        prompt: "Probability of event E occurring given that event F has occurred:",
+        formulaHtml: `P(E | F) = ${mFrac("#(E &cap; F)", "#F")} = ${mFrac("P(E &cap; F)", "P(F)")}`,
+        note: "Restricts the sample space to outcomes inside F."
+    },
+    {
+        id: "nt-prob-indep", paper: "Paper 2", topic: "Probability", unitId: "u19",
+        title: "Independence Test for Two Events",
+        prompt: "Events E and F are statistically independent if and only if:",
+        formulaHtml: `P(E &cap; F) = P(E) &times; P(F) &nbsp;&hArr;&nbsp; P(E | F) = P(E)`,
+        note: "Always compute both sides separately and state whether they are equal."
+    },
+    {
+        id: "nt-stat-ciprop", paper: "Paper 2", topic: "Inferential Statistics", unitId: "u22",
+        title: "95% Confidence Interval for a Population Proportion",
+        prompt: "From sample proportion p&#770; = x / n and sample size n:",
+        formulaHtml: `p&#770; &minus; 1.96${mSqrt(mFrac("p&#770;(1 &minus; p&#770;)", "n"))} &lt; p &lt; p&#770; + 1.96${mSqrt(mFrac("p&#770;(1 &minus; p&#770;)", "n"))}`,
+        note: "At the 5% significance level, reject H<sub>0</sub>: p = p<sub>0</sub> if p<sub>0</sub> lies outside this interval."
+    },
+    {
+        id: "nt-stat-cimean", paper: "Paper 2", topic: "Inferential Statistics", unitId: "u22",
+        title: "95% Confidence Interval for a Population Mean",
+        prompt: "From sample mean x&#772;, population standard deviation &sigma;, and sample size n:",
+        formulaHtml: `x&#772; &minus; 1.96${mFrac("&sigma;", mSqrt("n"))} &lt; &mu; &lt; x&#772; + 1.96${mFrac("&sigma;", mSqrt("n"))}`,
+        note: "For large samples (n &ge; 30), sample standard deviation s may approximate &sigma; if &sigma; is unknown."
+    },
+    {
+        id: "nt-stat-clt", paper: "Paper 2", topic: "Inferential Statistics", unitId: "u22",
+        title: "Central Limit Theorem z-Score &amp; Standard Errors",
+        prompt: "Standardising a sample mean x&#772; (sample size n) to Z ~ N(0, 1):",
+        formulaHtml: `z = ${mFrac("x&#772; &minus; &mu;", "&sigma; / " + mSqrt("n"))} &nbsp;&nbsp;|&nbsp;&nbsp; SE<sub>x&#772;</sub> = ${mFrac("&sigma;", mSqrt("n"))},&nbsp; SE<sub>p&#770;</sub> = ${mSqrt(mFrac("p&#770;(1 &minus; p&#770;)", "n"))}`,
+        note: "Reject H<sub>0</sub> at the 5% two-tailed level whenever |z| &gt; 1.96."
+    }
+];
+
+/* ============================================================================
    5. APPLICATION STATE & INTERACTIVE GRAPH LAB ENGINE
    ============================================================================ */
 const STORAGE_KEY = "lchl_22units_exact_hub_v3";
-let appState = { completedUnits: [], solvedParts: {}, earnedMarks: 0, possibleMarks: 0, secScores: {} };
+let appState = { completedUnits: [], solvedParts: {}, earnedMarks: 0, possibleMarks: 0, secScores: {}, memorisedFormulae: [] };
 let topView = "curriculum";
 let activeUnitId = "u1";
 let activeMode = "notes";
@@ -1761,6 +2078,10 @@ let secHighlightKey = null;
 let examTimerSeconds = 150 * 60;
 let examTimerRunning = false;
 let examTimerInterval = null;
+
+let ntPaperFilter = "ALL";
+let ntFlashcardMode = false;
+let ntRevealedMap = {};
 
 // Interactive Graph Lab Parameters
 const labParams = {
@@ -1786,7 +2107,8 @@ function loadState() {
                 solvedParts: p.solvedParts && typeof p.solvedParts === "object" ? p.solvedParts : {},
                 earnedMarks: Number(p.earnedMarks) || 0,
                 possibleMarks: Number(p.possibleMarks) || 0,
-                secScores: p.secScores && typeof p.secScores === "object" ? p.secScores : {}
+                secScores: p.secScores && typeof p.secScores === "object" ? p.secScores : {},
+                memorisedFormulae: Array.isArray(p.memorisedFormulae) ? p.memorisedFormulae : []
             };
         }
     } catch (e) {}
@@ -2268,12 +2590,158 @@ function switchTopView(viewName) {
     topView = viewName;
     document.getElementById("view-btn-curriculum").classList.toggle("active", viewName === "curriculum");
     document.getElementById("view-btn-sec").classList.toggle("active", viewName === "sec");
+    document.getElementById("view-btn-nontables").classList.toggle("active-gold", viewName === "nontables");
     document.getElementById("curriculum-shell").classList.toggle("hidden", viewName !== "curriculum");
     document.getElementById("sec-papers-shell").classList.toggle("hidden", viewName !== "sec");
+    document.getElementById("nontables-shell").classList.toggle("hidden", viewName !== "nontables");
     if (viewName === "sec") {
         renderSecArchiveView();
+    } else if (viewName === "nontables") {
+        renderNonTablesView();
     } else {
         renderMainWorkspace();
+    }
+}
+
+function toggleMemorisedFormula(fId) {
+    const idx = appState.memorisedFormulae.indexOf(fId);
+    if (idx === -1) appState.memorisedFormulae.push(fId);
+    else appState.memorisedFormulae.splice(idx, 1);
+    saveState();
+    renderNonTablesView();
+}
+
+function toggleNtFlashcardMode() {
+    ntFlashcardMode = !ntFlashcardMode;
+    ntRevealedMap = {};
+    renderNonTablesView();
+}
+
+function revealNtCard(fId) {
+    if (!ntFlashcardMode) return;
+    ntRevealedMap[fId] = !ntRevealedMap[fId];
+    renderNonTablesView();
+}
+
+function renderNonTablesView() {
+    const shell = document.getElementById("nontables-shell");
+    const searchEl = document.getElementById("nt-search-input");
+    const query = searchEl ? searchEl.value.trim().toLowerCase() : "";
+
+    const totalCount = NON_TABLE_FORMULAE.length;
+    const memCount = appState.memorisedFormulae.length;
+    const memPct = Math.round((memCount / totalCount) * 100);
+
+    const filtered = NON_TABLE_FORMULAE.filter(item => {
+        if (ntPaperFilter !== "ALL" && item.paper !== ntPaperFilter) return false;
+        if (!query) return true;
+        const hay = `${item.paper} ${item.topic} ${item.title} ${item.prompt} ${item.note}`.toLowerCase();
+        return hay.includes(query);
+    });
+
+    const p1Items = filtered.filter(i => i.paper === "Paper 1");
+    const p2Items = filtered.filter(i => i.paper === "Paper 2");
+
+    const renderCard = (item) => {
+        const isMem = appState.memorisedFormulae.includes(item.id);
+        const isRevealed = !ntFlashcardMode || Boolean(ntRevealedMap[item.id]);
+        const unitObj = LCHL_UNITS.find(u => u.id === item.unitId);
+
+        return `
+            <div class="non-table-card ${isMem ? "memorised" : ""}">
+                <div>
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.4rem;">
+                        <div style="display:flex; flex-wrap:wrap; gap:0.35rem; align-items:center;">
+                            <span class="badge ${item.paper === "Paper 1" ? "badge-royal" : "badge-gold"}">${item.paper}</span>
+                            <span class="badge badge-slate">${item.topic}</span>
+                        </div>
+                        <button onclick="toggleMemorisedFormula('${item.id}')" class="btn ${isMem ? "badge-emerald" : "btn-ghost"}" style="min-height:28px; padding:0.2rem 0.6rem; font-size:0.74rem;">
+                            ${isMem ? "&#10003; Memorised" : "Mark Memorised"}
+                        </button>
+                    </div>
+                    <h3 style="margin:0.55rem 0 0.2rem; font-size:0.98rem; font-weight:800; color:var(--ink);">${item.title}</h3>
+                    <p style="margin:0 0 0.55rem; font-size:0.81rem; color:var(--ink-muted);">${item.prompt}</p>
+                    <div class="math-display-box" onclick="revealNtCard('${item.id}')" title="${ntFlashcardMode ? "Click to reveal/hide formula" : ""}">
+                        <div class="${isRevealed ? "" : "math-hidden-blur"}">${item.formulaHtml}</div>
+                        ${ntFlashcardMode && !isRevealed ? `<div style="font-size:0.74rem; color:var(--gold-dark); font-weight:800; margin-top:0.25rem; text-align:center;">&#128065; Recall Mode Active &mdash; Click box to reveal formula</div>` : ""}
+                    </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.45rem; border-top:1px solid var(--border-light);">
+                    <span style="font-size:0.77rem; color:var(--ink-muted); flex:1;">${item.note}</span>
+                    ${unitObj ? `<button onclick="selectUnit('${unitObj.id}'); setWorkspaceMode('notes'); switchTopView('curriculum');" class="btn btn-outline-royal" style="min-height:30px; padding:0.25rem 0.65rem; font-size:0.74rem;">Unit ${unitObj.num} Lab &rarr;</button>` : ""}
+                </div>
+            </div>
+        `;
+    };
+
+    shell.innerHTML = `
+        <div class="sec-banner-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:0.85rem;">
+                <div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+                        <span class="badge badge-gold-solid">Essential Exam Memory Checklist</span>
+                        <span class="badge badge-royal-solid">Not Included in SEC Formulae &amp; Tables Booklet</span>
+                    </div>
+                    <h2 style="margin:0.35rem 0 0; font-size:1.25rem; font-weight:800;">Leaving Certificate Higher Level &mdash; Formulae Not in the Log Tables</h2>
+                    <p style="margin:0.35rem 0 0; font-size:0.85rem; color:var(--ink-muted);">
+                        These essential equations, conversions, and statistical intervals are required across Paper 1 and Paper 2 but do <strong>not</strong> appear in the official State Examinations Commission <em>Formulae and Tables</em> booklet.
+                    </p>
+                </div>
+                <div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:0.7rem; padding:0.65rem 0.95rem; min-width:210px;">
+                    <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#92400E;">Memorisation Progress</div>
+                    <div style="font-size:1.05rem; font-weight:800; color:#78350F; margin-top:0.1rem;">${memCount} / ${totalCount} Formulae (${memPct}%)</div>
+                    <div class="progress-track" style="background:#FDE68A; margin-top:6px;"><div class="progress-fill" style="width:${memPct}%; background:#047857;"></div></div>
+                </div>
+            </div>
+
+            <div style="margin-top:0.9rem; padding-top:0.85rem; border-top:1px solid var(--border-light); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+                    <button class="pill-btn ${ntPaperFilter === "ALL" ? "active" : ""}" onclick="ntPaperFilter = 'ALL'; renderNonTablesView();">All Formulae (${totalCount})</button>
+                    <button class="pill-btn ${ntPaperFilter === "Paper 1" ? "active" : ""}" onclick="ntPaperFilter = 'Paper 1'; renderNonTablesView();">Paper 1 Formulae (${NON_TABLE_FORMULAE.filter(x => x.paper === "Paper 1").length})</button>
+                    <button class="pill-btn ${ntPaperFilter === "Paper 2" ? "active" : ""}" onclick="ntPaperFilter = 'Paper 2'; renderNonTablesView();">Paper 2 Formulae (${NON_TABLE_FORMULAE.filter(x => x.paper === "Paper 2").length})</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                    <input type="search" id="nt-search-input" value="${query}" oninput="renderNonTablesView()" placeholder="Search non-tables formulae..." class="input-control" style="min-width:220px;">
+                    <button onclick="toggleNtFlashcardMode()" class="btn ${ntFlashcardMode ? "btn-gold" : "btn-outline-royal"}">
+                        ${ntFlashcardMode ? "&#128065; Flashcard Recall Mode: ON (Click Cards)" : "&#129504; Flashcard / Memory Check Mode"}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        ${filtered.length === 0 ? `
+            <div class="surface-card" style="text-align:center; padding:1.5rem; color:var(--ink-muted);">
+                No formulae match your search filter.
+            </div>
+        ` : ""}
+
+        ${p1Items.length > 0 ? `
+            <div class="sec-section-divider">
+                <span>Paper 1 &mdash; Algebra, Sequences, Complex Numbers, Calculus &amp; Financial Maths</span>
+                <span>${p1Items.length} Formulae</span>
+            </div>
+            <div class="formula-grid">
+                ${p1Items.map(renderCard).join("")}
+            </div>
+        ` : ""}
+
+        ${p2Items.length > 0 ? `
+            <div class="sec-section-divider">
+                <span>Paper 2 &mdash; Coordinate Geometry, Trigonometry, Mensuration, Probability &amp; Inferential Statistics</span>
+                <span>${p2Items.length} Formulae</span>
+            </div>
+            <div class="formula-grid">
+                ${p2Items.map(renderCard).join("")}
+            </div>
+        ` : ""}
+    `;
+
+    if (searchEl && document.activeElement && document.activeElement.id === "nt-search-input") {
+        const newInput = document.getElementById("nt-search-input");
+        if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(newInput.value.length, newInput.value.length);
+        }
     }
 }
 
@@ -2596,7 +3064,29 @@ function renderMainWorkspace() {
 
     let bodyHtml = "";
     if (activeMode === "notes") {
+        const unitNonTables = NON_TABLE_FORMULAE.filter(f => f.unitId === unit.id);
+        const nonTablesCalloutHtml = unitNonTables.length > 0 ? `
+            <div style="background:#FFFBEB; border:1.5px solid #F59E0B; border-left:5px solid #D97706; border-radius:0.75rem; padding:0.9rem 1rem; margin-bottom:1rem;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem;">
+                    <div style="display:flex; align-items:center; gap:0.45rem;">
+                        <span class="badge badge-gold-solid">Not in Log Tables &mdash; Memorise</span>
+                        <strong style="font-size:0.92rem; color:#78350F;">Essential Memorised Formulae for Unit ${unit.num}</strong>
+                    </div>
+                    <button onclick="switchTopView('nontables')" class="btn btn-outline-gold" style="min-height:28px; padding:0.2rem 0.65rem; font-size:0.75rem;">Open Full Non-Tables Checklist &rarr;</button>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:0.65rem;">
+                    ${unitNonTables.map(nt => `
+                        <div style="background:#FFFFFF; border:1px solid #FDE68A; border-radius:0.55rem; padding:0.6rem 0.75rem;">
+                            <div style="font-size:0.78rem; font-weight:800; color:#92400E; margin-bottom:0.25rem;">${nt.title}</div>
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--royal-deep); overflow-x:auto;">${nt.formulaHtml}</div>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        ` : "";
+
         bodyHtml = `
+            ${nonTablesCalloutHtml}
             <div class="notes-grid">
                 ${unit.notes.map(n => `
                     <div class="subtopic-card">
@@ -2690,11 +3180,12 @@ function confirmResetAll() {
     yes.className = "btn btn-danger";
     yes.textContent = "Yes, Reset";
     yes.onclick = () => {
-        appState = { completedUnits: [], solvedParts: {}, earnedMarks: 0, possibleMarks: 0, secScores: {} };
+        appState = { completedUnits: [], solvedParts: {}, earnedMarks: 0, possibleMarks: 0, secScores: {}, memorisedFormulae: [] };
         saveState();
         renderSidebar();
         renderMainWorkspace();
         if (topView === "sec") renderSecArchiveView();
+        if (topView === "nontables") renderNonTablesView();
         closeConfirmModal();
     };
     act.appendChild(cancel);
