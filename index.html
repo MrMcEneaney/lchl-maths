@@ -678,6 +678,42 @@
     border-top: 1px solid var(--border-hairline);
   }
 
+
+  .param-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .param-num-input {
+    width: 74px;
+    padding: 3px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    text-align: right;
+    background: #FFFFFF;
+    color: var(--ink-primary);
+  }
+  .param-num-input:focus {
+    outline: none;
+    border-color: var(--accent-emerald);
+  }
+  .q-topic-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: var(--accent-emerald-bg);
+    color: var(--accent-emerald);
+    border: 1px solid var(--accent-emerald-border);
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -833,10 +869,12 @@ const UNITS = [
     },
     graphType: "cubic_poly",
     labConfig: {
-      title: "Cubic Polynomial Root & Turning Point Explorer: f(x) = x³ − 3ax + b",
+      title: "General Cubic Polynomial Explorer: f(x) = ax³ + bx² + cx + d",
       params: [
-        { key: "a", label: "Coefficient a", min: -2, max: 4, step: 0.5, val: 2 },
-        { key: "b", label: "Constant b", min: -4, max: 4, step: 0.5, val: 1 }
+        { key: "a", label: "x³ coeff a", min: -10, max: 10, step: 0.5, val: 1 },
+        { key: "b", label: "x² coeff b", min: -20, max: 20, step: 0.5, val: -2 },
+        { key: "c", label: "x coeff c", min: -25, max: 25, step: 0.5, val: -5 },
+        { key: "d", label: "Constant d", min: -30, max: 30, step: 1, val: 6 }
       ]
     }
   },
@@ -860,11 +898,11 @@ const UNITS = [
     },
     graphType: "quadratic",
     labConfig: {
-      title: "Quadratic Vertex, Axis of Symmetry & Discriminant Lab: f(x) = a(x − h)² + k",
+      title: "General Quadratic Vertex & Discriminant Lab: f(x) = ax² + bx + c",
       params: [
-        { key: "a", label: "Leading coefficient a", min: -2, max: 2, step: 0.25, val: 1 },
-        { key: "h", label: "Vertex x-coord h", min: -4, max: 4, step: 0.5, val: 1 },
-        { key: "k", label: "Vertex y-coord k", min: -5, max: 5, step: 0.5, val: -4 }
+        { key: "a", label: "x² coeff a", min: -10, max: 10, step: 0.25, val: 1 },
+        { key: "b", label: "x coeff b", min: -25, max: 25, step: 0.5, val: -2 },
+        { key: "c", label: "Constant c", min: -30, max: 30, step: 0.5, val: -3 }
       ]
     }
   },
@@ -887,11 +925,12 @@ const UNITS = [
     },
     graphType: "trig_wave",
     labConfig: {
-      title: "Periodic Wave Amplitude, Midline & Period Lab: y = a + b sin(cx)",
+      title: "Periodic Wave Amplitude, Midline, Period & Phase Lab: y = a + b sin(cx + d)",
       params: [
-        { key: "a", label: "Midline shift a", min: -3, max: 3, step: 0.5, val: 1 },
-        { key: "b", label: "Amplitude b", min: 0.5, max: 4, step: 0.5, val: 2 },
-        { key: "c", label: "Frequency c", min: 0.5, max: 3, step: 0.5, val: 1 }
+        { key: "a", label: "Midline shift a", min: -15, max: 15, step: 0.5, val: 1 },
+        { key: "b", label: "Amplitude b", min: -15, max: 15, step: 0.5, val: 3 },
+        { key: "c", label: "Frequency c", min: 0.25, max: 8, step: 0.25, val: 1 },
+        { key: "d", label: "Phase shift d (rad)", min: -3.14, max: 3.14, step: 0.1, val: 0 }
       ]
     }
   },
@@ -915,12 +954,13 @@ const UNITS = [
     },
     graphType: "line_perp",
     labConfig: {
-      title: "Perpendicular Distance from Point P(px, py) to Line y = mx + c",
+      title: "Perpendicular Distance from Point P(px, py) to General Line ax + by + c = 0",
       params: [
-        { key: "m", label: "Line slope m", min: -2, max: 2, step: 0.25, val: 0.75 },
-        { key: "c", label: "y-intercept c", min: -3, max: 3, step: 0.5, val: -1 },
-        { key: "px", label: "Point px", min: -4, max: 4, step: 0.5, val: -2 },
-        { key: "py", label: "Point py", min: -4, max: 4, step: 0.5, val: 3 }
+        { key: "a", label: "Line coeff a", min: -15, max: 15, step: 0.5, val: 3 },
+        { key: "b", label: "Line coeff b", min: -15, max: 15, step: 0.5, val: -4 },
+        { key: "c", label: "Constant c", min: -30, max: 30, step: 1, val: -4 },
+        { key: "px", label: "Point px", min: -20, max: 20, step: 0.5, val: -2 },
+        { key: "py", label: "Point py", min: -20, max: 20, step: 0.5, val: 3 }
       ]
     }
   },
@@ -945,9 +985,9 @@ const UNITS = [
     labConfig: {
       title: "Two-Event Probability & Independence Explorer",
       params: [
-        { key: "pa", label: "P(A)", min: 0.1, max: 0.8, step: 0.05, val: 0.5 },
-        { key: "pb", label: "P(B)", min: 0.1, max: 0.8, step: 0.05, val: 0.4 },
-        { key: "pab", label: "P(A ∩ B)", min: 0, max: 0.4, step: 0.05, val: 0.2 }
+        { key: "pa", label: "P(A)", min: 0.01, max: 0.95, step: 0.01, val: 0.5 },
+        { key: "pb", label: "P(B)", min: 0.01, max: 0.95, step: 0.01, val: 0.4 },
+        { key: "pab", label: "P(A ∩ B)", min: 0, max: 0.9, step: 0.01, val: 0.2 }
       ]
     }
   },
@@ -974,7 +1014,7 @@ const UNITS = [
     labConfig: {
       title: "Inscribed Angle & Central Angle Circle Theorem Explorer",
       params: [
-        { key: "theta", label: "Central Arc Angle (deg)", min: 40, max: 160, step: 10, val: 110 }
+        { key: "theta", label: "Central Arc Angle (deg)", min: 10, max: 175, step: 1, val: 110 }
       ]
     }
   },
@@ -998,9 +1038,13 @@ const UNITS = [
     },
     graphType: "tangent_deriv",
     labConfig: {
-      title: "Tangent Slope & Derived Function Visualizer: f(x) = x³ − 3x",
+      title: "Tangent Slope & Derived Function Lab: f(x) = ax³ + bx² + cx + d",
       params: [
-        { key: "x0", label: "Point of tangency x₀", min: -2, max: 2, step: 0.25, val: 1.25 }
+        { key: "a", label: "x³ coeff a", min: -5, max: 5, step: 0.25, val: 1 },
+        { key: "b", label: "x² coeff b", min: -12, max: 12, step: 0.5, val: 0 },
+        { key: "c", label: "x coeff c", min: -15, max: 15, step: 0.5, val: -3 },
+        { key: "d", label: "Constant d", min: -15, max: 15, step: 1, val: 0 },
+        { key: "x0", label: "Tangency x₀", min: -10, max: 10, step: 0.25, val: 1.25 }
       ]
     }
   },
@@ -1023,9 +1067,10 @@ const UNITS = [
     },
     graphType: "double_angle",
     labConfig: {
-      title: "Double Angle Identity Comparison: sin(2x) vs 2sin(x)cos(x)",
+      title: "Multiple Angle Identity Lab: y = k sin(nx) vs k sin(x)",
       params: [
-        { key: "k", label: "Amplitude scaling k", min: 0.5, max: 2.5, step: 0.25, val: 1 }
+        { key: "k", label: "Amplitude k", min: 0.25, max: 10, step: 0.25, val: 2 },
+        { key: "n", label: "Angle multiple n", min: 1, max: 6, step: 1, val: 2 }
       ]
     }
   },
@@ -1050,8 +1095,9 @@ const UNITS = [
     labConfig: {
       title: "Geometric Series Partial Sums Sₙ Convergence to S∞ = a/(1 − r)",
       params: [
-        { key: "a", label: "First term a", min: 1, max: 5, step: 0.5, val: 4 },
-        { key: "r", label: "Common ratio r", min: -0.8, max: 0.85, step: 0.05, val: 0.5 }
+        { key: "a", label: "First term a", min: -25, max: 25, step: 0.5, val: 4 },
+        { key: "r", label: "Common ratio r", min: -0.95, max: 0.95, step: 0.05, val: 0.5 },
+        { key: "terms", label: "Terms plotted N", min: 5, max: 25, step: 1, val: 12 }
       ]
     }
   },
@@ -1076,7 +1122,7 @@ const UNITS = [
     labConfig: {
       title: "Distribution Skewness & Mean vs Median Comparison",
       params: [
-        { key: "skew", label: "Skew parameter (-2 Left, 0 Sym, +2 Right)", min: -2, max: 2, step: 0.5, val: 1.5 }
+        { key: "skew", label: "Skew parameter (-2 Left, 0 Sym, +2 Right)", min: -2, max: 2, step: 0.25, val: 1.5 }
       ]
     }
   },
@@ -1100,11 +1146,12 @@ const UNITS = [
     },
     graphType: "circle_tangent",
     labConfig: {
-      title: "Circle Centre (h, k), Radius r & Tangent Line Explorer",
+      title: "Circle Centre (h, k), Radius r & Tangent Angle Explorer",
       params: [
-        { key: "h", label: "Centre h", min: -3, max: 3, step: 0.5, val: 1 },
-        { key: "k", label: "Centre k", min: -3, max: 3, step: 0.5, val: 1 },
-        { key: "r", label: "Radius r", min: 1.5, max: 4, step: 0.5, val: 3 }
+        { key: "h", label: "Centre h", min: -15, max: 15, step: 0.5, val: 1 },
+        { key: "k", label: "Centre k", min: -15, max: 15, step: 0.5, val: 1 },
+        { key: "r", label: "Radius r", min: 0.5, max: 15, step: 0.5, val: 3 },
+        { key: "ang", label: "Tangent angle (deg)", min: 0, max: 360, step: 5, val: 45 }
       ]
     }
   },
@@ -1129,9 +1176,10 @@ const UNITS = [
     },
     graphType: "exp_log",
     labConfig: {
-      title: "Inverse Reflection: y = aˣ and y = logₐ(x) across y = x",
+      title: "Exponential & Logarithmic Reflection: y = k·aˣ and y = logₐ(x/k)",
       params: [
-        { key: "base", label: "Base a", min: 1.5, max: 4, step: 0.5, val: 2 }
+        { key: "base", label: "Base a", min: 1.2, max: 10, step: 0.2, val: 2 },
+        { key: "k", label: "Scale factor k", min: 0.25, max: 5, step: 0.25, val: 1 }
       ]
     }
   },
@@ -1158,8 +1206,8 @@ const UNITS = [
     labConfig: {
       title: "Argand Plane Vector, Modulus & Argument Explorer: z = a + bi",
       params: [
-        { key: "a", label: "Real part Re(z) = a", min: -4, max: 4, step: 0.5, val: -2 },
-        { key: "b", label: "Imaginary part Im(z) = b", min: -4, max: 4, step: 0.5, val: 3 }
+        { key: "a", label: "Real part Re(z) = a", min: -20, max: 20, step: 0.5, val: -2 },
+        { key: "b", label: "Imaginary part Im(z) = b", min: -20, max: 20, step: 0.5, val: 3 }
       ]
     }
   },
@@ -1184,7 +1232,7 @@ const UNITS = [
     labConfig: {
       title: "Homothety / Enlargement from Origin O with Scale Factor k",
       params: [
-        { key: "k", label: "Scale factor k", min: 0.5, max: 2.5, step: 0.25, val: 1.75 }
+        { key: "k", label: "Scale factor k", min: 0.2, max: 6, step: 0.1, val: 1.75 }
       ]
     }
   },
@@ -1208,10 +1256,12 @@ const UNITS = [
     },
     graphType: "integral_area",
     labConfig: {
-      title: "Definite Integral Area & Average Value Explorer: f(x) = 4x − x²",
+      title: "Definite Integral Area & Average Value Lab: f(x) = px − qx²",
       params: [
-        { key: "a", label: "Lower limit a", min: 0, max: 2, step: 0.25, val: 0.5 },
-        { key: "b", label: "Upper limit b", min: 2, max: 4, step: 0.25, val: 3.5 }
+        { key: "p", label: "Linear coeff p", min: 1, max: 15, step: 0.5, val: 4 },
+        { key: "q", label: "Quadratic coeff q", min: 0.25, max: 5, step: 0.25, val: 1 },
+        { key: "a", label: "Lower limit a", min: -5, max: 5, step: 0.25, val: 0.5 },
+        { key: "b", label: "Upper limit b", min: 0.5, max: 10, step: 0.25, val: 3.5 }
       ]
     }
   },
@@ -1234,9 +1284,10 @@ const UNITS = [
     },
     graphType: "optimisation",
     labConfig: {
-      title: "Open-Top Box Volume Optimisation: V(x) = x(12 − 2x)²",
+      title: "Open-Top Box Volume Optimisation: V(x) = x(L − 2x)²",
       params: [
-        { key: "x", label: "Cutout square side x (cm)", min: 0.2, max: 5.5, step: 0.2, val: 2 }
+        { key: "L", label: "Sheet width L (cm)", min: 6, max: 40, step: 1, val: 12 },
+        { key: "x", label: "Cutout side x (cm)", min: 0.2, max: 18, step: 0.2, val: 2 }
       ]
     }
   },
@@ -1261,8 +1312,9 @@ const UNITS = [
     labConfig: {
       title: "Mortgage Balance Amortisation Curve Explorer",
       params: [
-        { key: "P", label: "Principal (€k)", min: 100, max: 400, step: 25, val: 250 },
-        { key: "rate", label: "Annual Rate (%)", min: 2, max: 7, step: 0.5, val: 4 }
+        { key: "P", label: "Principal (€k)", min: 50, max: 1000, step: 10, val: 250 },
+        { key: "rate", label: "Annual AER (%)", min: 0.5, max: 12, step: 0.25, val: 4 },
+        { key: "years", label: "Term (Years)", min: 5, max: 40, step: 1, val: 25 }
       ]
     }
   },
@@ -1284,9 +1336,10 @@ const UNITS = [
     },
     graphType: "trapezoidal",
     labConfig: {
-      title: "Trapezoidal Rule Numerical Integration Strips on y = 1 + 0.5x²",
+      title: "Trapezoidal Rule Numerical Integration Strips on y = 1 + a·x²",
       params: [
-        { key: "n", label: "Number of intervals n", min: 2, max: 10, step: 1, val: 4 }
+        { key: "n", label: "Number of intervals n", min: 2, max: 20, step: 1, val: 4 },
+        { key: "a", label: "Curve coeff a", min: 0.1, max: 2, step: 0.1, val: 0.25 }
       ]
     }
   },
@@ -1311,8 +1364,8 @@ const UNITS = [
     labConfig: {
       title: "Binomial Distribution B(n, p) Probability Mass Function",
       params: [
-        { key: "n", label: "Trials n", min: 4, max: 14, step: 1, val: 8 },
-        { key: "p", label: "Success probability p", min: 0.1, max: 0.9, step: 0.05, val: 0.4 }
+        { key: "n", label: "Trials n", min: 2, max: 30, step: 1, val: 8 },
+        { key: "p", label: "Success prob p", min: 0.05, max: 0.95, step: 0.05, val: 0.4 }
       ]
     }
   },
@@ -1335,10 +1388,11 @@ const UNITS = [
     },
     graphType: "transformations",
     labConfig: {
-      title: "Function Transformation Explorer: g(x) = a·f(x − h) + k on f(x) = x²",
+      title: "Function Transformation Explorer: g(x) = a·(x − h)² + k",
       params: [
-        { key: "h", label: "Horizontal shift h", min: -3, max: 3, step: 0.5, val: 1.5 },
-        { key: "k", label: "Vertical shift k", min: -3, max: 3, step: 0.5, val: -2 }
+        { key: "a", label: "Vertical scale a", min: -5, max: 5, step: 0.25, val: 1 },
+        { key: "h", label: "Horizontal shift h", min: -15, max: 15, step: 0.5, val: 1.5 },
+        { key: "k", label: "Vertical shift k", min: -20, max: 20, step: 0.5, val: -2 }
       ]
     }
   },
@@ -1363,8 +1417,8 @@ const UNITS = [
     labConfig: {
       title: "Standard Normal Curve N(0, 1) Area & z-Score Explorer",
       params: [
-        { key: "z1", label: "Lower z₁", min: -3, max: 0, step: 0.2, val: -1.2 },
-        { key: "z2", label: "Upper z₂", min: 0, max: 3, step: 0.2, val: 1.8 }
+        { key: "z1", label: "Lower z₁", min: -3.5, max: 3.0, step: 0.05, val: -1.2 },
+        { key: "z2", label: "Upper z₂", min: -3.0, max: 3.5, step: 0.05, val: 1.8 }
       ]
     }
   },
@@ -1390,7 +1444,7 @@ const UNITS = [
     labConfig: {
       title: "Two-Tailed 5% Hypothesis Test Rejection Regions (|z| > 1.96)",
       params: [
-        { key: "zobs", label: "Observed test statistic z", min: -3, max: 3, step: 0.1, val: 2.1 }
+        { key: "zobs", label: "Observed test statistic z", min: -3.5, max: 3.5, step: 0.05, val: 2.1 }
       ]
     }
   }
@@ -1630,6 +1684,118 @@ function buildSecPapers() {
 }
 buildSecPapers();
 
+
+// ============================================================================
+// 3B. ADDITIONAL TOPIC-MAPPED SEC EXAM QUESTIONS (ENSURES 10+ PER UNIT)
+// ============================================================================
+const SEC_TOPIC_SUPPLEMENTS = [
+  { year: 2024, paper: "Paper 1", qNum: 1, section: "A", marks: 30, unitIds: [1],
+    title: "Binomial Expansion & Algebraic Identities (2024 P1 Supplement)",
+    parts: [
+      { label: "(a)", text: "Find the term independent of x in the expansion of (2x² − 1/x)⁶.", marks: 15 },
+      { label: "(b)", text: "Express (x³ − 8)/(x² − 4) in simplest form for x ≠ ±2.", marks: 15 }
+    ],
+    scheme: "Scale 15D / 15C: General term ⁶Cᵣ (2x²)⁶⁻ʳ (−x⁻¹)ʳ ⇒ 12 − 3r = 0 ⇒ r = 4 ⇒ 15(4)(1) = 60. For (b), (x − 2)(x² + 2x + 4)/[(x − 2)(x + 2)] = (x² + 2x + 4)/(x + 2)."
+  },
+  { year: 2023, paper: "Paper 1", qNum: 1, section: "A", marks: 30, unitIds: [2],
+    title: "Surd Equations & Forming Quadratics from Roots (2023 P1 Supplement)",
+    parts: [
+      { label: "(a)", text: "Solve the surd equation √(3x + 1) − √(x − 1) = 2 for x ∈ ℝ.", marks: 15 },
+      { label: "(b)", text: "α and β are the roots of 2x² − 5x + 4 = 0. Form a quadratic equation with integer coefficients whose roots are α² and β².", marks: 15 }
+    ],
+    scheme: "Scale 15D / 15D: Square twice to get x = 5 (verify √16 − √4 = 2). For (b), α + β = 5/2, αβ = 2 ⇒ α² + β² = 25/4 − 4 = 9/4, α²β² = 4 ⇒ 4x² − 9x + 16 = 0."
+  },
+  { year: 2024, paper: "Paper 2", qNum: 3, section: "A", marks: 30, unitIds: [3],
+    title: "General Solutions of Trigonometric Equations (2024 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "Find the general solution in radians to √3 tan(2θ) − 1 = 0.", marks: 15 },
+      { label: "(b)", text: "Hence list all solutions in the interval 0 ≤ θ ≤ π.", marks: 15 }
+    ],
+    scheme: "Scale 15C / 15C: tan(2θ) = 1/√3 ⇒ 2θ = π/6 + nπ ⇒ θ = π/12 + nπ/2 (n ∈ ℤ). In [0, π]: θ ∈ {π/12, 7π/12}."
+  },
+  { year: 2023, paper: "Paper 2", qNum: 1, section: "A", marks: 30, unitIds: [4],
+    title: "Triangle Concurrencies & Ratio Division (2023 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "A(1, 2), B(7, 4), and C(4, 10) are the vertices of ΔABC. Find the coordinates of the centroid G and the equation of the altitude from C to AB.", marks: 20 },
+      { label: "(b)", text: "Find the coordinates of the point P that divides [AB] externally in the ratio 3:1.", marks: 10 }
+    ],
+    scheme: "Scale 20D / 10C: G = (4, 16/3). Slope AB = 1/3 ⇒ altitude slope = −3 ⇒ 3x + y = 22. External division: ((3(7) − 1(1))/2, (3(4) − 1(2))/2) = (10, 5)."
+  },
+  { year: 2024, paper: "Paper 2", qNum: 4, section: "A", marks: 30, unitIds: [5],
+    title: "Permutations with Restrictions & Conditional Probability (2024 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "How many 5-digit even numbers greater than 40,000 can be formed from the digits {1, 2, 4, 5, 6, 8} without repetition?", marks: 15 },
+      { label: "(b)", text: "Two boxes contain red and blue counters. Box 1 has 4R, 2B; Box 2 has 3R, 5B. A counter is moved from Box 1 to Box 2, then one is drawn from Box 2. Find P(Red drawn from Box 2).", marks: 15 }
+    ],
+    scheme: "Scale 15D / 15D: Casework on first digit {4, 6, 8} vs {5} for even last digit ⇒ 168 numbers. Law of total probability: (4/6)(4/9) + (2/6)(3/9) = 22/54 = 11/27."
+  },
+  { year: 2023, paper: "Paper 2", qNum: 5, section: "A", marks: 30, unitIds: [6],
+    title: "Circle Tangents & Similar Triangles Proof (2023 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "Prove Theorem 13: If two triangles are similar, their sides are proportional in order.", marks: 20 },
+      { label: "(b)", text: "A tangent PT of length 12 cm meets a circle at T, and a secant PAB cuts the circle at A and B with PA = 8 cm. Find the length of chord AB.", marks: 10 }
+    ],
+    scheme: "Scale 20D / 10C: Mark off segments on larger triangle and apply Theorem 12. By tangent-secant theorem, PT² = PA · PB ⇒ 144 = 8(8 + AB) ⇒ AB = 10 cm."
+  },
+  { year: 2024, paper: "Paper 1", qNum: 3, section: "A", marks: 30, unitIds: [7],
+    title: "Inverse Trigonometric & Chain Rule Differentiation (2024 P1 Supplement)",
+    parts: [
+      { label: "(a)", text: "Differentiate y = sin⁻¹(2x/3) with respect to x.", marks: 15 },
+      { label: "(b)", text: "Find the equation of the normal to the curve y = ln(3x − 2) at the point where x = 1.", marks: 15 }
+    ],
+    scheme: "Scale 15C / 15D: dy/dx = [1 / √(1 − 4x²/9)] · (2/3) = 2 / √(9 − 4x²). At x = 1, y = 0, m_tan = 3 ⇒ m_norm = −1/3 ⇒ x + 3y − 1 = 0."
+  },
+  { year: 2024, paper: "Paper 2", qNum: 3, section: "A", marks: 30, unitIds: [8],
+    title: "Sum-to-Product & Compound Angle Proofs (2024 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "Express sin(5x) + sin(3x) as a product and hence solve sin(5x) + sin(3x) = 0 for 0 ≤ x ≤ π.", marks: 20 },
+      { label: "(b)", text: "Given tan A = 3/4 and tan B = 1/7 (A, B acute), prove without a calculator that A + B = 45°.", marks: 10 }
+    ],
+    scheme: "Scale 20D / 10C: 2 sin(4x) cos(x) = 0 ⇒ x ∈ {0, π/4, π/2, 3π/4, π}. tan(A + B) = (3/4 + 1/7)/(1 − 3/28) = (25/28)/(25/28) = 1 ⇒ A + B = 45°."
+  },
+  { year: 2023, paper: "Paper 2", qNum: 10, section: "B", marks: 50, unitIds: [10],
+    title: "Grouped Histogram Frequency Density & Outlier Analysis (2023 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "A grouped frequency table has intervals [0, 10), [10, 20), [20, 40), [40, 80) with frequencies 12, 18, 28, 16. Compute the frequency density for each interval.", marks: 20 },
+      { label: "(b)", text: "Estimate the mean using mid-interval values and explain why the median is lower than the mean.", marks: 30 }
+    ],
+    scheme: "Scale 20C / 30D: Densities: 1.2, 1.8, 1.4, 0.4. Estimated mean = (12×5 + 18×15 + 28×30 + 16×60)/74 = 2130/74 = 28.78; right-skewed tail pulls mean above median."
+  },
+  { year: 2024, paper: "Paper 2", qNum: 5, section: "A", marks: 30, unitIds: [14],
+    title: "Enlargement Centre Construction & Area Scaling (2024 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "Triangle A'B'C' is the image of ΔABC under an enlargement. If A(1, 1), A'(4, 5), B(3, 1), and B'(10, 5), find the scale factor k and the centre of enlargement O.", marks: 20 },
+      { label: "(b)", text: "If the shaded region between ΔA'B'C' and ΔABC has area 64 cm², find the area of ΔABC.", marks: 10 }
+    ],
+    scheme: "Scale 20D / 10C: |A'B'| = 6, |AB| = 2 ⇒ k = 3. Centre O = (−0.5, −1). Area(A'B'C') − Area(ABC) = (3² − 1)Area(ABC) = 8·Area(ABC) = 64 ⇒ Area(ABC) = 8 cm²."
+  },
+  { year: 2023, paper: "Paper 2", qNum: 6, section: "A", marks: 30, unitIds: [18],
+    title: "Conical Frustum Volume & Recast Sphere (2023 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "A frustum of a right circular cone has base radius 9 cm, top radius 3 cm, and vertical height 8 cm. Find its exact volume in terms of π.", marks: 20 },
+      { label: "(b)", text: "The frustum is melted and recast into a solid sphere. Find the radius of the sphere correct to 2 decimal places.", marks: 10 }
+    ],
+    scheme: "Scale 20D / 10C: Full cone height H = 12 cm, removed top cone h = 4 cm. V = (1/3)π(9²·12 − 3²·4) = (1/3)π(972 − 36) = 312π cm³. (4/3)πr³ = 312π ⇒ r = ∛234 ≈ 6.16 cm."
+  },
+  { year: 2024, paper: "Paper 2", qNum: 10, section: "B", marks: 50, unitIds: [19],
+    title: "Discrete Probability Distribution & Fair Game Design (2024 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "A discrete random variable X takes values 0, 1, 2, 3 with probabilities k, 2k, 3k, 4k. Find k and E(X).", marks: 20 },
+      { label: "(b)", text: "In a carnival game, a player wins €X² for a €5 entry fee. Determine whether the game is fair.", marks: 30 }
+    ],
+    scheme: "Scale 20C / 30D: 10k = 1 ⇒ k = 0.1. E(X) = 0(0.1) + 1(0.2) + 2(0.3) + 3(0.4) = 2.0. E(payout) = 0(0.1) + 1(0.2) + 4(0.3) + 9(0.4) = €5.00 = entry fee ⇒ Fair game."
+  },
+  { year: 2024, paper: "Paper 2", qNum: 7, section: "B", marks: 50, unitIds: [21],
+    title: "Correlation Coefficient, Line of Best Fit & Normal Quantiles (2024 P2 Supplement)",
+    parts: [
+      { label: "(a)", text: "Bivariate data has x̄ = 12, ȳ = 30, and correlation coefficient r = 0.92. If the line of best fit has slope 1.8, find its equation.", marks: 20 },
+      { label: "(b)", text: "Battery lifetimes are normally distributed with μ = 420 hours and σ = 35 hours. Find the lifetime below which the bottom 5% of batteries fail.", marks: 30 }
+    ],
+    scheme: "Scale 20C / 30D: y − 30 = 1.8(x − 12) ⇒ y = 1.8x + 8.4. Bottom 5% corresponds to z = −1.645 ⇒ x = 420 − 1.645(35) = 362.4 hours."
+  }
+];
+SEC_PAPERS.push(...SEC_TOPIC_SUPPLEMENTS);
+
 // ============================================================================
 // 4. APPLICATION STATE
 // ============================================================================
@@ -1653,7 +1819,7 @@ const state = {
 };
 
 // ============================================================================
-// 5. MATHEMATICALLY EXACT SVG COORDINATE ENGINE
+// 5. MATHEMATICALLY EXACT SVG COORDINATE ENGINE (GENERAL COEFFICIENTS)
 // ============================================================================
 function buildExactSvg(type, params) {
   const W = 540, H = 310;
@@ -1677,7 +1843,7 @@ function buildExactSvg(type, params) {
   function autoRange(fn, xmin, xmax, minSpan = 6, includeZero = true) {
     let lo = includeZero ? 0 : Infinity;
     let hi = includeZero ? 0 : -Infinity;
-    const N = 120;
+    const N = 140;
     for (let i = 0; i <= N; i++) {
       const x = xmin + (i / N) * (xmax - xmin);
       const y = fn(x);
@@ -1732,8 +1898,8 @@ function buildExactSvg(type, params) {
   function sampleCurve(m, fn, color = "#14532D", width = 2.2, dash = "") {
     let segments = [];
     let pts = [];
-    const steps = 200;
-    const yPad = (m.ymax - m.ymin) * 0.35;
+    const steps = 220;
+    const yPad = (m.ymax - m.ymin) * 0.45;
     for (let i = 0; i <= steps; i++) {
       const x = m.xmin + (i / steps) * (m.xmax - m.xmin);
       const y = fn(x);
@@ -1751,51 +1917,74 @@ function buildExactSvg(type, params) {
   }
 
   if (type === "quadratic") {
-    const a = params.a ?? 1, h = params.h ?? 1, k = params.k ?? -4;
-    const fn = x => a * (x - h) ** 2 + k;
-    const xHalf = Math.max(5, Math.abs(h) + 4);
-    const xmin = Math.floor(-xHalf), xmax = Math.ceil(xHalf);
+    const a = params.a ?? 1, b = params.b ?? -2, c = params.c ?? -3;
+    const fn = x => a * x * x + b * x + c;
+    const h = Math.abs(a) > 1e-9 ? -b / (2 * a) : 0;
+    const k = fn(h);
+    const disc = b * b - 4 * a * c;
+    let spread = 4.5;
+    if (Math.abs(a) > 1e-9 && disc >= 0) {
+      spread = Math.max(spread, Math.sqrt(disc) / (2 * Math.abs(a)) + 2.5);
+    }
+    const xmin = Math.floor(h - spread), xmax = Math.ceil(h + spread);
     const xStep = niceStep(xmax - xmin, 8);
     const { ymin, ymax, yStep } = autoRange(fn, xmin, xmax, 8, true);
     const m = makeMapper(xmin, xmax, ymin, ymax);
     let svg = drawAxes(m, xStep, yStep);
     svg += sampleCurve(m, fn, "#14532D", 2.4);
-    svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(h).toFixed(1)}" y1="${pad.t}" x2="${m.sx(h).toFixed(1)}" y2="${pad.t + ph}" stroke="#92400E" stroke-width="1.2" stroke-dasharray="4,4"/>`;
-    svg += `<circle cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
-    const labelY = a >= 0 ? Math.min(pad.t + ph - 8, m.sy(k) + 15) : Math.max(pad.t + 14, m.sy(k) - 8);
-    const labelX = h > (xmin + xmax) / 2 ? m.sx(h) - 8 : m.sx(h) + 8;
-    const anchor = h > (xmin + xmax) / 2 ? "end" : "start";
-    svg += `<text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#991B1B">Vertex (${h}, ${k})</text>`;
-    if (a !== 0 && -k / a >= 0) {
-      const d = Math.sqrt(-k / a);
-      [h - d, h + d].forEach(r => {
-        if (r >= xmin && r <= xmax) {
-          svg += `<circle cx="${m.sx(r).toFixed(1)}" cy="${m.sy(0).toFixed(1)}" r="4" fill="#14532D"/>`;
-        }
-      });
+    if (Math.abs(a) > 1e-9) {
+      svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(h).toFixed(1)}" y1="${pad.t}" x2="${m.sx(h).toFixed(1)}" y2="${pad.t + ph}" stroke="#92400E" stroke-width="1.2" stroke-dasharray="4,4"/>`;
+      svg += `<circle cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
+      const labelY = a >= 0 ? Math.min(pad.t + ph - 8, m.sy(k) + 15) : Math.max(pad.t + 14, m.sy(k) - 8);
+      const labelX = h > (xmin + xmax) / 2 ? m.sx(h) - 8 : m.sx(h) + 8;
+      const anchor = h > (xmin + xmax) / 2 ? "end" : "start";
+      svg += `<text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#991B1B">Vertex (${h.toFixed(2)}, ${k.toFixed(2)})</text>`;
+      if (disc >= 0) {
+        const r1 = (-b - Math.sqrt(disc)) / (2 * a);
+        const r2 = (-b + Math.sqrt(disc)) / (2 * a);
+        [r1, r2].forEach(r => {
+          if (r >= xmin && r <= xmax) {
+            svg += `<circle cx="${m.sx(r).toFixed(1)}" cy="${m.sy(0).toFixed(1)}" r="4" fill="#14532D"/>`;
+          }
+        });
+      }
     }
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
   if (type === "cubic_poly" || type === "tangent_deriv") {
-    const a = params.a ?? 1, b = params.b ?? 0;
+    const a = params.a ?? 1, b = params.b ?? 0, c = params.c ?? -3, d = params.d ?? 0;
     const x0 = params.x0 ?? 1.25;
-    const fn = type === "cubic_poly" ? (x => x ** 3 - 3 * a * x + b) : (x => x ** 3 - 3 * x);
-    const dfn = type === "cubic_poly" ? (x => 3 * x ** 2 - 3 * a) : (x => 3 * x ** 2 - 3);
-    const xExt = a > 0 ? Math.max(3.5, Math.ceil(Math.sqrt(a) * 2.1)) : 3.5;
-    const xmin = -xExt, xmax = xExt;
-    const xStep = niceStep(xmax - xmin, 7);
+    const fn = x => a * x ** 3 + b * x ** 2 + c * x + d;
+    const dfn = x => 3 * a * x ** 2 + 2 * b * x + c;
+    // Find real turning points of cubic: 3ax^2 + 2bx + c = 0
+    let tps = [];
+    if (Math.abs(a) > 1e-9) {
+      const disc = (2 * b) ** 2 - 4 * (3 * a) * c;
+      if (disc >= 0) {
+        tps.push((-2 * b - Math.sqrt(disc)) / (6 * a));
+        tps.push((-2 * b + Math.sqrt(disc)) / (6 * a));
+      }
+    } else if (Math.abs(b) > 1e-9) {
+      tps.push(-c / (2 * b));
+    }
+    let maxAbsX = 4;
+    tps.forEach(xt => { if (Number.isFinite(xt)) maxAbsX = Math.max(maxAbsX, Math.abs(xt) * 1.8 + 1.5); });
+    if (type === "tangent_deriv") maxAbsX = Math.max(maxAbsX, Math.abs(x0) + 2.5);
+    const xmin = -Math.ceil(maxAbsX), xmax = Math.ceil(maxAbsX);
+    const xStep = niceStep(xmax - xmin, 8);
     const { ymin, ymax, yStep } = autoRange(fn, xmin, xmax, 10, true);
     const m = makeMapper(xmin, xmax, ymin, ymax);
     let svg = drawAxes(m, xStep, yStep);
     svg += sampleCurve(m, fn, "#14532D", 2.4);
-    if (type === "cubic_poly" && a > 0) {
-      const tp = Math.sqrt(a);
-      [-tp, tp].forEach(xt => {
-        const yt = fn(xt);
-        svg += `<circle cx="${m.sx(xt).toFixed(1)}" cy="${m.sy(yt).toFixed(1)}" r="4" fill="#991B1B"/>`;
-        const dyOff = xt < 0 ? -7 : 14;
-        svg += `<text x="${m.sx(xt).toFixed(1)}" y="${(m.sy(yt) + dyOff).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#991B1B">(${xt.toFixed(2)}, ${yt.toFixed(1)})</text>`;
+    if (type === "cubic_poly") {
+      tps.forEach((xt, idx) => {
+        if (xt >= xmin && xt <= xmax) {
+          const yt = fn(xt);
+          svg += `<circle cx="${m.sx(xt).toFixed(1)}" cy="${m.sy(yt).toFixed(1)}" r="4" fill="#991B1B"/>`;
+          const dyOff = idx === 0 ? -8 : 14;
+          svg += `<text x="${m.sx(xt).toFixed(1)}" y="${(m.sy(yt) + dyOff).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#991B1B">(${xt.toFixed(2)}, ${yt.toFixed(1)})</text>`;
+        }
       });
     }
     if (type === "tangent_deriv") {
@@ -1809,8 +1998,8 @@ function buildExactSvg(type, params) {
   }
 
   if (type === "trig_wave" || type === "double_angle") {
-    const a = params.a ?? 0, b = params.b ?? (params.k ?? 1), c = params.c ?? 1;
-    const fn = type === "trig_wave" ? (x => a + b * Math.sin(c * x)) : (x => b * Math.sin(2 * x));
+    const a = params.a ?? 0, b = params.b ?? (params.k ?? 1), c = params.c ?? (params.n ?? 1), d = params.d ?? 0;
+    const fn = type === "trig_wave" ? (x => a + b * Math.sin(c * x + d)) : (x => b * Math.sin(c * x));
     const { ymin, ymax, yStep } = autoRange(fn, 0, 2 * Math.PI, 4, true);
     const m = makeMapper(0, 2 * Math.PI, ymin, ymax);
     const piFmt = x => {
@@ -1829,17 +2018,26 @@ function buildExactSvg(type, params) {
   }
 
   if (type === "line_perp") {
-    const slope = params.m ?? 0.75, c = params.c ?? -1, px = params.px ?? -2, py = params.py ?? 3;
-    const denom = slope * slope + 1;
-    const fx = (px + slope * (py - c)) / denom;
-    const fy = slope * fx + c;
-    const xBound = Math.max(6, Math.ceil(Math.max(Math.abs(px), Math.abs(fx)) + 2));
-    const yBound = Math.max(5, Math.ceil(Math.max(Math.abs(py), Math.abs(fy), Math.abs(c)) + 2));
+    const a = params.a ?? 3, b = params.b ?? -4, c = params.c ?? -4, px = params.px ?? -2, py = params.py ?? 3;
+    const denom = a * a + b * b;
+    let fx = px, fy = py;
+    if (denom > 1e-9) {
+      const val = a * px + b * py + c;
+      fx = px - (a * val) / denom;
+      fy = py - (b * val) / denom;
+    }
+    const xBound = Math.max(6, Math.ceil(Math.max(Math.abs(px), Math.abs(fx)) + 3));
+    const yBound = Math.max(5, Math.ceil(Math.max(Math.abs(py), Math.abs(fy)) + 3));
     const xStep = niceStep(xBound * 2, 8);
     const yStep = niceStep(yBound * 2, 6);
     const m = makeMapper(-xBound, xBound, -yBound, yBound);
     let svg = drawAxes(m, xStep, yStep);
-    svg += sampleCurve(m, x => slope * x + c, "#14532D", 2.2);
+    if (Math.abs(b) > 1e-9) {
+      svg += sampleCurve(m, x => (-a * x - c) / b, "#14532D", 2.2);
+    } else if (Math.abs(a) > 1e-9) {
+      const xv = -c / a;
+      svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(xv).toFixed(1)}" y1="${pad.t}" x2="${m.sx(xv).toFixed(1)}" y2="${pad.t + ph}" stroke="#14532D" stroke-width="2.2"/>`;
+    }
     svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(px).toFixed(1)}" y1="${m.sy(py).toFixed(1)}" x2="${m.sx(fx).toFixed(1)}" y2="${m.sy(fy).toFixed(1)}" stroke="#991B1B" stroke-width="1.8" stroke-dasharray="4,3"/>`;
     svg += `<circle cx="${m.sx(px).toFixed(1)}" cy="${m.sy(py).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
     svg += `<circle cx="${m.sx(fx).toFixed(1)}" cy="${m.sy(fy).toFixed(1)}" r="3.5" fill="#18181B"/>`;
@@ -1848,17 +2046,22 @@ function buildExactSvg(type, params) {
   }
 
   if (type === "circle_tangent") {
-    const h = params.h ?? 1, k = params.k ?? 1, r = params.r ?? 3;
-    const extent = Math.max(6, Math.ceil(Math.max(Math.abs(h), Math.abs(k)) + r + 1.5));
+    const h = params.h ?? 1, k = params.k ?? 1, r = Math.max(0.2, params.r ?? 3), ang = ((params.ang ?? 45) * Math.PI) / 180;
+    const extent = Math.max(6, Math.ceil(Math.max(Math.abs(h), Math.abs(k)) + r + 2));
     const step = niceStep(extent * 2, 8);
     const m = makeMapper(-extent, extent, -extent, extent);
     let svg = drawAxes(m, step, step);
     const rxPx = (r / (m.xmax - m.xmin)) * pw;
     const ryPx = (r / (m.ymax - m.ymin)) * ph;
     svg += `<ellipse clip-path="url(#plot-clip)" cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" rx="${rxPx.toFixed(1)}" ry="${ryPx.toFixed(1)}" fill="rgba(20,83,45,0.06)" stroke="#14532D" stroke-width="2.2"/>`;
-    const tx = h + r * Math.cos(Math.PI / 4), ty = k + r * Math.sin(Math.PI / 4);
+    const tx = h + r * Math.cos(ang), ty = k + r * Math.sin(ang);
     svg += `<line x1="${m.sx(h).toFixed(1)}" y1="${m.sy(k).toFixed(1)}" x2="${m.sx(tx).toFixed(1)}" y2="${m.sy(ty).toFixed(1)}" stroke="#71717A" stroke-width="1.2" stroke-dasharray="3,3"/>`;
-    svg += sampleCurve(m, x => ty - (x - tx), "#991B1B", 1.8);
+    if (Math.abs(Math.sin(ang)) > 0.05) {
+      const mTan = -Math.cos(ang) / Math.sin(ang);
+      svg += sampleCurve(m, x => ty + mTan * (x - tx), "#991B1B", 1.8);
+    } else {
+      svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(tx).toFixed(1)}" y1="${pad.t}" x2="${m.sx(tx).toFixed(1)}" y2="${pad.t + ph}" stroke="#991B1B" stroke-width="1.8"/>`;
+    }
     svg += `<circle cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" r="4" fill="#14532D"/>`;
     svg += `<circle cx="${m.sx(tx).toFixed(1)}" cy="${m.sy(ty).toFixed(1)}" r="4" fill="#991B1B"/>`;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
@@ -1867,7 +2070,7 @@ function buildExactSvg(type, params) {
   if (type === "argand") {
     const a = params.a ?? -2, b = params.b ?? 3;
     const mod = Math.hypot(a, b);
-    const extent = Math.max(5, Math.ceil(mod + 1.2));
+    const extent = Math.max(5, Math.ceil(mod + 1.5));
     const step = niceStep(extent * 2, 8);
     const m = makeMapper(-extent, extent, -extent, extent);
     let svg = drawAxes(m, step, step);
@@ -1882,27 +2085,38 @@ function buildExactSvg(type, params) {
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
-  if (type === "integral_area" || type === "trapezoidal") {
-    const a = params.a ?? 0.5, b = params.b ?? 3.5;
-    const m = makeMapper(0, 4.5, 0, 5);
-    let svg = drawAxes(m, 1, 1);
-    const fn = type === "integral_area" ? (x => 4 * x - x * x) : (x => 1 + 0.22 * x * x);
-    if (type === "integral_area") {
-      let poly = [`${m.sx(a).toFixed(1)},${m.sy(0).toFixed(1)}`];
-      for (let i = 0; i <= 60; i++) {
-        const x = a + (i / 60) * (b - a);
-        poly.push(`${m.sx(x).toFixed(1)},${m.sy(Math.max(0, fn(x))).toFixed(1)}`);
-      }
-      poly.push(`${m.sx(b).toFixed(1)},${m.sy(0).toFixed(1)}`);
-      svg += `<polygon points="${poly.join(" ")}" fill="rgba(20,83,45,0.16)" stroke="none"/>`;
-    } else {
-      const n = params.n ?? 4;
-      const h = 4 / n;
-      for (let i = 0; i < n; i++) {
-        const x0 = i * h, x1 = (i + 1) * h;
-        const pts = `${m.sx(x0).toFixed(1)},${m.sy(0).toFixed(1)} ${m.sx(x0).toFixed(1)},${m.sy(fn(x0)).toFixed(1)} ${m.sx(x1).toFixed(1)},${m.sy(fn(x1)).toFixed(1)} ${m.sx(x1).toFixed(1)},${m.sy(0).toFixed(1)}`;
-        svg += `<polygon points="${pts}" fill="rgba(146,64,14,0.12)" stroke="#92400E" stroke-width="1.2"/>`;
-      }
+  if (type === "integral_area") {
+    const p = params.p ?? 4, q = params.q ?? 1, a = params.a ?? 0.5, b = params.b ?? 3.5;
+    const fn = x => p * x - q * x * x;
+    const root2 = Math.abs(q) > 1e-9 ? p / q : 4;
+    const xmin = Math.min(-0.5, Math.floor(Math.min(a, 0) - 0.5));
+    const xmax = Math.max(4.5, Math.ceil(Math.max(b, root2) + 0.5));
+    const { ymin, ymax, yStep } = autoRange(fn, xmin, xmax, 5, true);
+    const m = makeMapper(xmin, xmax, ymin, ymax);
+    let svg = drawAxes(m, niceStep(xmax - xmin, 8), yStep);
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    let poly = [`${m.sx(lo).toFixed(1)},${m.sy(0).toFixed(1)}`];
+    for (let i = 0; i <= 70; i++) {
+      const x = lo + (i / 70) * (hi - lo);
+      poly.push(`${m.sx(x).toFixed(1)},${m.sy(fn(x)).toFixed(1)}`);
+    }
+    poly.push(`${m.sx(hi).toFixed(1)},${m.sy(0).toFixed(1)}`);
+    svg += `<polygon clip-path="url(#plot-clip)" points="${poly.join(" ")}" fill="rgba(20,83,45,0.16)" stroke="none"/>`;
+    svg += sampleCurve(m, fn, "#14532D", 2.4);
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
+  }
+
+  if (type === "trapezoidal") {
+    const n = Math.max(2, Math.round(params.n ?? 4)), a = params.a ?? 0.25;
+    const fn = x => 1 + a * x * x;
+    const { ymin, ymax, yStep } = autoRange(fn, 0, 4, 4, true);
+    const m = makeMapper(0, 4, 0, ymax);
+    let svg = drawAxes(m, 1, yStep);
+    const h = 4 / n;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * h, x1 = (i + 1) * h;
+      const pts = `${m.sx(x0).toFixed(1)},${m.sy(0).toFixed(1)} ${m.sx(x0).toFixed(1)},${m.sy(fn(x0)).toFixed(1)} ${m.sx(x1).toFixed(1)},${m.sy(fn(x1)).toFixed(1)} ${m.sx(x1).toFixed(1)},${m.sy(0).toFixed(1)}`;
+      svg += `<polygon clip-path="url(#plot-clip)" points="${pts}" fill="rgba(146,64,14,0.12)" stroke="#92400E" stroke-width="1.2"/>`;
     }
     svg += sampleCurve(m, fn, "#14532D", 2.4);
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
@@ -1914,12 +2128,13 @@ function buildExactSvg(type, params) {
     const pdf = z => (1 / Math.sqrt(2 * Math.PI)) * Math.exp(-0.5 * z * z);
     if (type === "normal_curve") {
       const z1 = params.z1 ?? -1.2, z2 = params.z2 ?? 1.8;
-      let poly = [`${m.sx(z1).toFixed(1)},${m.sy(0).toFixed(1)}`];
+      const lo = Math.min(z1, z2), hi = Math.max(z1, z2);
+      let poly = [`${m.sx(lo).toFixed(1)},${m.sy(0).toFixed(1)}`];
       for (let i = 0; i <= 60; i++) {
-        const z = z1 + (i / 60) * (z2 - z1);
+        const z = lo + (i / 60) * (hi - lo);
         poly.push(`${m.sx(z).toFixed(1)},${m.sy(pdf(z)).toFixed(1)}`);
       }
-      poly.push(`${m.sx(z2).toFixed(1)},${m.sy(0).toFixed(1)}`);
+      poly.push(`${m.sx(hi).toFixed(1)},${m.sy(0).toFixed(1)}`);
       svg += `<polygon points="${poly.join(" ")}" fill="rgba(20,83,45,0.18)"/>`;
     } else if (type === "hypothesis_z") {
       [[-3.5, -1.96], [1.96, 3.5]].forEach(([a, b]) => {
@@ -1932,7 +2147,7 @@ function buildExactSvg(type, params) {
         svg += `<polygon points="${poly.join(" ")}" fill="rgba(153,27,27,0.22)"/>`;
       });
       const zobs = params.zobs ?? 2.1;
-      svg += `<line x1="${m.sx(zobs).toFixed(1)}" y1="${pad.t}" x2="${m.sx(zobs).toFixed(1)}" y2="${m.sy(0).toFixed(1)}" stroke="#18181B" stroke-width="2"/>`;
+      svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(zobs).toFixed(1)}" y1="${pad.t}" x2="${m.sx(zobs).toFixed(1)}" y2="${m.sy(0).toFixed(1)}" stroke="#18181B" stroke-width="2"/>`;
       svg += `<text x="${(m.sx(zobs)+6).toFixed(1)}" y="${pad.t + 16}" font-size="11" font-weight="600">z_obs = ${zobs}</text>`;
     }
     svg += sampleCurve(m, pdf, "#14532D", 2.4);
@@ -1940,61 +2155,62 @@ function buildExactSvg(type, params) {
   }
 
   if (type === "exp_log") {
-    const base = params.base ?? 2;
-    const m = makeMapper(-3, 5, -3, 5);
+    const base = Math.max(1.1, params.base ?? 2), k = Math.max(0.1, params.k ?? 1);
+    const m = makeMapper(-3, 6, -3, 6);
     let svg = drawAxes(m, 1, 1);
     svg += sampleCurve(m, x => x, "#A1A1AA", 1.2, "4,4");
-    svg += sampleCurve(m, x => Math.pow(base, x), "#14532D", 2.2);
-    svg += sampleCurve(m, x => x > 0.03 ? Math.log(x) / Math.log(base) : NaN, "#991B1B", 2.2);
+    svg += sampleCurve(m, x => k * Math.pow(base, x), "#14532D", 2.2);
+    svg += sampleCurve(m, x => x > 0.03 ? Math.log(x / k) / Math.log(base) : NaN, "#991B1B", 2.2);
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
   if (type === "series_conv") {
-    const a = params.a ?? 4, r = params.r ?? 0.5;
-    const sInf = a / (1 - r);
-    const ymax = Math.max(6, Math.ceil(sInf * 1.25));
-    const yStep = niceStep(ymax, 6);
-    const m = makeMapper(1, 10, 0, ymax);
-    let svg = drawAxes(m, 1, yStep);
-    svg += `<line x1="${pad.l}" y1="${m.sy(sInf).toFixed(1)}" x2="${pad.l + pw}" y2="${m.sy(sInf).toFixed(1)}" stroke="#991B1B" stroke-dasharray="5,4" stroke-width="1.5"/>`;
+    const a = params.a ?? 4, r = params.r ?? 0.5, N = Math.max(5, Math.round(params.terms ?? 12));
+    const sInf = Math.abs(1 - r) > 1e-6 ? a / (1 - r) : a * N;
+    const { ymin, ymax, yStep } = autoRange(x => sInf, 1, N, 6, true);
+    const m = makeMapper(1, N, ymin, ymax);
+    let svg = drawAxes(m, niceStep(N, 8), yStep);
+    svg += `<line clip-path="url(#plot-clip)" x1="${pad.l}" y1="${m.sy(sInf).toFixed(1)}" x2="${pad.l + pw}" y2="${m.sy(sInf).toFixed(1)}" stroke="#991B1B" stroke-dasharray="5,4" stroke-width="1.5"/>`;
     let sum = 0;
-    for (let n = 1; n <= 10; n++) {
+    for (let n = 1; n <= N; n++) {
       sum += a * Math.pow(r, n - 1);
-      svg += `<circle cx="${m.sx(n).toFixed(1)}" cy="${m.sy(sum).toFixed(1)}" r="4" fill="#14532D"/>`;
+      svg += `<circle cx="${m.sx(n).toFixed(1)}" cy="${m.sy(sum).toFixed(1)}" r="3.8" fill="#14532D"/>`;
     }
-    svg += `<text x="${pad.l + 10}" y="${(m.sy(sInf) - 6).toFixed(1)}" font-size="11" fill="#991B1B">S∞ = ${sInf.toFixed(2)}</text>`;
+    svg += `<text x="${pad.l + 10}" y="${Math.max(pad.t + 14, m.sy(sInf) - 6).toFixed(1)}" font-size="11" fill="#991B1B">S∞ = ${sInf.toFixed(2)}</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
   if (type === "optimisation") {
-    const xCur = params.x ?? 2;
-    const m = makeMapper(0, 6, 0, 140);
-    let svg = drawAxes(m, 1, 25);
-    const fn = x => x * (12 - 2 * x) ** 2;
+    const L = Math.max(4, params.L ?? 12), xCur = Math.min(L / 2, Math.max(0, params.x ?? 2));
+    const fn = x => x * (L - 2 * x) ** 2;
+    const xmax = L / 2;
+    const { ymax, yStep } = autoRange(fn, 0, xmax, 20, true);
+    const m = makeMapper(0, xmax, 0, ymax);
+    let svg = drawAxes(m, niceStep(xmax, 6), yStep);
     svg += sampleCurve(m, fn, "#14532D", 2.4);
     svg += `<circle cx="${m.sx(xCur).toFixed(1)}" cy="${m.sy(fn(xCur)).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
-    svg += `<text x="${(m.sx(xCur)+8).toFixed(1)}" y="${(m.sy(fn(xCur))-6).toFixed(1)}" font-size="11" fill="#991B1B">V(${xCur}) = ${fn(xCur).toFixed(1)} cm³</text>`;
+    svg += `<text x="${(m.sx(xCur)+8).toFixed(1)}" y="${Math.max(pad.t + 14, m.sy(fn(xCur))-6).toFixed(1)}" font-size="11" fill="#991B1B">V(${xCur}) = ${fn(xCur).toFixed(1)} cm³</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
   if (type === "amortisation") {
-    const P = params.P ?? 250, rate = params.rate ?? 4;
-    const ymax = Math.ceil((P * 1.1) / 50) * 50;
+    const P = params.P ?? 250, rate = params.rate ?? 4, years = Math.max(2, params.years ?? 25);
+    const ymax = Math.ceil((P * 1.12) / 50) * 50;
     const yStep = niceStep(ymax, 5);
-    const m = makeMapper(0, 25, 0, ymax);
-    let svg = drawAxes(m, 5, yStep);
+    const m = makeMapper(0, years, 0, ymax);
+    let svg = drawAxes(m, niceStep(years, 6), yStep);
     const i = Math.pow(1 + rate / 100, 1 / 12) - 1;
-    const N = 300;
-    const A = P * (i * Math.pow(1 + i, N)) / (Math.pow(1 + i, N) - 1);
+    const N = years * 12;
+    const A = i > 1e-8 ? P * (i * Math.pow(1 + i, N)) / (Math.pow(1 + i, N) - 1) : P / N;
     svg += sampleCurve(m, yr => {
       const k = yr * 12;
-      return P * Math.pow(1 + i, k) - A * ((Math.pow(1 + i, k) - 1) / i);
+      return i > 1e-8 ? P * Math.pow(1 + i, k) - A * ((Math.pow(1 + i, k) - 1) / i) : P * (1 - k / N);
     }, "#14532D", 2.4);
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
   if (type === "binomial") {
-    const n = params.n ?? 8, p = params.p ?? 0.4;
+    const n = Math.max(1, Math.round(params.n ?? 8)), p = Math.min(0.99, Math.max(0.01, params.p ?? 0.4));
     function nCr(n, r) {
       let res = 1;
       for (let i = 1; i <= r; i++) res = res * (n - i + 1) / i;
@@ -2007,7 +2223,7 @@ function buildExactSvg(type, params) {
     }
     const ymax = Math.max(0.25, Math.ceil(maxP * 1.2 * 10) / 10);
     const m = makeMapper(-0.5, n + 0.5, 0, ymax);
-    let svg = drawAxes(m, n > 10 ? 2 : 1, niceStep(ymax, 5));
+    let svg = drawAxes(m, niceStep(n, 8), niceStep(ymax, 5));
     for (let r = 0; r <= n; r++) {
       const prob = nCr(n, r) * Math.pow(p, r) * Math.pow(1 - p, n - r);
       const x0 = m.sx(r - 0.3), x1 = m.sx(r + 0.3), y0 = m.sy(0), y1 = m.sy(prob);
@@ -2017,9 +2233,9 @@ function buildExactSvg(type, params) {
   }
 
   if (type === "transformations") {
-    const h = params.h ?? 1.5, k = params.k ?? -2;
-    const xBound = Math.max(5, Math.ceil(Math.abs(h) + 3.5));
-    const fn = x => (x - h) ** 2 + k;
+    const a = params.a ?? 1, h = params.h ?? 1.5, k = params.k ?? -2;
+    const xBound = Math.max(5, Math.ceil(Math.abs(h) + 4));
+    const fn = x => a * (x - h) ** 2 + k;
     const { ymin, ymax, yStep } = autoRange(x => Math.min(fn(x), x * x), -xBound, xBound, 8, true);
     const m = makeMapper(-xBound, xBound, ymin, Math.max(ymax, 8));
     let svg = drawAxes(m, niceStep(xBound * 2, 8), yStep);
@@ -2030,7 +2246,7 @@ function buildExactSvg(type, params) {
   }
 
   if (type === "enlargement") {
-    const k = params.k ?? 1.75;
+    const k = Math.max(0.1, params.k ?? 1.75);
     const maxCoord = Math.max(6, Math.ceil(3 * k + 1));
     const m = makeMapper(0, maxCoord, 0, maxCoord);
     let svg = drawAxes(m, niceStep(maxCoord, 6), niceStep(maxCoord, 6));
@@ -2059,7 +2275,7 @@ function buildExactSvg(type, params) {
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
-  // Venn Diagram fallback
+  // Venn Diagram
   const pa = params.pa ?? 0.5, pb = params.pb ?? 0.4, pab = Math.min(pa, pb, params.pab ?? 0.2);
   let svg = `<rect x="40" y="25" width="460" height="260" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>`;
   svg += `<circle cx="225" cy="155" r="85" fill="rgba(20,83,45,0.1)" stroke="#14532D" stroke-width="2"/>`;
@@ -2067,79 +2283,920 @@ function buildExactSvg(type, params) {
   svg += `<text x="175" y="158" font-size="13" font-weight="600" fill="#14532D">${(pa - pab).toFixed(2)}</text>`;
   svg += `<text x="270" y="158" font-size="13" font-weight="700" text-anchor="middle">${pab.toFixed(2)}</text>`;
   svg += `<text x="355" y="158" font-size="13" font-weight="600" fill="#991B1B">${(pb - pab).toFixed(2)}</text>`;
-  svg += `<text x="60" y="50" font-size="12" fill="#52525B">Outside: ${(1 - (pa + pb - pab)).toFixed(2)}</text>`;
+  svg += `<text x="60" y="50" font-size="12" fill="#52525B">Outside: ${Math.max(0, 1 - (pa + pb - pab)).toFixed(2)}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
 }
 
 // ============================================================================
-// 6. RANDOMIZED EXAM-STYLE QUESTION GENERATOR PER UNIT
+// 6. EXPANDED RANDOMIZED EXAM-STYLE QUESTION ENGINE (ALL 22 UNITS × 4+ TEMPLATES)
 // ============================================================================
 function generateUnitPractice(unitId) {
   const rInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-  if (unitId === 2) {
-    const r1 = rInt(-4, -1), r2 = rInt(2, 5);
-    const b = -(r1 + r2), c = r1 * r2;
-    return {
-      prompt: `Find the roots of f(x) = x² ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}x ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)} = 0 and enter the larger root.`,
-      answer: String(r2),
-      solution: `Factorising gives (x − ${r1})(x − ${r2}) = 0, so the roots are ${r1} and ${r2}. The larger root is ${r2}.`
-    };
-  }
-  if (unitId === 4) {
-    const x1 = rInt(1, 5), y1 = rInt(1, 5);
-    // 3x + 4y + c = 0
-    const d = rInt(2, 6);
-    const c = 5 * d - 3 * x1 - 4 * y1;
-    return {
-      prompt: `Calculate the perpendicular distance from P(${x1}, ${y1}) to the line 3x + 4y ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)} = 0.`,
-      answer: String(d),
-      solution: `d = |3(${x1}) + 4(${y1}) + (${c})| / √(3² + 4²) = ${5 * d} / 5 = ${d}.`
-    };
-  }
-  if (unitId === 7 || unitId === 16) {
-    const a = rInt(2, 5), x0 = rInt(1, 4);
-    const slope = 3 * a * x0 * x0 - 4;
-    return {
-      prompt: `Find the slope of the tangent to the curve y = ${a}x³ − 4x + 7 at x = ${x0}.`,
-      answer: String(slope),
-      solution: `dy/dx = ${3 * a}x² − 4. At x = ${x0}, dy/dx = ${3 * a}(${x0}²) − 4 = ${slope}.`
-    };
-  }
-  if (unitId === 11) {
-    const h = rInt(-3, 4), k = rInt(-3, 4), r = rInt(3, 8);
-    const c = h * h + k * k - r * r;
-    return {
-      prompt: `Find the radius of the circle x² + y² ${-2*h >= 0 ? '+ ' + (-2*h) : '− ' + Math.abs(2*h)}x ${-2*k >= 0 ? '+ ' + (-2*k) : '− ' + Math.abs(2*k)}y ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)} = 0.`,
-      answer: String(r),
-      solution: `Centre is (${h}, ${k}), so r = √(${h}² + ${k}² − (${c})) = √${r*r} = ${r}.`
-    };
-  }
-  if (unitId === 13) {
-    const pairs = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10]];
-    const [a, b, mod] = pairs[rInt(0, pairs.length - 1)];
-    return {
-      prompt: `Compute the modulus |z| of the complex number z = ${a} − ${b}i.`,
-      answer: String(mod),
-      solution: `|z| = √(${a}² + (−${b})²) = √(${a*a + b*b}) = ${mod}.`
-    };
-  }
-  if (unitId === 15) {
-    const b = rInt(2, 5);
-    const area = b * b * b;
-    return {
-      prompt: `Evaluate the definite integral ∫₀^${b} 3x² dx.`,
-      answer: String(area),
-      solution: `[x³]₀^${b} = ${b}³ − 0 = ${area}.`
-    };
-  }
-  // General randomized arithmetic/algebraic check for remaining units
-  const a = rInt(2, 7), n = rInt(4, 9), d = rInt(2, 5);
-  const tn = a + (n - 1) * d;
-  return {
-    prompt: `An arithmetic sequence has first term a = ${a} and common difference d = ${d}. Calculate T_${n}.`,
-    answer: String(tn),
-    solution: `T_${n} = a + (${n} − 1)d = ${a} + ${n - 1}(${d}) = ${tn}.`
+  const pick = arr => arr[rInt(0, arr.length - 1)];
+
+  const bank = {
+    1: [
+      () => {
+        const k = rInt(2, 6), a = rInt(1, 5);
+        const coeff = 4 * a; // (x + a)^4 -> x^3 term is 4a
+        return {
+          topic: "1.5 Binomial Expansion",
+          prompt: `Find the coefficient of x³ in the binomial expansion of (x + ${a})⁴.`,
+          answer: String(coeff),
+          solution: `T₂ = ⁴C₁ · x³ · (${a})¹ = 4 × ${a} x³ = ${coeff}x³.`
+        };
+      },
+      () => {
+        const x = rInt(1, 5), y = rInt(1, 5), z = rInt(1, 5);
+        const s1 = x + y + z, s2 = 2*x - y + z, s3 = x + 2*y - z;
+        return {
+          topic: "1.10 3-Variable Linear Systems",
+          prompt: `Solve the system: x + y + z = ${s1}, 2x − y + z = ${s2}, x + 2y − z = ${s3}. Enter the value of x.`,
+          answer: String(x),
+          solution: `Adding Eq(1) & Eq(3) gives 2x + 3y = ${s1 + s3}. Adding Eq(2) & Eq(3) gives 3x + y = ${s2 + s3}. Solving gives x = ${x}, y = ${y}, z = ${z}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 6), b = rInt(1, 4);
+        const ans = (a - b) * (a*a + a*b + b*b);
+        return {
+          topic: "1.3 Difference of Cubes",
+          prompt: `Evaluate (${a}³ − ${b}³) / (${a} − ${b}) using algebraic factorisation.`,
+          answer: String(a*a + a*b + b*b),
+          solution: `(a³ − b³)/(a − b) = a² + ab + b² = ${a}² + ${a}(${b}) + ${b}² = ${a*a + a*b + b*b}.`
+        };
+      },
+      () => {
+        const p = rInt(2, 5), q = rInt(-4, 4);
+        // (px + 1)(x + q) = px^2 + (pq + 1)x + q
+        const mid = p * q + 1;
+        return {
+          topic: "1.6 Algebraic Identities",
+          prompt: `Given ${p}x² + kx + (${q}) ≡ (${p}x + 1)(x + ${q}) for all x ∈ ℝ, find the value of k.`,
+          answer: String(mid),
+          solution: `Expanding RHS: ${p}x² + (${p}·${q} + 1)x + ${q} ⇒ k = ${mid}.`
+        };
+      }
+    ],
+    2: [
+      () => {
+        const r1 = rInt(-5, -1), r2 = rInt(2, 6);
+        const b = -(r1 + r2), c = r1 * r2;
+        return {
+          topic: "2.1 Quadratic Roots",
+          prompt: `Find the roots of f(x) = x² ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}x ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)} = 0 and enter the larger root.`,
+          answer: String(r2),
+          solution: `(x − (${r1}))(x − ${r2}) = 0 ⇒ roots are ${r1} and ${r2}. Larger root = ${r2}.`
+        };
+      },
+      () => {
+        const b = pick([4, 6, 8, 10, 12]);
+        const c = (b * b) / 4;
+        return {
+          topic: "2.2 Equal Roots (Discriminant Δ = 0)",
+          prompt: `Find the value of k for which x² + ${b}x + k = 0 has two equal real roots.`,
+          answer: String(c),
+          solution: `Set Δ = b² − 4ac = 0 ⇒ ${b}² − 4(1)(k) = 0 ⇒ k = ${b*b}/4 = ${c}.`
+        };
+      },
+      () => {
+        const h = rInt(-4, 5), k = rInt(-6, 6), a = rInt(1, 3);
+        const b = -2 * a * h, c = a * h * h + k;
+        return {
+          topic: "2.6 Vertex / Turning Point",
+          prompt: `Find the minimum value of the quadratic function f(x) = ${a}x² ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}x ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)}.`,
+          answer: String(k),
+          solution: `Completing the square: f(x) = ${a}(x − (${h}))² + (${k}), so minimum y-value is ${k}.`
+        };
+      },
+      () => {
+        const r = rInt(2, 5);
+        // f(x) = x^3 - r x^2 + 2x - 2r -> f(r) = 0
+        return {
+          topic: "2.9 Factor Theorem",
+          prompt: `If (x − ${r}) is a factor of f(x) = x³ − kx² + 2x − ${2*r}, find the value of k.`,
+          answer: String(r),
+          solution: `By Factor Theorem, f(${r}) = 0 ⇒ ${r}³ − k(${r}²) + 2(${r}) − ${2*r} = 0 ⇒ k = ${r}.`
+        };
+      }
+    ],
+    3: [
+      () => {
+        const a = rInt(1, 5), b = rInt(2, 6);
+        return {
+          topic: "3.7 Trig Graph Range",
+          prompt: `Find the maximum value of the periodic function f(x) = ${a} + ${b} sin(3x).`,
+          answer: String(a + b),
+          solution: `Since max(sin 3x) = 1, max f(x) = ${a} + ${b}(1) = ${a + b}.`
+        };
+      },
+      () => {
+        const c = pick([2, 3, 4, 5, 6]);
+        const periodDeg = 360 / c;
+        return {
+          topic: "3.7 Period of Trig Function",
+          prompt: `Find the period in degrees of the function y = 4 cos(${c}x).`,
+          answer: String(periodDeg),
+          solution: `Period = 360° / ${c} = ${periodDeg}°. (In radians: 2π/${c}).`
+        };
+      },
+      () => {
+        const b = rInt(4, 10), c = rInt(4, 10);
+        // Angle C = 30 deg -> sin 30 = 0.5 -> Area = 0.25 * b * c
+        const area = 0.25 * b * c;
+        return {
+          topic: "3.4 Triangle Area (½ ab sin C)",
+          prompt: `In triangle ABC, b = ${b} cm, c = ${c} cm, and angle A = 30°. Calculate the area of triangle ABC (in cm²).`,
+          answer: String(area),
+          solution: `Area = ½ bc sin A = ½(${b})(${c}) sin 30° = 0.25 × ${b * c} = ${area} cm².`
+        };
+      },
+      () => {
+        const a = rInt(3, 8);
+        // b = a, c = a, angle A = 60 -> a^2 = a^2 + a^2 - 2a^2 cos 60
+        return {
+          topic: "3.5 Cosine Rule",
+          prompt: `In triangle PQR, PQ = ${a} cm, PR = ${a} cm, and angle QPR = 60°. Find the length QR (in cm).`,
+          answer: String(a),
+          solution: `QR² = ${a}² + ${a}² − 2(${a})(${a})cos 60° = ${a*a} + ${a*a} − ${a*a} = ${a*a} ⇒ QR = ${a} cm.`
+        };
+      }
+    ],
+    4: [
+      () => {
+        const x1 = rInt(1, 5), y1 = rInt(1, 5), d = rInt(2, 7);
+        const c = 5 * d - 3 * x1 - 4 * y1;
+        return {
+          topic: "4.6 Perpendicular Distance",
+          prompt: `Calculate the perpendicular distance from P(${x1}, ${y1}) to the line 3x + 4y ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)} = 0.`,
+          answer: String(d),
+          solution: `d = |3(${x1}) + 4(${y1}) + (${c})| / √(3² + 4²) = ${5*d} / 5 = ${d}.`
+        };
+      },
+      () => {
+        const x1 = rInt(1, 4), x2 = rInt(2, 6), x3 = rInt(3, 8);
+        const sumX = x1 + x2 + x3;
+        const cx = sumX / 3;
+        return {
+          topic: "4.5 Centroid of a Triangle",
+          prompt: `A triangle has vertices A(${x1}, 2), B(${x2}, 5), and C(${x3}, 8). Find the x-coordinate of its centroid (to 2 dec. places if needed).`,
+          answer: String(Number(cx.toFixed(2))),
+          solution: `x_G = (x₁ + x₂ + x₃)/3 = (${x1} + ${x2} + ${x3})/3 = ${sumX}/3 ≈ ${cx.toFixed(2)}.`
+        };
+      },
+      () => {
+        const x2 = rInt(4, 10), y2 = rInt(6, 12);
+        const area = 0.5 * x2 * y2;
+        return {
+          topic: "4.2 Area of Triangle with Origin",
+          prompt: `Find the area of the triangle with vertices (0, 0), (${x2}, 0), and (3, ${y2}).`,
+          answer: String(area),
+          solution: `Area = ½ |x₁y₂ − x₂y₁| = ½ |${x2}(${y2}) − 0| = ${area} sq units.`
+        };
+      },
+      () => {
+        const a = rInt(2, 5), b = rInt(1, 4);
+        // Divide (0,0) and (a+b, 0) in ratio a:b -> x = a
+        return {
+          topic: "4.4 Dividing a Line Segment in Ratio a:b",
+          prompt: `Point P divides the segment from A(0, 2) to B(${a + b}, 2) internally in the ratio ${a}:${b}. Find the x-coordinate of P.`,
+          answer: String(a),
+          solution: `x_P = (${b}(0) + ${a}(${a + b})) / (${a} + ${b}) = ${a}.`
+        };
+      }
+    ],
+    5: [
+      () => {
+        const pa = 0.5, pb = pick([0.3, 0.4, 0.6, 0.7]);
+        const pab = Number((pa * pb).toFixed(2));
+        const union = Number((pa + pb - pab).toFixed(2));
+        return {
+          topic: "5.6 Independent Events",
+          prompt: `A and B are independent events with P(A) = ${pa} and P(B) = ${pb}. Calculate P(A ∪ B).`,
+          answer: String(union),
+          solution: `P(A ∩ B) = P(A)P(B) = ${pab}. P(A ∪ B) = ${pa} + ${pb} − ${pab} = ${union}.`
+        };
+      },
+      () => {
+        const n = rInt(5, 8);
+        const ways = (n * (n - 1)) / 2;
+        return {
+          topic: "5.2 Combinations (nCr)",
+          prompt: `How many different 2-person committees can be selected from a panel of ${n} teachers?`,
+          answer: String(ways),
+          solution: `${n}C₂ = (${n} × ${n - 1}) / 2 = ${ways}.`
+        };
+      },
+      () => {
+        const pb = pick([0.4, 0.5, 0.6]), pab = pick([0.12, 0.18, 0.24]);
+        const cond = Number((pab / pb).toFixed(2));
+        return {
+          topic: "5.7 Conditional Probability",
+          prompt: `Given P(A ∩ B) = ${pab} and P(B) = ${pb}, evaluate P(A | B).`,
+          answer: String(cond),
+          solution: `P(A | B) = P(A ∩ B) / P(B) = ${pab} / ${pb} = ${cond}.`
+        };
+      },
+      () => {
+        const n = pick([4, 5, 6]);
+        let fact = 1;
+        for (let i = 2; i <= n; i++) fact *= i;
+        return {
+          topic: "5.1 Permutations",
+          prompt: `In how many distinct ways can ${n} different textbooks be arranged in a row on a shelf?`,
+          answer: String(fact),
+          solution: `${n}! = ${fact} arrangements.`
+        };
+      }
+    ],
+    6: [
+      () => {
+        const ang = rInt(35, 75);
+        return {
+          topic: "6.4 Circle Theorems (Centre vs Circumference)",
+          prompt: `An arc subtends an angle of ${ang}° at the circumference of a circle. Find the angle (in degrees) it subtends at the centre.`,
+          answer: String(2 * ang),
+          solution: `Angle at centre = 2 × angle at circumference = 2 × ${ang}° = ${2 * ang}°. `
+        };
+      },
+      () => {
+        const a = rInt(65, 115);
+        return {
+          topic: "6.4 Cyclic Quadrilateral",
+          prompt: `ABCD is a cyclic quadrilateral with ∠DAB = ${a}°. Find the measure of the opposite angle ∠BCD (in degrees).`,
+          answer: String(180 - a),
+          solution: `Opposite angles of a cyclic quadrilateral sum to 180° ⇒ 180° − ${a}° = ${180 - a}°. `
+        };
+      },
+      () => {
+        const ad = rInt(2, 5), db = rInt(3, 6), ae = rInt(4, 8);
+        const ec = Number(((ae * db) / ad).toFixed(2));
+        return {
+          topic: "6.3 Theorem 12 (Proportional Sides)",
+          prompt: `In ΔABC, DE ∥ BC with AD = ${ad}, DB = ${db}, and AE = ${ae}. Find EC (to 2 dec. places if needed).`,
+          answer: String(ec),
+          solution: `By Theorem 12, AD/DB = AE/EC ⇒ ${ad}/${db} = ${ae}/EC ⇒ EC = ${(ae*db)/ad} ≈ ${ec}.`
+        };
+      },
+      () => {
+        const ang = rInt(25, 60);
+        return {
+          topic: "6.4 Angle in a Semicircle",
+          prompt: `AB is a diameter of a circle and C is a point on the circumference. If ∠CAB = ${ang}°, find ∠CBA (in degrees).`,
+          answer: String(90 - ang),
+          solution: `Angle in a semicircle ∠ACB = 90°, so ∠CBA = 180° − 90° − ${ang}° = ${90 - ang}°. `
+        };
+      }
+    ],
+    7: [
+      () => {
+        const a = rInt(2, 6), x0 = rInt(1, 4);
+        const slope = 3 * a * x0 * x0 - 4;
+        return {
+          topic: "7.4 Power Rule & Tangent Slope",
+          prompt: `Find the slope of the tangent to the curve y = ${a}x³ − 4x + 7 at x = ${x0}.`,
+          answer: String(slope),
+          solution: `dy/dx = ${3*a}x² − 4. At x = ${x0}, dy/dx = ${3*a}(${x0}²) − 4 = ${slope}.`
+        };
+      },
+      () => {
+        const k = rInt(2, 7);
+        return {
+          topic: "7.9 Exponential Derivative at x = 0",
+          prompt: `Given f(x) = 3e^(${k}x) + 2x, evaluate f'(0).`,
+          answer: String(3 * k + 2),
+          solution: `f'(x) = ${3*k}e^(${k}x) + 2. At x = 0, f'(0) = ${3*k}(1) + 2 = ${3*k + 2}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 6);
+        return {
+          topic: "7.10 Logarithmic Derivative",
+          prompt: `If y = ${a} ln(x) + x², find dy/dx when x = 2.`,
+          answer: String(Number((a / 2 + 4).toFixed(2))),
+          solution: `dy/dx = ${a}/x + 2x. At x = 2, dy/dx = ${a}/2 + 4 = ${a/2 + 4}.`
+        };
+      },
+      () => {
+        const a = rInt(3, 8);
+        return {
+          topic: "7.5 Chain Rule",
+          prompt: `Differentiate y = (2x − 1)³ and evaluate dy/dx at x = 1.`,
+          answer: "6",
+          solution: `dy/dx = 3(2x − 1)² · (2) = 6(2x − 1)². At x = 1, dy/dx = 6(1)² = 6.`
+        };
+      }
+    ],
+    8: [
+      () => {
+        const x = pick([30, 45, 60]);
+        const val = x === 30 ? 0.5 : x === 45 ? 1 : 0.87;
+        return {
+          topic: "8.3 Double Angle Identity",
+          prompt: `Evaluate 2 sin(15°) cos(15°) using a double-angle identity.`,
+          answer: "0.5",
+          solution: `2 sin(15°) cos(15°) = sin(2 × 15°) = sin(30°) = 0.5.`
+        };
+      },
+      () => {
+        const a = pick([3, 4, 5]);
+        // cos 2A = 1 - 2 sin^2 A; if sin A = 0.6 -> cos 2A = 1 - 2(0.36) = 0.28
+        return {
+          topic: "8.3 Double Angle cos(2A)",
+          prompt: `Given sin A = 0.6, compute the exact value of cos(2A).`,
+          answer: "0.28",
+          solution: `cos(2A) = 1 − 2 sin²A = 1 − 2(0.6)² = 1 − 0.72 = 0.28.`
+        };
+      },
+      () => {
+        return {
+          topic: "8.2 Compound Angle Expansion",
+          prompt: `Evaluate cos(70°)cos(10°) + sin(70°)sin(10°) as a decimal.`,
+          answer: "0.5",
+          solution: `cos(A − B) = cos A cos B + sin A sin B ⇒ cos(70° − 10°) = cos(60°) = 0.5.`
+        };
+      },
+      () => {
+        return {
+          topic: "8.5 Inverse Trigonometric Value",
+          prompt: `Evaluate tan⁻¹(1) + sin⁻¹(0.5) in degrees.`,
+          answer: "75",
+          solution: `tan⁻¹(1) = 45° and sin⁻¹(0.5) = 30° ⇒ 45° + 30° = 75°.`
+        };
+      }
+    ],
+    9: [
+      () => {
+        const a = rInt(2, 8), d = rInt(2, 6), n = rInt(5, 10);
+        const tn = a + (n - 1) * d;
+        return {
+          topic: "9.2 Arithmetic Term Tₙ",
+          prompt: `An arithmetic sequence has first term a = ${a} and common difference d = ${d}. Find T_${n}.`,
+          answer: String(tn),
+          solution: `T_${n} = ${a} + (${n} − 1)(${d}) = ${tn}.`
+        };
+      },
+      () => {
+        const a = rInt(3, 9), r = pick([0.5, 0.25, 0.2]);
+        const sinf = Number((a / (1 - r)).toFixed(2));
+        return {
+          topic: "9.6 Infinite Geometric Series S∞",
+          prompt: `Find the sum to infinity S∞ of a geometric series with a = ${a} and common ratio r = ${r}.`,
+          answer: String(sinf),
+          solution: `S∞ = a / (1 − r) = ${a} / (1 − ${r}) = ${sinf}.`
+        };
+      },
+      () => {
+        const a = rInt(1, 5), d = rInt(2, 4), n = rInt(6, 10);
+        const sn = (n / 2) * (2 * a + (n - 1) * d);
+        return {
+          topic: "9.3 Arithmetic Series Sum Sₙ",
+          prompt: `Calculate the sum of the first ${n} terms of the arithmetic series ${a} + ${a+d} + ${a+2*d} + ...`,
+          answer: String(sn),
+          solution: `S_${n} = (${n}/2)[2(${a}) + (${n} − 1)(${d})] = ${sn}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 5), r = rInt(2, 3);
+        const t4 = a * Math.pow(r, 3);
+        return {
+          topic: "9.4 Geometric Sequence Tₙ",
+          prompt: `A geometric sequence has T₁ = ${a} and common ratio r = ${r}. Find T₄.`,
+          answer: String(t4),
+          solution: `T₄ = a·r³ = ${a} × ${r}³ = ${t4}.`
+        };
+      }
+    ],
+    10: [
+      () => {
+        const q1 = rInt(18, 28), iqr = pick([8, 10, 12, 14]);
+        const q3 = q1 + iqr;
+        const fence = q3 + 1.5 * iqr;
+        return {
+          topic: "10.5 IQR & Upper Outlier Fence",
+          prompt: `A dataset has Q₁ = ${q1} and Q₃ = ${q3}. Find the upper outlier fence Q₃ + 1.5(IQR).`,
+          answer: String(fence),
+          solution: `IQR = ${q3} − ${q1} = ${iqr}. Upper fence = ${q3} + 1.5(${iqr}) = ${fence}.`
+        };
+      },
+      () => {
+        const freq = rInt(12, 30), width = pick([2, 3, 5, 6]);
+        const fd = Number((freq / width).toFixed(2));
+        return {
+          topic: "10.7 Histogram Frequency Density",
+          prompt: `A histogram class interval of width ${width} contains ${freq} observations. Calculate the frequency density.`,
+          answer: String(fd),
+          solution: `Frequency Density = Frequency / Class Width = ${freq} / ${width} = ${fd}.`
+        };
+      },
+      () => {
+        const vals = [rInt(4,8), rInt(9,13), rInt(14,18), rInt(19,23), rInt(24,30)];
+        return {
+          topic: "10.4 Median of Ordered Dataset",
+          prompt: `Find the median of the dataset: ${vals.join(", ")}.`,
+          answer: String(vals[2]),
+          solution: `For 5 ordered values, the middle (3rd) value is ${vals[2]}.`
+        };
+      },
+      () => {
+        const base = rInt(10, 20);
+        return {
+          topic: "10.5 Linear Scaling of Standard Deviation",
+          prompt: `A dataset has standard deviation σ = 4. If every observation is multiplied by 3 and increased by ${base}, find the new standard deviation.`,
+          answer: "12",
+          solution: `Adding a constant does not affect spread; multiplying by 3 scales σ by 3 ⇒ 3 × 4 = 12.`
+        };
+      }
+    ],
+    11: [
+      () => {
+        const h = rInt(-4, 4), k = rInt(-4, 4), r = rInt(3, 9);
+        const c = h * h + k * k - r * r;
+        return {
+          topic: "11.2 Circle Radius from General Form",
+          prompt: `Find the radius of the circle x² + y² ${-2*h >= 0 ? '+ ' + (-2*h) : '− ' + Math.abs(2*h)}x ${-2*k >= 0 ? '+ ' + (-2*k) : '− ' + Math.abs(2*k)}y ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)} = 0.`,
+          answer: String(r),
+          solution: `Centre is (${h}, ${k}), so r = √(${h}² + ${k}² − (${c})) = √${r*r} = ${r}.`
+        };
+      },
+      () => {
+        const r1 = rInt(4, 9), r2 = rInt(2, 6);
+        return {
+          topic: "11.6 Externally Touching Circles",
+          prompt: `Two circles of radii ${r1} cm and ${r2} cm touch externally. Find the distance between their centres (in cm).`,
+          answer: String(r1 + r2),
+          solution: `For externally touching circles, d = r₁ + r₂ = ${r1} + ${r2} = ${r1 + r2} cm.`
+        };
+      },
+      () => {
+        const h = rInt(2, 8), k = rInt(3, 9);
+        return {
+          topic: "11.7 Circle Touching the x-axis",
+          prompt: `A circle with centre (${h}, ${k}) touches the x-axis. State the radius of the circle.`,
+          answer: String(k),
+          solution: `Touching the x-axis means radius r = |y_centre| = ${k}.`
+        };
+      },
+      () => {
+        const r1 = rInt(8, 14), r2 = rInt(2, 6);
+        return {
+          topic: "11.6 Internally Touching Circles",
+          prompt: `Two circles of radii ${r1} and ${r2} touch internally. Find the distance between their centres.`,
+          answer: String(r1 - r2),
+          solution: `For internally touching circles, d = |r₁ − r₂| = ${r1} − ${r2} = ${r1 - r2}.`
+        };
+      }
+    ],
+    12: [
+      () => {
+        const k = rInt(2, 5);
+        // log_2(x) + log_2(4) = k => 4x = 2^k => x = 2^(k-2)
+        const x = Math.pow(2, k - 2);
+        return {
+          topic: "12.9 Logarithmic Equations",
+          prompt: `Solve for x: log₂(x) + log₂(4) = ${k}.`,
+          answer: String(x),
+          solution: `log₂(4x) = ${k} ⇒ 4x = 2^${k} ⇒ x = 2^${k-2} = ${x}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 7), d = rInt(3, 6);
+        // |x - a| = d -> larger root is a + d
+        return {
+          topic: "12.3 Modulus Equations",
+          prompt: `Solve |x − ${a}| = ${d} and enter the larger solution.`,
+          answer: String(a + d),
+          solution: `x − ${a} = ±${d} ⇒ x = ${a + d} or x = ${a - d}. Larger solution = ${a + d}.`
+        };
+      },
+      () => {
+        const p = rInt(2, 5);
+        // 3^(2x - 1) = 3^p -> x = (p + 1)/2
+        const x = (p + 1) / 2;
+        return {
+          topic: "12.7 Exponential Equations",
+          prompt: `Solve 3^(2x − 1) = ${Math.pow(3, p)} for x.`,
+          answer: String(x),
+          solution: `2x − 1 = ${p} ⇒ 2x = ${p + 1} ⇒ x = ${x}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 6);
+        return {
+          topic: "12.9 Change of Base / Log Identity",
+          prompt: `Evaluate log₃(${Math.pow(3, a)}) + ln(e²).`,
+          answer: String(a + 2),
+          solution: `log₃(3^${a}) + ln(e²) = ${a} + 2 = ${a + 2}.`
+        };
+      }
+    ],
+    13: [
+      () => {
+        const pairs = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10]];
+        const [a, b, mod] = pick(pairs);
+        return {
+          topic: "13.4 Modulus of Complex Number",
+          prompt: `Compute the modulus |z| of the complex number z = ${a} − ${b}i.`,
+          answer: String(mod),
+          solution: `|z| = √(${a}² + (−${b})²) = √(${a*a + b*b}) = ${mod}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 6), b = rInt(1, 5);
+        const prod = a * a + b * b;
+        return {
+          topic: "13.3 Complex Conjugate Product z·z̄",
+          prompt: `Given z = ${a} + ${b}i, evaluate z · z̄.`,
+          answer: String(prod),
+          solution: `z · z̄ = a² + b² = ${a}² + ${b}² = ${prod}.`
+        };
+      },
+      () => {
+        const n = pick([4, 6, 8]);
+        // (1 + i)^n: r = sqrt(2), mod = (sqrt(2))^n = 2^(n/2)
+        const mod = Math.pow(2, n / 2);
+        return {
+          topic: "13.9 De Moivre's Theorem Modulus",
+          prompt: `Find the modulus |z^${n}| where z = 1 + i.`,
+          answer: String(mod),
+          solution: `|z| = √2 ⇒ |z^${n}| = (√2)^${n} = 2^${n/2} = ${mod}.`
+        };
+      },
+      () => {
+        const k = rInt(1, 4);
+        // i^(4k + 2) = -1
+        return {
+          topic: "13.2 Powers of i",
+          prompt: `Evaluate i^${4 * k + 2} as a real integer.`,
+          answer: "-1",
+          solution: `i^${4*k + 2} = (i⁴)^${k} · i² = 1 · (−1) = −1.`
+        };
+      }
+    ],
+    14: [
+      () => {
+        const area = rInt(10, 25), k = pick([1.5, 2, 2.5, 3]);
+        const imgArea = area * k * k;
+        return {
+          topic: "14.1 Area Scaling under Enlargement",
+          prompt: `A triangle of area ${area} cm² undergoes an enlargement of scale factor k = ${k}. Calculate the image area (cm²).`,
+          answer: String(imgArea),
+          solution: `Area_image = k² × Area_object = (${k})² × ${area} = ${imgArea} cm².`
+        };
+      },
+      () => {
+        const len = rInt(4, 12), k = pick([1.5, 2.5, 3.5]);
+        return {
+          topic: "14.1 Linear Scaling under Enlargement",
+          prompt: `A segment of length ${len} cm is enlarged by scale factor k = ${k}. Find the length of its image (cm).`,
+          answer: String(len * k),
+          solution: `|A'B'| = k × |AB| = ${k} × ${len} = ${len * k} cm.`
+        };
+      },
+      () => {
+        const obj = rInt(8, 16), k = 3;
+        return {
+          topic: "14.1 Finding Scale Factor from Areas",
+          prompt: `Under an enlargement, a shape of area ${obj} cm² maps to an image of area ${obj * 9} cm². Find the positive scale factor k.`,
+          answer: "3",
+          solution: `k² = ${obj * 9} / ${obj} = 9 ⇒ k = 3.`
+        };
+      },
+      () => {
+        const med = pick([9, 12, 15, 18]);
+        return {
+          topic: "14.2 Centroid Median Division (2:1)",
+          prompt: `A median of a triangle has total length ${med} cm. Find the distance from the vertex to the centroid (cm).`,
+          answer: String((2 * med) / 3),
+          solution: `The centroid divides each median in the ratio 2:1 from the vertex ⇒ (2/3) × ${med} = ${(2*med)/3} cm.`
+        };
+      }
+    ],
+    15: [
+      () => {
+        const b = rInt(2, 5);
+        return {
+          topic: "15.4 Definite Integral Evaluation",
+          prompt: `Evaluate the definite integral ∫₀^${b} 3x² dx.`,
+          answer: String(b * b * b),
+          solution: `[x³]₀^${b} = ${b}³ − 0 = ${b*b*b}.`
+        };
+      },
+      () => {
+        const b = pick([2, 4, 6]);
+        // Avg value of f(x) = 2x on [0, b] is b
+        return {
+          topic: "15.6 Average Value of a Function",
+          prompt: `Calculate the average value of f(x) = 2x over the interval [0, ${b}].`,
+          answer: String(b),
+          solution: `f_avg = (1/${b}) ∫₀^${b} 2x dx = (1/${b}) [x²]₀^${b} = ${b}² / ${b} = ${b}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 6);
+        return {
+          topic: "15.2 Integrating Trigonometric Functions",
+          prompt: `Evaluate ∫₀^(π/2) ${a} cos(x) dx.`,
+          answer: String(a),
+          solution: `[${a} sin x]₀^(π/2) = ${a}(1 − 0) = ${a}.`
+        };
+      },
+      () => {
+        const k = rInt(2, 5);
+        return {
+          topic: "15.5 Area Under Linear Curve",
+          prompt: `Find the area bounded by y = ${k}x, the x-axis, and the line x = 4.`,
+          answer: String(8 * k),
+          solution: `∫₀⁴ ${k}x dx = [${k}x²/2]₀⁴ = ${k}(16)/2 = ${8 * k}.`
+        };
+      }
+    ],
+    16: [
+      () => {
+        const h = rInt(2, 6);
+        // f(x) = x^2 - 2hx + 5 -> min at x = h
+        return {
+          topic: "16.2 Stationary Point Location",
+          prompt: `Find the x-coordinate of the local minimum of f(x) = x² − ${2 * h}x + 9.`,
+          answer: String(h),
+          solution: `f'(x) = 2x − ${2*h} = 0 ⇒ x = ${h}.`
+        };
+      },
+      () => {
+        const b = rInt(2, 6);
+        // f(x) = x^3 - 3b x^2 + 4 -> f''(x) = 6x - 6b = 0 -> inflection at x = b
+        return {
+          topic: "16.2 Point of Inflection",
+          prompt: `Find the x-coordinate of the point of inflection of f(x) = x³ − ${3 * b}x² + 5x − 1.`,
+          answer: String(b),
+          solution: `f'(x) = 3x² − ${6*b}x + 5 ⇒ f''(x) = 6x − ${6*b} = 0 ⇒ x = ${b}.`
+        };
+      },
+      () => {
+        const rate = rInt(2, 5);
+        // Area of square A = x^2, dx/dt = rate, find dA/dt when x = 5 -> 2(5)(rate) = 10*rate
+        return {
+          topic: "16.6 Related Rates of Change",
+          prompt: `The side length x of a square increases at ${rate} cm/s. Find the rate of increase of its area dA/dt (in cm²/s) when x = 5 cm.`,
+          answer: String(10 * rate),
+          solution: `A = x² ⇒ dA/dt = 2x(dx/dt) = 2(5)(${rate}) = ${10 * rate} cm²/s.`
+        };
+      },
+      () => {
+        const k = rInt(12, 24);
+        // s(t) = kt - 5t^2 -> v(t) = k - 10t -> max height at t = k/10
+        return {
+          topic: "16.5 Kinematics / Rate of Change",
+          prompt: `The height of a ball is s(t) = ${k}t − 5t² metres. Find the time t (in seconds) when its instantaneous velocity is zero.`,
+          answer: String(k / 10),
+          solution: `v(t) = ds/dt = ${k} − 10t = 0 ⇒ t = ${k / 10} s.`
+        };
+      }
+    ],
+    17: [
+      () => {
+        const P = pick([1000, 2000, 5000]), r = pick([5, 10]);
+        const F = P * Math.pow(1 + r/100, 2);
+        return {
+          topic: "17.1 Compound Interest",
+          prompt: `€${P} is invested for 2 years at ${r}% AER compound interest. Calculate the final value (in €).`,
+          answer: String(F),
+          solution: `F = ${P}(1 + ${r/100})² = €${F}.`
+        };
+      },
+      () => {
+        const P = 10000, r = 10;
+        const F = P * Math.pow(0.9, 2);
+        return {
+          topic: "17.2 Reducing-Balance Depreciation",
+          prompt: `A machine costing €10,000 depreciates at 10% per annum (reducing balance). Find its value after 2 years (in €).`,
+          answer: String(F),
+          solution: `F = 10000(1 − 0.10)² = €${F}.`
+        };
+      },
+      () => {
+        return {
+          topic: "17.1 AER to Monthly Rate Conversion",
+          prompt: `An investment advertises an AER of 6%. Calculate the equivalent monthly interest rate as a percentage (to 3 decimal places).`,
+          answer: "0.487",
+          solution: `i_m = (1.06)^(1/12) − 1 = 0.0048675... = 0.487%.`
+        };
+      },
+      () => {
+        const A = rInt(300, 600);
+        return {
+          topic: "17.4 Total Repayment Calculation",
+          prompt: `A borrower makes fixed monthly repayments of €${A} over a 10-year (120-month) loan term. Find the total amount repaid (in €).`,
+          answer: String(A * 120),
+          solution: `Total repaid = ${A} × 120 = €${A * 120}.`
+        };
+      }
+    ],
+    18: [
+      () => {
+        const r = rInt(4, 10), theta = pick([1.5, 2, 2.5]);
+        const arc = r * theta;
+        return {
+          topic: "18.2 Radian Arc Length (l = rθ)",
+          prompt: `A circular sector has radius ${r} cm and central angle ${theta} radians. Calculate the arc length (in cm).`,
+          answer: String(arc),
+          solution: `l = rθ = ${r} × ${theta} = ${arc} cm.`
+        };
+      },
+      () => {
+        const r = rInt(4, 8), theta = pick([0.5, 1.5, 2]);
+        const area = 0.5 * r * r * theta;
+        return {
+          topic: "18.2 Radian Sector Area (½ r²θ)",
+          prompt: `Find the area (in cm²) of a sector of radius ${r} cm and central angle ${theta} radians.`,
+          answer: String(area),
+          solution: `Area = ½ r²θ = ½(${r}²)(${theta}) = ${area} cm².`
+        };
+      },
+      () => {
+        const h = pick([2, 3, 4]);
+        // y values: 0, 5, 8, 5, 0 -> Area = (h/2)[0 + 0 + 2(5 + 8 + 5)] = 18h
+        return {
+          topic: "18.4 Trapezoidal Rule",
+          prompt: `Use the Trapezoidal Rule with interval width h = ${h} to estimate the area for ordinates: 0, 5, 8, 5, 0.`,
+          answer: String(18 * h),
+          solution: `Area ≈ (${h}/2)[0 + 0 + 2(5 + 8 + 5)] = (${h}/2)(36) = ${18 * h}.`
+        };
+      },
+      () => {
+        const r = 3;
+        // Sphere volume = (4/3) pi r^3 = 36 pi -> coeff of pi is 36
+        return {
+          topic: "18.3 Volume of a Sphere",
+          prompt: `The volume of a solid sphere of radius 3 cm is kπ cm³. Find the integer k.`,
+          answer: "36",
+          solution: `V = (4/3)π(3³) = 36π ⇒ k = 36.`
+        };
+      }
+    ],
+    19: [
+      () => {
+        const n = rInt(10, 20), p = pick([0.2, 0.3, 0.4, 0.5]);
+        const mean = Number((n * p).toFixed(2));
+        return {
+          topic: "19.3 Binomial Expected Value (μ = np)",
+          prompt: `X follows a binomial distribution B(${n}, ${p}). Calculate the expected value E(X).`,
+          answer: String(mean),
+          solution: `E(X) = np = ${n} × ${p} = ${mean}.`
+        };
+      },
+      () => {
+        const prize = pick([20, 40, 50]);
+        // 1/10 chance of prize, €3 ticket -> E(net) = 0.1*prize - 3
+        const net = Number((0.1 * prize - 3).toFixed(2));
+        return {
+          topic: "19.2 Expected Net Gain",
+          prompt: `A raffle ticket costs €3 and gives a 0.1 probability of winning €${prize} (and €0 otherwise). Find the expected net gain (in €).`,
+          answer: String(net),
+          solution: `E(net) = 0.1(${prize}) − 3 = €${net}.`
+        };
+      },
+      () => {
+        return {
+          topic: "19.3 Bernoulli Trials",
+          prompt: `A fair coin is tossed 4 times. Calculate the probability of obtaining exactly 2 heads (as a decimal).`,
+          answer: "0.375",
+          solution: `P(X = 2) = ⁴C₂ (0.5)²(0.5)² = 6 / 16 = 0.375.`
+        };
+      },
+      () => {
+        return {
+          topic: "19.3 Binomial Standard Deviation",
+          prompt: `For X ~ B(100, 0.36), calculate the standard deviation σ = √(np(1 − p)).`,
+          answer: "4.8",
+          solution: `σ = √(100 × 0.36 × 0.64) = √23.04 = 4.8.`
+        };
+      }
+    ],
+    20: [
+      () => {
+        const a = rInt(2, 5), b = rInt(1, 6), x = rInt(2, 6);
+        const inv = (x + b) / a;
+        return {
+          topic: "20.4 Inverse Function Evaluation",
+          prompt: `Given f(x) = ${a}x − ${b}, evaluate f⁻¹(${a * x - b}).`,
+          answer: String(x),
+          solution: `f⁻¹(y) = (y + ${b})/${a} ⇒ f⁻¹(${a*x - b}) = ${x}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 4), x = rInt(1, 3);
+        // f(x) = x + a, g(x) = 2x -> f(g(x)) = 2x + a
+        return {
+          topic: "20.2 Composite Functions f(g(x))",
+          prompt: `Given f(x) = x + ${a} and g(x) = 2x, evaluate f(g(${x})).`,
+          answer: String(2 * x + a),
+          solution: `g(${x}) = ${2*x} ⇒ f(${2*x}) = ${2*x} + ${a} = ${2*x + a}.`
+        };
+      },
+      () => {
+        const h = rInt(2, 7), k = rInt(3, 9);
+        return {
+          topic: "20.7 Graph Translations",
+          prompt: `The vertex of y = x² is translated to (${h}, ${k}) under g(x) = (x − h)² + k. State the value of h + k.`,
+          answer: String(h + k),
+          solution: `Vertex is (${h}, ${k}) ⇒ h + k = ${h + k}.`
+        };
+      },
+      () => {
+        const a = rInt(2, 8);
+        return {
+          topic: "20.4 Domain Exclusion of Rational Inverse",
+          prompt: `For f(x) = (3x + 1) / (x − ${a}), state the value of x excluded from the domain of f(x).`,
+          answer: String(a),
+          solution: `Denominator x − ${a} ≠ 0 ⇒ x = ${a} is excluded.`
+        };
+      }
+    ],
+    21: [
+      () => {
+        const mu = rInt(60, 80), sigma = pick([4, 5, 8, 10]), z = pick([-1.5, 1.5, 2, 2.5]);
+        const x = mu + z * sigma;
+        return {
+          topic: "21.4 Standardising Normal Variable",
+          prompt: `Scores follow N(${mu}, ${sigma}²). Calculate the z-score for a raw score of x = ${x}.`,
+          answer: String(z),
+          solution: `z = (x − μ)/σ = (${x} − ${mu})/${sigma} = ${z}.`
+        };
+      },
+      () => {
+        const mu = 50, sigma = 6, z = 1.5;
+        return {
+          topic: "21.4 Inverse Normal Value",
+          prompt: `A normal distribution has mean μ = 50 and standard deviation σ = 6. Find the value x corresponding to z = 1.5.`,
+          answer: "59",
+          solution: `x = μ + zσ = 50 + 1.5(6) = 59.`
+        };
+      },
+      () => {
+        return {
+          topic: "21.3 Empirical Rule (68–95–99.7)",
+          prompt: `Using the Empirical Rule, approximately what percentage of a normal distribution lies within 2 standard deviations of the mean?`,
+          answer: "95",
+          solution: `Approximately 95% of data lies within μ ± 2σ.`
+        };
+      },
+      () => {
+        const xbar = rInt(10, 20);
+        // Line of best fit y = 2x + 3 passes through (xbar, ybar)
+        return {
+          topic: "21.2 Line of Best Fit Centroid",
+          prompt: `A line of best fit has equation y = 2x + 3. If the mean of x is x̄ = ${xbar}, find the mean ȳ.`,
+          answer: String(2 * xbar + 3),
+          solution: `The line of best fit passes through (x̄, ȳ) ⇒ ȳ = 2(${xbar}) + 3 = ${2*xbar + 3}.`
+        };
+      }
+    ],
+    22: [
+      () => {
+        const n = pick([100, 400, 625, 900]);
+        const moe = Number((1 / Math.sqrt(n)).toFixed(3));
+        return {
+          topic: "22.1 Conservative Margin of Error (1/√n)",
+          prompt: `Calculate the 95% conservative margin of error (1/√n) for a poll of sample size n = ${n} (to 3 decimal places).`,
+          answer: String(moe),
+          solution: `Margin of error = 1 / √${n} = 1 / ${Math.sqrt(n)} = ${moe}.`
+        };
+      },
+      () => {
+        const mu0 = 100, xbar = 104, sigma = 12, n = 36;
+        // z = (104 - 100)/(12/6) = 2
+        return {
+          topic: "22.5 Hypothesis Test z-Statistic (Mean)",
+          prompt: `Test H₀: μ = 100 with σ = 12, n = 36, and sample mean x̄ = 104. Compute the test statistic z.`,
+          answer: "2",
+          solution: `z = (x̄ − μ₀)/(σ/√n) = (104 − 100)/(12/6) = 4 / 2 = 2.`
+        };
+      },
+      () => {
+        const xbar = rInt(40, 60);
+        // sigma = 10, n = 25 -> SE = 2 -> upper 95% CI = xbar + 1.96*2 = xbar + 3.92
+        const upper = Number((xbar + 3.92).toFixed(2));
+        return {
+          topic: "22.4 95% Confidence Interval Upper Bound",
+          prompt: `Given x̄ = ${xbar}, σ = 10, and n = 25, find the upper limit of the 95% confidence interval for μ.`,
+          answer: String(upper),
+          solution: `Upper limit = x̄ + 1.96(σ/√n) = ${xbar} + 1.96(10/5) = ${upper}.`
+        };
+      },
+      () => {
+        return {
+          topic: "22.2 Critical z-Value at 5% Two-Tailed Level",
+          prompt: `State the positive critical z-value used to reject H₀ in a two-tailed hypothesis test at the 5% significance level.`,
+          answer: "1.96",
+          solution: `At α = 0.05 (two-tailed), 2.5% lies in each tail, corresponding to |z| > 1.96.`
+        };
+      }
+    ]
   };
+
+  const templates = bank[unitId] || bank[1];
+  return pick(templates)();
 }
 
 // ============================================================================
@@ -2279,18 +3336,24 @@ function renderUnitDetail() {
   } else if (state.unitSubTab === "lab") {
     const pObj = state.labParams[u.id] || {};
     bodyHtml = `
-      <h3 style="font-family:var(--font-serif);font-size:18px;margin-top:0;">${u.labConfig.title}</h3>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0;">${u.labConfig.title}</h3>
+        <button class="btn-secondary" style="padding:4px 10px;font-size:12px;" onclick="resetLabParams(${u.id})">Reset Defaults</button>
+      </div>
       <div class="lab-grid">
         <div class="controls-box">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;">Parameters</div>
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);margin-bottom:10px;">
+            Coefficients &amp; Inputs (Type Any Value or Drag)
+          </div>
           ${u.labConfig.params.map(p => `
             <div class="slider-group">
-              <div class="slider-label">
-                <span>${p.label}</span>
-                <span class="num" id="lbl-${u.id}-${p.key}">${pObj[p.key]}</span>
+              <div class="param-row">
+                <label style="font-size:13px;font-weight:500;" for="num-${u.id}-${p.key}">${p.label}</label>
+                <input type="number" step="any" id="num-${u.id}-${p.key}" class="param-num-input" value="${pObj[p.key]}"
+                  oninput="updateLabParam(${u.id}, '${p.key}', this.value, 'num')">
               </div>
-              <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${pObj[p.key]}"
-                oninput="updateLabParam(${u.id}, '${p.key}', this.value)">
+              <input type="range" id="rng-${u.id}-${p.key}" min="${p.min}" max="${p.max}" step="${p.step}" value="${Math.min(p.max, Math.max(p.min, pObj[p.key]))}"
+                oninput="updateLabParam(${u.id}, '${p.key}', this.value, 'rng')">
             </div>
           `).join("")}
           <table class="readout-table" id="lab-readout-${u.id}">
@@ -2299,7 +3362,7 @@ function renderUnitDetail() {
         </div>
         <div class="graph-frame" id="lab-svg-${u.id}">
           ${buildExactSvg(u.graphType, pObj)}
-          <div class="graph-caption">Live coordinate rendering — adjust sliders to inspect exact values</div>
+          <div class="graph-caption">Live coordinate rendering — type any exact coefficient or drag sliders</div>
         </div>
       </div>
     `;
@@ -2312,6 +3375,7 @@ function renderUnitDetail() {
           <button class="btn-secondary" onclick="newPracticeQ(${u.id})">Generate New Question</button>
         </div>
         <div class="note-block" style="margin-bottom:16px;">
+          ${q.topic ? `<div style="margin-bottom:8px;"><span class="q-topic-pill">${q.topic}</span></div>` : ''}
           <p style="font-size:15px;font-weight:500;margin-top:0;">${q.prompt}</p>
           <div style="display:flex;gap:10px;align-items:center;margin-top:14px;">
             <input type="text" id="prac-input" class="search-input" style="max-width:200px;margin:0;" placeholder="Enter numeric answer...">
@@ -2382,17 +3446,33 @@ function setUnitSubTab(tab) {
   renderUnitDetail();
 }
 
-function updateLabParam(unitId, key, val) {
+function updateLabParam(unitId, key, val, source = "rng") {
   const numVal = parseFloat(val);
+  if (!Number.isFinite(numVal)) return;
   state.labParams[unitId][key] = numVal;
-  document.getElementById(`lbl-${unitId}-${key}`).textContent = numVal;
   const u = UNITS.find(x => x.id === unitId);
+  const pMeta = u.labConfig.params.find(p => p.key === key);
+  if (source !== "num") {
+    const numEl = document.getElementById(`num-${unitId}-${key}`);
+    if (numEl) numEl.value = numVal;
+  }
+  if (source !== "rng" && pMeta) {
+    const rngEl = document.getElementById(`rng-${unitId}-${key}`);
+    if (rngEl) rngEl.value = Math.min(pMeta.max, Math.max(pMeta.min, numVal));
+  }
   document.getElementById(`lab-svg-${unitId}`).innerHTML = `
     ${buildExactSvg(u.graphType, state.labParams[unitId])}
-    <div class="graph-caption">Live coordinate rendering — adjust sliders to inspect exact values</div>
+    <div class="graph-caption">Live coordinate rendering — type any exact coefficient or drag sliders</div>
   `;
   document.getElementById(`lab-readout-${unitId}`).innerHTML = Object.entries(state.labParams[unitId])
     .map(([k, v]) => `<tr><td>Parameter ${k}</td><td>${v}</td></tr>`).join("");
+}
+
+function resetLabParams(unitId) {
+  const u = UNITS.find(x => x.id === unitId);
+  state.labParams[unitId] = {};
+  u.labConfig.params.forEach(p => { state.labParams[unitId][p.key] = p.val; });
+  renderUnitDetail();
 }
 
 function newPracticeQ(unitId) {
@@ -2784,18 +3864,26 @@ function renderExtraContent() {
   } else if (extraTab === "ztool") {
     area.innerHTML = `
       <div style="margin-bottom:16px;">
-        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 4px 0;">Interactive z-Score &amp; Normal Distribution Lookup Simulator</h3>
-        <div style="font-size:13px;color:var(--ink-secondary);">Simulates pages 36–37 of the SEC Formulae and Tables booklet. Compute tail probabilities and inverse cutoffs instantly.</div>
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 4px 0;">Interactive z-Score &amp; Custom Normal Distribution N(μ, σ²) Calculator</h3>
+        <div style="font-size:13px;color:var(--ink-secondary);">Enter any custom z-score directly, or input population mean μ, standard deviation σ, and raw score x to standardise and look up tail probabilities.</div>
       </div>
       <div class="lab-grid">
         <div class="controls-box">
           <div class="slider-group">
-            <div class="slider-label">
-              <span>z-Score Value</span>
-              <span class="num" id="ztool-val-lbl">1.645</span>
+            <div class="param-row">
+              <label style="font-size:13px;font-weight:600;" for="ztool-num">Direct z-Score</label>
+              <input type="number" step="any" id="ztool-num" class="param-num-input" value="1.645" oninput="updateZTool(this.value, 'num')">
             </div>
-            <input type="range" id="ztool-slider" min="-3" max="3" step="0.05" value="1.645" oninput="updateZTool(this.value)">
+            <input type="range" id="ztool-slider" min="-3.5" max="3.5" step="0.01" value="1.645" oninput="updateZTool(this.value, 'rng')">
           </div>
+
+          <div style="border-top:1px solid var(--border-hairline);padding-top:12px;margin-top:12px;">
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px;">Standardise Raw Score x ~ N(μ, σ²)</div>
+            <div class="param-row"><label style="font-size:12.5px;">Mean μ</label><input type="number" step="any" id="zt-mu" class="param-num-input" value="100" oninput="calcCustomNormal()"></div>
+            <div class="param-row"><label style="font-size:12.5px;">Std Dev σ</label><input type="number" step="any" id="zt-sigma" class="param-num-input" value="15" oninput="calcCustomNormal()"></div>
+            <div class="param-row"><label style="font-size:12.5px;">Raw Score x</label><input type="number" step="any" id="zt-x" class="param-num-input" value="124.68" oninput="calcCustomNormal()"></div>
+          </div>
+
           <table class="readout-table">
             <tr><td>P(Z ≤ z) [Left Tail]</td><td id="zt-left">0.9500</td></tr>
             <tr><td>P(Z > z) [Right Tail]</td><td id="zt-right">0.0500</td></tr>
@@ -2827,9 +3915,26 @@ function renderExtraContent() {
   }
 }
 
-function updateZTool(val) {
+function calcCustomNormal() {
+  const mu = parseFloat(document.getElementById("zt-mu").value);
+  const sigma = parseFloat(document.getElementById("zt-sigma").value);
+  const x = parseFloat(document.getElementById("zt-x").value);
+  if (!Number.isFinite(mu) || !Number.isFinite(sigma) || sigma <= 0 || !Number.isFinite(x)) return;
+  const z = (x - mu) / sigma;
+  updateZTool(z, "custom");
+}
+
+function updateZTool(val, source = "rng") {
   const z = parseFloat(val);
-  document.getElementById("ztool-val-lbl").textContent = z.toFixed(3);
+  if (!Number.isFinite(z)) return;
+  if (source !== "num") {
+    const nEl = document.getElementById("ztool-num");
+    if (nEl) nEl.value = Number(z.toFixed(4));
+  }
+  if (source !== "rng") {
+    const rEl = document.getElementById("ztool-slider");
+    if (rEl) rEl.value = Math.min(3.5, Math.max(-3.5, z));
+  }
   // Approximation of normal CDF
   function erf(x) {
     const t = 1.0 / (1.0 + 0.5 * Math.abs(x));
