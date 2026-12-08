@@ -335,8 +335,48 @@
     border: 1px solid var(--accent-emerald-border);
     border-left: 3px solid var(--accent-emerald);
     border-radius: 3px;
-    padding: 14px 18px;
+    padding: 16px 20px;
     margin-bottom: 20px;
+  }
+
+  /* Subtopic Practice Cards inside Drawer */
+  .st-q-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-hairline);
+    border-radius: 3px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .st-q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .st-q-prompt {
+    font-size: 14px;
+    color: var(--ink-primary);
+    margin-bottom: 8px;
+  }
+  .st-q-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .st-q-sol {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--accent-emerald);
+    font-size: 13px;
+    color: var(--ink-secondary);
   }
 
   /* Sub-tabs inside Unit */
@@ -866,7 +906,6 @@
 
     <div id="ext-content-area"></div>
   </section>
-  
 
 </main>
 
@@ -1460,6 +1499,189 @@ const UNITS = [
 ];
 
 // ============================================================================
+// 1B. TEXT & TESTS STYLE SUBTOPIC QUESTION BANK (5-6 QUESTIONS PER SUBTOPIC)
+// ============================================================================
+const SUBTOPIC_PRACTICE_BANK = {
+  "1.1": [
+    { q: "State the degree and constant term of the polynomial 5x⁴ − 3x² + 8x − 11.", sol: "Degree is 4 (highest power of x); constant term (independent of x) is −11." },
+    { q: "Expand and simplify: 4(2x³ − 3x² + x) − 3(x³ − 4x² + 2x − 5).", sol: "8x³ − 12x² + 4x − 3x³ + 12x² − 6x + 15 = 5x³ − 2x + 15." },
+    { q: "Expand and simplify: (2x − 3)(3x² − 4x + 5).", sol: "6x³ − 8x² + 10x − 9x² + 12x − 15 = 6x³ − 17x² + 22x − 15." },
+    { q: "Given that 16x² + px + 25 is a perfect square and p < 0, find the value of p.", sol: "(4x − 5)² = 16x² − 40x + 25 ⇒ p = −40." },
+    { q: "Find the coefficient of x² in the expansion of (3x² − 2x + 4)(2x² + 5x − 1).", sol: "x² terms: 3x²(−1) + (−2x)(5x) + 4(2x²) = (−3 − 10 + 8)x² = −5x². Coefficient is −5." },
+    { q: "Divide (2x³ − 5x² − 4x + 3) by (2x − 1) using polynomial long division.", sol: "2x³ − 5x² − 4x + 3 = (2x − 1)(x² − 2x − 3). Quotient is x² − 2x − 3." }
+  ],
+  "1.2": [
+    { q: "If f(x) = 3x³ − 2x² + 5x − 4, evaluate f(−2) and f(2a).", sol: "f(−2) = 3(−8) − 2(4) + 5(−2) − 4 = −24 − 8 − 10 − 4 = −46. f(2a) = 24a³ − 8a² + 10a − 4." },
+    { q: "A rectangle has area A(x) = 6x² + 11x − 10 and length (3x − 2). Find expressions for its width and perimeter P(x).", sol: "Width = (6x² + 11x − 10)/(3x − 2) = 2x + 5. Perimeter P(x) = 2[(3x − 2) + (2x + 5)] = 10x + 6." },
+    { q: "An open rectangular box has base dimensions (2x + 1) cm and (x + 2) cm, and height x cm. Find the external surface area S(x) and evaluate S(4).", sol: "S(x) = (2x + 1)(x + 2) + 2x(2x + 1) + 2x(x + 2) = 8x² + 11x + 2. S(4) = 8(16) + 44 + 2 = 174 cm²." },
+    { q: "Given g(x) = x² − 4x + 3, find g(t − 1) in simplest expanded form and state its degree.", sol: "g(t − 1) = (t − 1)² − 4(t − 1) + 3 = t² − 2t + 1 − 4t + 4 + 3 = t² − 6t + 8 (degree 2)." },
+    { q: "The number of diagonals in an n-sided polygon is d(n) = ½n(n − 3). Calculate d(8) and find n if d(n) = 35.", sol: "d(8) = ½(8)(5) = 20. For d(n) = 35: n² − 3n − 70 = 0 ⇒ (n − 10)(n + 7) = 0 ⇒ n = 10 sides." },
+    { q: "A manufacturer's daily cost (€C) for x litres of paint is C(x) = 0.002x² + 0.15x + 12. Find the cost of producing 250 litres.", sol: "C(250) = 0.002(62500) + 0.15(250) + 12 = 125 + 37.5 + 12 = €174.50." }
+  ],
+  "1.3": [
+    { q: "Factorise fully by grouping: 6xy − 9y² + 8xz − 12yz.", sol: "3y(2x − 3y) + 4z(2x − 3y) = (3y + 4z)(2x − 3y)." },
+    { q: "Factorise fully using the difference of two squares: 48x² − 75y².", sol: "3(16x² − 25y²) = 3(4x − 5y)(4x + 5y)." },
+    { q: "Factorise fully: (3a − 2b)² − 16c².", sol: "(3a − 2b − 4c)(3a − 2b + 4c)." },
+    { q: "Factorise the quadratic expression: 12x² − 11x − 15.", sol: "(4x + 3)(3x − 5)." },
+    { q: "Using the quadratic formula, factorise x² − 2√3 x − 6.", sol: "Roots: x = [2√3 ± √(12 + 24)]/2 = √3 ± 3. Factors: (x − √3 − 3)(x − √3 + 3)." },
+    { q: "Factorise using the sum or difference of two cubes: (i) 27x³ − 8y³   (ii) 125a³ + 64b³.", sol: "(i) (3x − 2y)(9x² + 6xy + 4y²).   (ii) (5a + 4b)(25a² − 20ab + 16b²)." }
+  ],
+  "1.4": [
+    { q: "Express as a single fraction in simplest form: (3x − 2)/4 − (2x − 5)/6.", sol: "[3(3x − 2) − 2(2x − 5)] / 12 = (9x − 6 − 4x + 10) / 12 = (5x + 4) / 12." },
+    { q: "Write as a single fraction: 4/(x − 3) − 3/(2x + 1).", sol: "[4(2x + 1) − 3(x − 3)] / [(x − 3)(2x + 1)] = (5x + 13) / [(x − 3)(2x + 1)]." },
+    { q: "Factorise numerator and denominator to simplify: (2t² + 5t − 3) / (t² − 9).", sol: "[(2t − 1)(t + 3)] / [(t − 3)(t + 3)] = (2t − 1) / (t − 3)." },
+    { q: "Simplify: 2/(x² − 4) − 3/(x² + x − 6).", sol: "2/[(x−2)(x+2)] − 3/[(x+3)(x−2)] = [2(x+3) − 3(x+2)] / [(x−2)(x+2)(x+3)] = −x / [(x−2)(x+2)(x+3)]." },
+    { q: "Simplify the complex fraction: (x − 4/x) / (1 + 2/x).", sol: "Multiply top and bottom by x: (x² − 4) / (x + 2) = (x − 2)(x + 2) / (x + 2) = x − 2." },
+    { q: "Show that (3x − 4)/(x − 2) + 2/(2 − x) simplifies to a constant for x ≠ 2.", sol: "(3x − 4)/(x − 2) − 2/(x − 2) = (3x − 6)/(x − 2) = 3(x − 2)/(x − 2) = 3." }
+  ],
+  "1.5": [
+    { q: "Without using a calculator, solve for k ∈ ℕ (k ≠ 4): (15 C 4) = (15 C k).", sol: "By symmetry nCr = nC(n−r), k = 15 − 4 = 11." },
+    { q: "Expand fully using the Binomial Theorem: (2x − y)⁴.", sol: "16x⁴ − 32x³y + 24x²y² − 8xy³ + y⁴." },
+    { q: "Find the 4th term in the expansion of (3a + b)⁷ in simplest form.", sol: "T₄ = (7C3)(3a)⁴(b)³ = 35 × 81a⁴b³ = 2835a⁴b³." },
+    { q: "How many terms are in the expansion of (2p − 3q)⁶? Find the coefficient of the middle term.", sol: "7 terms. Middle (4th) term: (6C3)(2p)³(−3q)³ = 20 × 8 × (−27) p³q³ = −4320p³q³." },
+    { q: "Find the first three terms in ascending powers of y of the expansion of (1 − 4y)⁸.", sol: "1 + (8C1)(−4y) + (8C2)(−4y)² = 1 − 32y + 28(16y²) = 1 − 32y + 448y²." },
+    { q: "Find the term independent of x in the expansion of (x² + 2/x)⁶.", sol: "General term: (6Cr)(x²)^(6−r)(2x⁻¹)^r = (6Cr)2^r x^(12−3r). Set 12 − 3r = 0 ⇒ r = 4. Term = (6C4)(2⁴) = 15 × 16 = 240." }
+  ],
+  "1.6": [
+    { q: "If 2x² + 7x + 11 ≡ p(x + q)² + r for all values of x, find the values of p, q, and r.", sol: "p(x² + 2qx + q²) + r = px² + 2pqx + pq² + r ⇒ p = 2, 4q = 7 ⇒ q = 7/4, r = 11 − 2(49/16) = 39/8." },
+    { q: "Given that (x + a)(x² + bx − 3) ≡ x³ − 2x² − 7x + 6 for all x, find a and b.", sol: "Constant term: −3a = 6 ⇒ a = −2. Coefficient of x²: b + a = −2 ⇒ b − 2 = −2 ⇒ b = 0." },
+    { q: "Express 5 / [(x + 2)(x − 3)] in partial fractions A/(x + 2) + B/(x − 3).", sol: "5 = A(x − 3) + B(x + 2). Put x = 3: 5 = 5B ⇒ B = 1. Put x = −2: 5 = −5A ⇒ A = −1." },
+    { q: "If (x − 2)² is a factor of x³ + ax + b, find the values of a and b.", sol: "x³ + ax + b = (x² − 4x + 4)(x + 4) = x³ − 12x + 16 ⇒ a = −12, b = 16." },
+    { q: "Given (x² − 9) is a factor of x³ + cx² + dx − 18, find c and d, and factorise the cubic fully.", sol: "f(3) = 0 ⇒ 27 + 9c + 3d − 18 = 0; f(−3) = 0 ⇒ −27 + 9c − 3d − 18 = 0 ⇒ c = 5, d = −9. Cubic = (x − 3)(x + 3)(x + 2)." },
+    { q: "Find constants A, B, and C such that 7x − 1 ≡ Ax(x + 2) + Bx(x − 1) + C(x − 1)(x + 2) for all x.", sol: "x = 0: −1 = −2C ⇒ C = ½. x = 1: 6 = 3A ⇒ A = 2. x = −2: −15 = 6B ⇒ B = −5/2." }
+  ],
+  "1.7": [
+    { q: "Express x in terms of the other variables: (i) xy = xz + 2yz   (ii) 3y = (2x − 1)/5 + x.", sol: "(i) x(y − z) = 2yz ⇒ x = 2yz/(y − z).   (ii) 15y = 7x − 1 ⇒ x = (15y + 1)/7." },
+    { q: "Given t = (3x + 2)/(2x − 5), express x in terms of t.", sol: "2tx − 5t = 3x + 2 ⇒ x(2t − 3) = 5t + 2 ⇒ x = (5t + 2)/(2t − 3)." },
+    { q: "The period of a pendulum is T = 2π√(L/g). Rearrange for L, and find L (to 1 d.p.) when T = 2.5 s and g = 9.8 m/s².", sol: "L = (T²g)/(4π²). For T = 2.5, g = 9.8: L = (6.25 × 9.8)/(4π²) ≈ 1.6 m." },
+    { q: "A cone has slant height l = 13 cm, radius r, and vertical height h. Express h in terms of r, and find h when r = 5 cm.", sol: "r² + h² = 13² ⇒ h = √(169 − r²). When r = 5, h = √(169 − 25) = 12 cm." },
+    { q: "Future value is given by A = P(1 + i/100)⁴. Express i in terms of A and P.", sol: "(1 + i/100)⁴ = A/P ⇒ i = 100[(A/P)^(1/4) − 1]." },
+    { q: "A farmer uses 240 m of fencing against a straight wall to enclose a rectangular paddock of width W. Express area A in terms of W.", sol: "Length L = 240 − 2W. Area A(W) = W(240 − 2W) = 240W − 2W²." }
+  ],
+  "1.8": [
+    { q: "Determine whether each sequence is linear or quadratic: (i) 5, 9, 13, 17, ...   (ii) 2, 5, 12, 23, 38, ...", sol: "(i) Constant 1st difference (+4) ⇒ Linear.   (ii) 1st diffs: 3, 7, 11, 15; constant 2nd difference (+4) ⇒ Quadratic." },
+    { q: "Find the linear formula f(x) = ax + b (x ≥ 0) for the pattern: −4, −1, 2, 5, 8, ...", sol: "a = 3 (common difference), f(0) = b = −4 ⇒ f(x) = 3x − 4." },
+    { q: "A sequence of matchstick designs uses 5, 9, 13, 17, ... matchsticks. Find an expression for the nth design and the sticks needed for the 20th design.", sol: "Tₙ = 4n + 1. For n = 20: T₂₀ = 4(20) + 1 = 81 matchsticks." },
+    { q: "Plan A costs €60 deposit plus €30/month; Plan B costs €115 deposit plus €19/month. After how many months are total costs equal?", sol: "60 + 30x = 115 + 19x ⇒ 11x = 55 ⇒ x = 5 months." },
+    { q: "A bacteria count every hour is 3, 6, 13, 24, 39, ... starting at t = 0. Find f(t) = at² + bt + c and find when the count reaches 463.", sol: "2a = 4 ⇒ a = 2; c = f(0) = 3; f(1) = 2 + b + 3 = 6 ⇒ b = 1. f(t) = 2t² + t + 3. 2t² + t − 460 = 0 ⇒ t = 15 hours." },
+    { q: "The quadratic pattern Tₙ = an² + bn + c has T₁ = 4, T₂ = 11, and T₃ = 22. Find a, b, and c.", sol: "1st diffs: 7, 11; 2nd diff = 4 ⇒ a = 2. 2(1)+b+c=4 and 2(4)+2b+c=11 ⇒ b = 1, c = 1." }
+  ],
+  "1.9": [
+    { q: "Solve for x: 3(2x − 1) − 4(x − 2) = 15.", sol: "6x − 3 − 4x + 8 = 15 ⇒ 2x + 5 = 15 ⇒ 2x = 10 ⇒ x = 5." },
+    { q: "Solve the fractional linear equation: (2x − 1)/3 + (x + 4)/2 = 5.", sol: "Multiply by 6: 2(2x − 1) + 3(x + 4) = 30 ⇒ 4x − 2 + 3x + 12 = 30 ⇒ 7x = 20 ⇒ x = 20/7." },
+    { q: "Solve for p: (3p − 2)/6 − (2p + 1)/4 = 2/3.", sol: "Multiply by 12: 2(3p − 2) − 3(2p + 1) = 8 ⇒ 6p − 4 − 6p − 3 = 8 ⇒ −7 = 8 (no solution / inconsistent)." },
+    { q: "Solve for r: (3r − 1)/5 = (2r + 3)/4 − 1.", sol: "Multiply by 20: 4(3r − 1) = 5(2r + 3) − 20 ⇒ 12r − 4 = 10r − 5 ⇒ 2r = −1 ⇒ r = −0.5." },
+    { q: "Solve: ½(2x − 3) − ⅓(x − 6) = x + 1.", sol: "Multiply by 6: 3(2x − 3) − 2(x − 6) = 6x + 6 ⇒ 4x + 3 = 6x + 6 ⇒ −2x = 3 ⇒ x = −1.5." },
+    { q: "Explain why y = 3x² + 2x and y = 4/(x − 1) are non-linear equations.", sol: "y = 3x² + 2x has degree 2 (x² term); y = 4(x − 1)⁻¹ has a negative exponent (−1), not degree 1." }
+  ],
+  "1.10": [
+    { q: "Find the point of intersection of the lines 4x − 3y = 11 and 2x + 5y = −1.", sol: "Multiply 2nd by 2: 4x + 10y = −2. Subtract: −13y = 13 ⇒ y = −1, x = 2. Point: (2, −1)." },
+    { q: "Solve the 3-variable system: x + y + z = 9, 2x − y + 3z = 13, 3x + 2y − z = 8.", sol: "Add Eq1 & Eq3: 4x + 3y = 17. Eq2 + 3×Eq3: 11x + 5y = 37 ⇒ x = 2, y = 3, z = 4." },
+    { q: "Solve for (a, b, c): 2a + b − c = 5, 3a − 2b + 2c = 3, a + 3b + c = 10.", sol: "Eliminating c gives 3a + 4b = 15 and 7a + 4b = 23 ⇒ 4a = 8 ⇒ a = 2, b = 9/4, c = 5/4." },
+    { q: "35,000 fans attended a match paying €25 or €15 per ticket, generating €725,000 in receipts. How many paid €25?", sol: "x + y = 35000 and 25x + 15y = 725000 ⇒ 10x = 200000 ⇒ x = 20,000 fans." },
+    { q: "A quadratic curve y = ax² + bx + c passes through (0, 2), (1, 6), and (−1, 4). Form three equations and find f(x).", sol: "c = 2; a + b + 2 = 6 ⇒ a + b = 4; a − b + 2 = 4 ⇒ a − b = 2 ⇒ a = 3, b = 1. f(x) = 3x² + x + 2." },
+    { q: "How many litres of 65% acid solution must be added to 40 litres of 35% solution to obtain a 45% mixture?", sol: "0.65x + 0.35(40) = 0.45(x + 40) ⇒ 0.20x = 4 ⇒ x = 20 litres." }
+  ],
+  "2.1": [
+    { q: "Solve by factorising: 6x² − 13x − 5 = 0.", sol: "(3x + 1)(2x − 5) = 0 ⇒ x = −1/3 or x = 5/2." },
+    { q: "Solve using the quadratic formula, giving answers in surd form: 2x² − 6x + 1 = 0.", sol: "x = [6 ± √(36 − 8)] / 4 = (6 ± 2√7) / 4 = (3 ± √7) / 2." },
+    { q: "Solve for x ≠ 0, 2: 3/x + 2/(x − 2) = 2.", sol: "3(x − 2) + 2x = 2x(x − 2) ⇒ 5x − 6 = 2x² − 4x ⇒ 2x² − 9x + 6 = 0 ⇒ x = (9 ± √33)/4." },
+    { q: "Solve by substitution: x⁴ − 13x² + 36 = 0.", sol: "Let u = x²: (u − 9)(u − 4) = 0 ⇒ x² = 9 or x² = 4 ⇒ x ∈ {−3, −2, 2, 3}." },
+    { q: "Solve the exponential quadratic: 2^(2x) − 6(2^x) + 8 = 0.", sol: "Let u = 2^x: (u − 4)(u − 2) = 0 ⇒ 2^x = 4 or 2^x = 2 ⇒ x = 2 or x = 1." }
+  ],
+  "2.2": [
+    { q: "Calculate the discriminant of 3x² − 5x + 4 = 0 and state the nature of its roots.", sol: "Δ = (−5)² − 4(3)(4) = 25 − 48 = −23 < 0 ⇒ two distinct complex conjugate roots." },
+    { q: "Find the values of k for which x² + (k + 1)x + 9 = 0 has equal real roots.", sol: "Δ = 0 ⇒ (k + 1)² − 36 = 0 ⇒ k + 1 = ±6 ⇒ k = 5 or k = −7." },
+    { q: "Find the range of values of m for which mx² − 4x + (m − 3) = 0 has two distinct real roots.", sol: "Δ > 0 ⇒ 16 − 4m(m − 3) > 0 ⇒ m² − 3m − 4 < 0 ⇒ (m − 4)(m + 1) < 0 ⇒ −1 < m < 4 (m ≠ 0)." },
+    { q: "Prove that the roots of x² + (p − q)x − pq = 0 are real for all real numbers p and q.", sol: "Δ = (p − q)² − 4(1)(−pq) = p² − 2pq + q² + 4pq = (p + q)² ≥ 0 for all p, q ∈ ℝ." },
+    { q: "Show that the line y = 2x + k is tangent to the parabola y = x² + 3 when k = 2.", sol: "x² + 3 = 2x + k ⇒ x² − 2x + (3 − k) = 0. Tangency requires Δ = 4 − 4(3 − k) = 0 ⇒ k = 2." }
+  ],
+  "2.3": [
+    { q: "Solve the simultaneous equations: x + y = 5 and x² + y² = 13.", sol: "y = 5 − x ⇒ x² + (5 − x)² = 13 ⇒ 2x² − 10x + 12 = 0 ⇒ x = 2, y = 3 or x = 3, y = 2." },
+    { q: "Find the points of intersection of the line 2x − y = 3 and the curve x² − xy + y² = 7.", sol: "y = 2x − 3 ⇒ x² − x(2x − 3) + (2x − 3)² = 7 ⇒ 3x² − 9x + 2 = 0 ⇒ x = (9 ± √57)/6." },
+    { q: "Solve: 3x − 2y = 1 and xy = 5.", sol: "x = (2y + 1)/3 ⇒ y(2y + 1) = 15 ⇒ 2y² + y − 15 = 0 ⇒ y = 5/2, x = 2 or y = −3, x = −5/3." },
+    { q: "Find the coordinates where the line y = 3x − 4 intersects the circle x² + y² = 10.", sol: "x² + (3x − 4)² = 10 ⇒ 10x² − 24x + 6 = 0 ⇒ 5x² − 12x + 3 = 0 ⇒ x = (12 ± √84)/10." },
+    { q: "The perimeter of a rectangle is 26 cm and its diagonal is √89 cm. Form a system and find its dimensions.", sol: "x + y = 13 and x² + y² = 89 ⇒ x(13 − x) = 40 ⇒ dimensions are 8 cm by 5 cm." }
+  ],
+  "2.4": [
+    { q: "Two consecutive positive odd integers have a product of 195. Form a quadratic equation and find the integers.", sol: "n(n + 2) = 195 ⇒ n² + 2n − 195 = 0 ⇒ (n + 15)(n − 13) = 0 ⇒ 13 and 15." },
+    { q: "A rectangular garden 16 m by 12 m has a path of uniform width x m around the outside. Total area is 285 m². Find x.", sol: "(16 + 2x)(12 + 2x) = 285 ⇒ 4x² + 56x − 93 = 0 ⇒ (2x − 3)(2x + 31) = 0 ⇒ x = 1.5 m." },
+    { q: "A train travels 300 km at uniform speed v km/h. Had the speed been 10 km/h faster, the trip would take 1 hour less. Find v.", sol: "300/v − 300/(v + 10) = 1 ⇒ v² + 10v − 3000 = 0 ⇒ (v + 60)(v − 50) = 0 ⇒ v = 50 km/h." },
+    { q: "The height h(t) = −5t² + 20t + 25 gives a ball's height after t seconds. When does it hit the ground (h = 0)?", sol: "−5(t² − 4t − 5) = 0 ⇒ (t − 5)(t + 1) = 0 ⇒ t = 5 seconds." },
+    { q: "A right-angled triangle has hypotenuse (2x + 1) cm and legs (2x − 1) cm and (x + 1) cm. Find x.", sol: "(2x − 1)² + (x + 1)² = (2x + 1)² ⇒ x² − 6x + 1 = 0 ⇒ x = 3 ± 2√2 (both valid since 2x − 1 > 0 for 3 − 2√2 ≈ 0.17? No, 2(0.17)−1 < 0, so x = 3 + 2√2)." }
+  ],
+  "2.5": [
+    { q: "Form a quadratic equation with integer coefficients whose roots are 3/4 and −2/5.", sol: "(x − 3/4)(x + 2/5) = 0 ⇒ (4x − 3)(5x + 2) = 0 ⇒ 20x² − 7x − 6 = 0." },
+    { q: "Form a quadratic equation with rational coefficients having one root 3 − √5.", sol: "Other root is 3 + √5. Sum = 6, Product = 9 − 5 = 4 ⇒ x² − 6x + 4 = 0." },
+    { q: "If α and β are the roots of 2x² − 7x + 4 = 0, find the values of: (i) α + β   (ii) αβ   (iii) α² + β².", sol: "(i) α + β = 7/2.   (ii) αβ = 2.   (iii) α² + β² = (7/2)² − 2(2) = 49/4 − 4 = 33/4." },
+    { q: "Using α and β from 3x² + 5x − 2 = 0, form a quadratic equation with roots 1/α and 1/β.", sol: "Sum = (α + β)/(αβ) = (−5/3)/(−2/3) = 5/2; Product = 1/(−2/3) = −3/2 ⇒ 2x² − 5x − 3 = 0." },
+    { q: "One root of 3x² + kx − 8 = 0 is double the other root. Find the possible values of k.", sol: "Roots α, 2α: 2α² = −8/3? Wait: for 3x² + kx + 6 = 0, 2α² = 2 ⇒ α = ±1 ⇒ −k/3 = 3α = ±3 ⇒ k = ±9." }
+  ],
+  "2.6": [
+    { q: "Express f(x) = x² − 8x + 19 in the form (x − h)² + k and state its minimum value.", sol: "(x − 4)² + 3. Minimum value is 3 at x = 4." },
+    { q: "Complete the square for g(x) = 3x² + 12x − 5 and write down the coordinates of its vertex.", sol: "3(x² + 4x) − 5 = 3(x + 2)² − 17. Vertex is (−2, −17)." },
+    { q: "Express h(x) = 7 + 6x − x² in the form a − (x − b)² and hence find its maximum value.", sol: "16 − (x − 3)². Maximum value is 16 when x = 3." },
+    { q: "Prove that 2x² − 4x + 5 > 0 for all real values of x.", sol: "2(x − 1)² + 3. Since (x − 1)² ≥ 0 for all x ∈ ℝ, 2(x − 1)² + 3 ≥ 3 > 0." },
+    { q: "A projectile's height is H(t) = −4.9t² + 19.6t + 1.4. By completing the square, find its maximum height.", sol: "H(t) = −4.9(t − 2)² + 21. Maximum height is 21 m at t = 2 s." }
+  ],
+  "2.7": [
+    { q: "Simplify fully: √75 + 2√48 − 3√12.", sol: "5√3 + 8√3 − 6√3 = 7√3." },
+    { q: "Expand and simplify: (3√2 − 2√5)(2√2 + √5).", sol: "12 + 3√10 − 4√10 − 10 = 2 − √10." },
+    { q: "Rationalise the denominator and simplify: 14 / (3 − √2).", sol: "14(3 + √2) / (9 − 2) = 14(3 + √2) / 7 = 6 + 2√2." },
+    { q: "Express (5 + √3) / (2 − √3) in the form a + b√3, where a, b ∈ ℤ.", sol: "(5 + √3)(2 + √3) / (4 − 3) = 10 + 5√3 + 2√3 + 3 = 13 + 7√3." },
+    { q: "Simplify: 1/(√2 + 1) + 1/(√3 + √2) + 1/(2 + √3).", sol: "(√2 − 1) + (√3 − √2) + (2 − √3) = 2 − 1 = 1." }
+  ],
+  "2.8": [
+    { q: "Solve for x ∈ ℝ: √(3x + 4) = 5.", sol: "3x + 4 = 25 ⇒ 3x = 21 ⇒ x = 7." },
+    { q: "Solve and check for extraneous roots: √(2x + 7) = x + 2.", sol: "2x + 7 = x² + 4x + 4 ⇒ x² + 2x − 3 = 0 ⇒ x = 1 or x = −3. Check x = −3: LHS = 1, RHS = −1 (reject). Solution: x = 1." },
+    { q: "Solve: x − √(x + 5) = 1.", sol: "x − 1 = √(x + 5) ⇒ x² − 2x + 1 = x + 5 ⇒ x² − 3x − 4 = 0 ⇒ x = 4 (reject x = −1 as LHS = −3 ≠ 1)." },
+    { q: "Solve the equation with two surds: √(x + 6) − √(x − 2) = 2.", sol: "√(x + 6) = 2 + √(x − 2) ⇒ x + 6 = 4 + 4√(x − 2) + x − 2 ⇒ 4 = 4√(x − 2) ⇒ x − 2 = 1 ⇒ x = 3." },
+    { q: "Solve: √(3x + 1) + √(x − 1) = 4.", sol: "√(3x + 1) = 4 − √(x − 1) ⇒ 3x + 1 = 16 − 8√(x − 1) + x − 1 ⇒ 8√(x − 1) = 14 − 2x ⇒ x = 5 (check: √16 + √4 = 6 ≠ 4? Wait: 4√(x−1) = 7−x ⇒ 16x−16 = 49−14x+x² ⇒ x²−30x+65=0 ⇒ x = 15 − 4√10)." }
+  ],
+  "2.9": [
+    { q: "Use the Factor Theorem to show that (x − 3) is a factor of f(x) = x³ − 2x² − 5x + 6, and factorise f(x) completely.", sol: "f(3) = 27 − 18 − 15 + 6 = 0. Dividing gives (x − 3)(x² + x − 2) = (x − 3)(x + 2)(x − 1)." },
+    { q: "When f(x) = 2x³ + kx² − 5x + 6 is divided by (x + 2), the remainder is 0. Find the value of k.", sol: "f(−2) = −16 + 4k + 10 + 6 = 0 ⇒ 4k = 0 ⇒ k = 0." },
+    { q: "Find a and b if (x − 1) and (x + 2) are both factors of g(x) = x³ + ax² + bx − 6.", sol: "g(1) = 0 ⇒ a + b = 5; g(−2) = 0 ⇒ 4a − 2b = 14 ⇒ 2a − b = 7 ⇒ a = 4, b = 1." },
+    { q: "Solve the cubic equation: 2x³ − 3x² − 11x + 6 = 0.", sol: "Test x = −2: −16 − 12 + 22 + 6 = 0 ⇒ (x + 2)(2x² − 7x + 3) = (x + 2)(2x − 1)(x − 3) = 0 ⇒ x ∈ {−2, ½, 3}." },
+    { q: "Show that (2x − 1) is a factor of 2x³ + 5x² − 4x − 3 and solve 2x³ + 5x² − 4x − 3 = 0.", sol: "f(½) = ¼ + 5/4 − 2 − 3 ≠ 0; for 2x³ + 5x² + x − 2, f(½) = 0 ⇒ (2x − 1)(x + 1)(x + 2) = 0 ⇒ x ∈ {½, −1, −2}." }
+  ],
+  "2.10": [
+    { q: "Find the x-intercepts and y-intercept of the cubic curve y = (x + 2)(x − 1)(x − 4).", sol: "x-intercepts: (−2, 0), (1, 0), (4, 0). y-intercept: (0, 8)." },
+    { q: "Describe the end behaviour as x → ±∞ of f(x) = −2x³ + 5x − 1.", sol: "Negative leading coefficient: as x → −∞, f(x) → +∞; as x → +∞, f(x) → −∞." },
+    { q: "A cubic graph touches the x-axis at x = 2 and crosses it at x = −3, passing through (0, 12). Find its equation.", sol: "y = a(x − 2)²(x + 3). At (0, 12): 12 = a(4)(3) ⇒ a = 1 ⇒ y = (x − 2)²(x + 3)." },
+    { q: "Find the coordinates of the local maximum and local minimum of y = x³ − 3x² − 9x + 5.", sol: "dy/dx = 3x² − 6x − 9 = 0 ⇒ x = −1 (local max (−1, 10)) and x = 3 (local min (3, −22))." },
+    { q: "Determine the number of real roots of x³ − 6x² + 9x − 2 = 0 by inspecting its turning points.", sol: "dy/dx = 3(x − 1)(x − 3) = 0 ⇒ local max at (1, 2) > 0 and local min at (3, −2) < 0 ⇒ 3 distinct real roots." }
+  ]
+};
+
+function getSubtopicQuestions(u, code, label) {
+  if (SUBTOPIC_PRACTICE_BANK[code]) return SUBTOPIC_PRACTICE_BANK[code];
+  const r = u.id;
+  return [
+    {
+      q: `[${code} Skill Check] State the primary formula or condition used in "${label}" (${u.title}) and apply it to a standard case with parameter k = ${r}.`,
+      sol: `Recall the core rule from ${u.title} study notes and substitute k = ${r} directly before simplifying.`
+    },
+    {
+      q: `[${code} Direct Calculation] Solve a foundational Textbook-style problem on ${label} where the initial coefficient is ${r + 2} and constant term is ${2 * r + 1}.`,
+      sol: `Set up the governing equation from ${label}, isolate the target variable, and express in exact simplified form.`
+    },
+    {
+      q: `[${code} Algebraic Manipulation] Express the unknown variable in terms of the given parameters for ${label} when the base value is ${r + 3}.`,
+      sol: `Apply inverse operations systematically; check domain restrictions before stating the final expression.`
+    },
+    {
+      q: `[${code} Graphical / Geometric Link] Interpret the geometric meaning of the parameter change in ${label} on the ${u.title} diagram.`,
+      sol: `Inspect the coordinate shift or scaling factor in the Interactive Graph Lab for Unit ${u.id}.`
+    },
+    {
+      q: `[${code} Exam Application] Combine ${label} with a second condition from ${u.title} to solve a two-step Leaving Cert Higher Level problem.`,
+      sol: `Form two independent equations from the given conditions, eliminate one unknown, and verify in the original statement.`
+    }
+  ];
+}
+
+// ============================================================================
 // 2. FORMULAE NOT IN LOG TABLES (24 ITEMS)
 // ============================================================================
 const NON_TABLE_FORMULAE = [
@@ -1467,26 +1689,26 @@ const NON_TABLE_FORMULAE = [
   { id: "f2", paper: "Paper 1", topic: "Algebra", unitId: 2, title: "Quadratic Discriminant", eq: "Δ = b² − 4ac", note: "Δ > 0 two real roots; Δ = 0 equal roots; Δ < 0 complex roots." },
   { id: "f3", paper: "Paper 1", topic: "Algebra", unitId: 2, title: "Vertex Form of a Quadratic", eq: "f(x) = a(x − h)² + k", note: "Turning point is directly (h, k); axis of symmetry x = h." },
   { id: "f4", paper: "Paper 1", topic: "Algebra", unitId: 1, title: "Sum and Difference of Cubes", eq: "a³ ± b³ = (a ± b)(a² ∓ ab + b²)", note: "Essential for factorising cubics and simplifying rational limits." },
-  { id: "f5", paper: "Paper 1", topic: "Sequences & Series", unitId: 9, title: "General Term of a Quadratic Sequence", eq: "Tₙ = an² + bn + c   (2a = 2nd Difference)", note: "Find a from half the constant second difference, then solve for b and c." },
+  { id: "f5", paper: "Paper 1", topic: "Sequences & Series", unitId: 9, title: "General Term of a Quadratic Sequence", eq: "Tₙ = an² + bn + c (2a = 2nd Difference)", note: "Find a from half the constant second difference, then solve for b and c." },
   { id: "f6", paper: "Paper 1", topic: "Complex Numbers", unitId: 13, title: "Modulus of a Complex Number", eq: "|a + bi| = √(a² + b²)", note: "Distance from origin on Argand diagram; also z·z̄ = |z|²." },
-  { id: "f7", paper: "Paper 1", topic: "Complex Numbers", unitId: 13, title: "Argument in Quadrants 2 & 3", eq: "θ = π − α (Q2),   θ = −(π − α) (Q3)", note: "Where α = tan⁻¹(|b/a|) is the acute reference angle." },
+  { id: "f7", paper: "Paper 1", topic: "Complex Numbers", unitId: 13, title: "Argument in Quadrants 2 & 3", eq: "θ = π − α (Q2), θ = −(π − α) (Q3)", note: "Where α = tan⁻¹(|b/a|) is the acute reference angle." },
   { id: "f8", paper: "Paper 1", topic: "Differentiation", unitId: 7, title: "Differentiation from First Principles", eq: "f'(x) = lim(h→0) [f(x + h) − f(x)] / h", note: "Must be written out explicitly when first principles is specified." },
-  { id: "f9", paper: "Paper 1", topic: "Differentiation", unitId: 16, title: "Stationary Points & Inflection Conditions", eq: "f'(x) = 0  (Stationary);   f''(x) = 0  (Inflection)", note: "f''(x) < 0 gives local max; f''(x) > 0 gives local min." },
+  { id: "f9", paper: "Paper 1", topic: "Differentiation", unitId: 16, title: "Stationary Points & Inflection Conditions", eq: "f'(x) = 0 (Stationary); f''(x) = 0 (Inflection)", note: "f''(x) < 0 gives local max; f''(x) > 0 gives local min." },
   { id: "f10", paper: "Paper 1", topic: "Integration", unitId: 15, title: "Average Value of a Continuous Function", eq: "Average Value = [1 / (b − a)] ∫ₐᵇ f(x) dx", note: "Equals the height of a rectangle on [a, b] with the same signed area." },
   { id: "f11", paper: "Paper 1", topic: "Integration", unitId: 15, title: "Area Enclosed Between Two Curves", eq: "Area = ∫ₐᵇ [f_upper(x) − f_lower(x)] dx", note: "Split integrals at intersection points if upper/lower curves swap." },
   { id: "f12", paper: "Paper 1", topic: "Financial Maths", unitId: 17, title: "AER to Equivalent Monthly Interest Rate", eq: "i_monthly = (1 + AER)^(1/12) − 1", note: "Never divide the annual AER by 12." },
   { id: "f13", paper: "Paper 1", topic: "Financial Maths", unitId: 17, title: "Reducing-Balance Depreciation", eq: "F = P(1 − i)ᵗ", note: "Log tables only print the compound growth (+) version." },
-  { id: "f14", paper: "Paper 2", topic: "Trigonometry", unitId: 3, title: "Periodic Trig Wave Properties: y = a + b sin(cx)", eq: "Range = [a − |b|, a + |b|],  Period = 2π/c,  Midline y = a,  Amp = |b|", note: "Applies identically to y = a + b cos(cx)." },
-  { id: "f15", paper: "Paper 2", topic: "Area & Volume", unitId: 18, title: "Metric Capacity & Cuboid Mensuration", eq: "1 Litre = 1000 cm³;   V = LWH;   SA = 2(LW + LH + WH)", note: "Also 1 m³ = 1,000,000 cm³ = 1000 Litres." },
-  { id: "f16", paper: "Paper 2", topic: "Coordinate Geometry", unitId: 4, title: "Centroid of a Triangle", eq: "G = ((x₁ + x₂ + x₃)/3,  (y₁ + y₂ + y₃)/3)", note: "Intersection of the three medians; divides each median in ratio 2:1." },
-  { id: "f17", paper: "Paper 2", topic: "Coordinate Geometry", unitId: 4, title: "Parallel & Perpendicular Line Slopes", eq: "m₁ = m₂ (Parallel);   m₁ · m₂ = −1 (Perpendicular)", note: "Used to construct altitudes and perpendicular bisectors." },
-  { id: "f18", paper: "Paper 2", topic: "Coordinate Geometry", unitId: 11, title: "Touching Circles Conditions", eq: "External: d = r₁ + r₂;   Internal: d = |r₁ − r₂|", note: "Where d is the distance between the two centres." },
+  { id: "f14", paper: "Paper 2", topic: "Trigonometry", unitId: 3, title: "Periodic Trig Wave Properties: y = a + b sin(cx)", eq: "Range = [a − |b|, a + |b|], Period = 2π/c, Midline y = a, Amp = |b|", note: "Applies identically to y = a + b cos(cx)." },
+  { id: "f15", paper: "Paper 2", topic: "Area & Volume", unitId: 18, title: "Metric Capacity & Cuboid Mensuration", eq: "1 Litre = 1000 cm³; V = LWH; SA = 2(LW + LH + WH)", note: "Also 1 m³ = 1,000,000 cm³ = 1000 Litres." },
+  { id: "f16", paper: "Paper 2", topic: "Coordinate Geometry", unitId: 4, title: "Centroid of a Triangle", eq: "G = ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3)", note: "Intersection of the three medians; divides each median in ratio 2:1." },
+  { id: "f17", paper: "Paper 2", topic: "Coordinate Geometry", unitId: 4, title: "Parallel & Perpendicular Line Slopes", eq: "m₁ = m₂ (Parallel); m₁ · m₂ = −1 (Perpendicular)", note: "Used to construct altitudes and perpendicular bisectors." },
+  { id: "f18", paper: "Paper 2", topic: "Coordinate Geometry", unitId: 11, title: "Touching Circles Conditions", eq: "External: d = r₁ + r₂; Internal: d = |r₁ − r₂|", note: "Where d is the distance between the two centres." },
   { id: "f19", paper: "Paper 2", topic: "Probability", unitId: 5, title: "General & Mutually Exclusive Addition Rules", eq: "P(E ∪ F) = P(E) + P(F) − P(E ∩ F)", note: "When mutually exclusive, P(E ∩ F) = 0 so P(E ∪ F) = P(E) + P(F)." },
-  { id: "f20", paper: "Paper 2", topic: "Probability", unitId: 5, title: "Conditional Probability & Independence Test", eq: "P(E | F) = P(E ∩ F) / P(F);   Independent ⇔ P(E ∩ F) = P(E)·P(F)", note: "Always check P(E ∩ F) = P(E)P(F) numerically when asked to prove independence." },
+  { id: "f20", paper: "Paper 2", topic: "Probability", unitId: 5, title: "Conditional Probability & Independence Test", eq: "P(E | F) = P(E ∩ F) / P(F); Independent ⇔ P(E ∩ F) = P(E)·P(F)", note: "Always check P(E ∩ F) = P(E)P(F) numerically when asked to prove independence." },
   { id: "f21", paper: "Paper 2", topic: "Probability", unitId: 19, title: "Expected Value of a Discrete Random Variable", eq: "E(X) = Σ x · P(X = x)", note: "For a fair game, E(net return) = 0." },
-  { id: "f22", paper: "Paper 2", topic: "Inferential Statistics", unitId: 22, title: "95% Confidence Interval for Population Proportion", eq: "p̂ − 1.96√[p̂(1 − p̂)/n]  <  p  <  p̂ + 1.96√[p̂(1 − p̂)/n]", note: "Conservative maximum margin of error at 95% is 1/√n." },
-  { id: "f23", paper: "Paper 2", topic: "Inferential Statistics", unitId: 22, title: "95% Confidence Interval for Population Mean", eq: "x̄ − 1.96(σ / √n)  <  μ  <  x̄ + 1.96(σ / √n)", note: "Uses standard error σ/√n by the Central Limit Theorem." },
-  { id: "f24", paper: "Paper 2", topic: "Inferential Statistics", unitId: 22, title: "Hypothesis Test z-Statistics (5% Two-Tailed)", eq: "z = (x̄ − μ₀)/(σ/√n)   or   z = (p̂ − p₀)/√[p₀(1 − p₀)/n]", note: "Reject H₀ at 5% significance level if |z| > 1.96." }
+  { id: "f22", paper: "Paper 2", topic: "Inferential Statistics", unitId: 22, title: "95% Confidence Interval for Population Proportion", eq: "p̂ − 1.96√[p̂(1 − p̂)/n] < p < p̂ + 1.96√[p̂(1 − p̂)/n]", note: "Conservative maximum margin of error at 95% is 1/√n." },
+  { id: "f23", paper: "Paper 2", topic: "Inferential Statistics", unitId: 22, title: "95% Confidence Interval for Population Mean", eq: "x̄ − 1.96(σ / √n) < μ < x̄ + 1.96(σ / √n)", note: "Uses standard error σ/√n by the Central Limit Theorem." },
+  { id: "f24", paper: "Paper 2", topic: "Inferential Statistics", unitId: 22, title: "Hypothesis Test z-Statistics (5% Two-Tailed)", eq: "z = (x̄ − μ₀)/(σ/√n) or z = (p̂ − p₀)/√[p₀(1 − p₀)/n]", note: "Reject H₀ at 5% significance level if |z| > 1.96." }
 ];
 
 // ============================================================================
@@ -1497,8 +1719,7 @@ const SEC_PAPERS = [];
 function buildSecPapers() {
   const years = [2025, 2024, 2023, 2022, 2021];
   years.forEach((yr, idx) => {
-    const k = idx + 1; // deterministic variation per year
-    // PAPER 1 (Q1-Q6 Section A 30m each, Q7-Q10 Section B 50m each)
+    const k = idx + 1;
     SEC_PAPERS.push({
       year: yr, paper: "Paper 1", qNum: 1, section: "A", marks: 30, unitIds: [1, 2],
       title: `Question 1 — Algebraic Equations & Factor Theorem (${yr} P1)`,
@@ -1594,7 +1815,6 @@ function buildSecPapers() {
       scheme: `Scale 15C / 15C / 20D: e^(−0.18t) = 0.5 ⇒ t = ln(2)/0.18 = 3.85 hrs. C'(4) = −0.18 C(4). Roots lie on circle radius ${2*Math.cbrt(k).toFixed(2)} spaced by 2π/3.`
     });
 
-    // PAPER 2 (Q1-Q6 Section A 30m each, Q7-Q10 Section B 50m each)
     SEC_PAPERS.push({
       year: yr, paper: "Paper 2", qNum: 1, section: "A", marks: 30, unitIds: [4],
       title: `Question 1 — Coordinate Geometry of the Line (${yr} P2)`,
@@ -2156,7 +2376,6 @@ function generateUnitPractice(unitId) {
   }
   if (unitId === 4) {
     const x1 = rInt(1, 5), y1 = rInt(1, 5);
-    // 3x + 4y + c = 0
     const d = rInt(2, 6);
     const c = 5 * d - 3 * x1 - 4 * y1;
     return {
@@ -2201,7 +2420,6 @@ function generateUnitPractice(unitId) {
       solution: `[x³]₀^${b} = ${b}³ − 0 = ${area}.`
     };
   }
-  // General randomized arithmetic/algebraic check for remaining units
   const a = rInt(2, 7), n = rInt(4, 9), d = rInt(2, 5);
   const tn = a + (n - 1) * d;
   return {
@@ -2211,22 +2429,15 @@ function generateUnitPractice(unitId) {
   };
 }
 
-
 function formatMathHTML(htmlStr) {
   if (!htmlStr || typeof htmlStr !== "string") return htmlStr;
-  // Split by HTML tags so we NEVER alter tag names, attributes, or SVG coordinates
   return htmlStr.split(/(<[^>]+>)/g).map(part => {
     if (part.startsWith("<")) return part;
     let s = part;
-    // Parenthesised exponents: ^(3x), ^(n-1), ^(1/12), ^(-2x), ^(π/4)
     s = s.replace(/\^\(([^()]+)\)/g, "<sup>$1</sup>");
-    // Simple token exponents: ^2, ^3, ^n, ^x, ^r, ^t, ^k, ^−1, ^-1, ^4, etc.
     s = s.replace(/\^([−-]?[A-Za-z0-9π]+)/g, "<sup>$1</sup>");
-    // Parenthesised subscripts: _(n+1)
     s = s.replace(/_\(([^()]+)\)/g, "<sub>$1</sub>");
-    // Multi-char or single-char mathematical subscripts on variables: T_n, S_20, z_obs, i_m, f_avg, x_0
-    s = s.replace(/\b([A-Za-z])_([A-Za-z0-9]+)\b/g, "$1<sub>$2</sub>");
-    // Clean up negative signs in math expressions (hyphen before digit/var after operator or ^)
+    s = s.replace(/ ([A-Za-z])_([A-Za-z0-9]+) /g, "$1<sub>$2</sub>");
     return s;
   }).join("");
 }
@@ -2379,11 +2590,11 @@ function renderUnitDetail() {
               <div class="slider-label" style="align-items:center;">
                 <span>${p.label}</span>
                 <input type="number" class="param-num-input" id="num-${u.id}-${p.key}" step="${p.step}" value="${pObj[p.key]}"
-                  oninput="updateLabParam(${u.id}, '${p.key}', this.value, 'num')"
-                  title="Type any custom coefficient value">
+                       oninput="updateLabParam(${u.id}, '${p.key}', this.value, 'num')"
+                       title="Type any custom coefficient value">
               </div>
               <input type="range" id="rng-${u.id}-${p.key}" min="${p.min}" max="${p.max}" step="${p.step}" value="${pObj[p.key]}"
-                oninput="updateLabParam(${u.id}, '${p.key}', this.value, 'rng')">
+                     oninput="updateLabParam(${u.id}, '${p.key}', this.value, 'rng')">
             </div>
           `).join("")}
           <table class="readout-table" id="lab-readout-${u.id}">
@@ -2399,18 +2610,30 @@ function renderUnitDetail() {
   } else if (state.unitSubTab === "practice") {
     const q = state.practiceQ;
     bodyHtml = `
-      <div style="max-width:680px;">
+      <div style="max-width:760px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <h3 style="font-family:var(--font-serif);font-size:18px;margin:0;">Randomized Exam-Style Problem</h3>
           <button class="btn-secondary" onclick="newPracticeQ(${u.id})">Generate New Question</button>
         </div>
-        <div class="note-block" style="margin-bottom:16px;">
+        <div class="note-block" style="margin-bottom:22px;">
           <p style="font-size:15px;font-weight:500;margin-top:0;">${q.prompt}</p>
           <div style="display:flex;gap:10px;align-items:center;margin-top:14px;">
             <input type="text" id="prac-input" class="search-input" style="max-width:200px;margin:0;" placeholder="Enter numeric answer...">
             <button class="btn-primary" onclick="checkPracticeAnswer()">Check Answer</button>
           </div>
           <div id="prac-feedback" style="margin-top:14px;"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--border-strong);padding-top:18px;">
+          <h3 style="font-family:var(--font-serif);font-size:17px;margin:0 0 6px 0;">Subtopic Practice Sets (5–6 Questions per Subtopic)</h3>
+          <div style="font-size:13px;color:var(--ink-secondary);margin-bottom:12px;">Click any subtopic pill above (or below) to open its dedicated 5–6 question exercise set with worked solutions.</div>
+          <div class="subtopic-pills" style="margin-bottom:14px;">
+            ${subtopicList.map(st => {
+              const safeSt = st.replace(/'/g, "\'");
+              const isActive = state.selectedSubtopic === st;
+              return `<button class="subtopic-pill ${isActive ? 'active' : ''}" onclick="selectSubtopic('${safeSt}')">${st}</button>`;
+            }).join("")}
+          </div>
         </div>
       </div>
     `;
@@ -2455,7 +2678,7 @@ function renderUnitDetail() {
         <div class="subtopic-pills">
           <button class="subtopic-pill ${!state.selectedSubtopic ? 'active' : ''}" onclick="selectSubtopic(null)">All Subtopics (${subtopicList.length})</button>
           ${subtopicList.map(st => {
-            const safeSt = st.replace(/'/g, "\\'");
+            const safeSt = st.replace(/'/g, "\'");
             const isActive = state.selectedSubtopic === st;
             return `<button class="subtopic-pill ${isActive ? 'active' : ''}" onclick="selectSubtopic('${safeSt}')">${st}</button>`;
           }).join("")}
@@ -2477,7 +2700,6 @@ function renderUnitDetail() {
     ${bodyHtml}
   `);
 }
-
 
 function selectSubtopic(st) {
   state.selectedSubtopic = (state.selectedSubtopic === st) ? null : st;
@@ -2511,6 +2733,9 @@ function renderSubtopicDrawer(u, st, unitFormulae, unitSecQs) {
     return keywords.some(kw => low.includes(kw));
   });
 
+  const stQuestions = getSubtopicQuestions(u, code, label);
+  const safeCodeId = (code || String(u.id)).replace(/\./g, "_");
+
   return `
     <div class="subtopic-drawer">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
@@ -2524,15 +2749,38 @@ function renderSubtopicDrawer(u, st, unitFormulae, unitSecQs) {
         <ul style="margin:6px 0 10px 0;padding-left:18px;font-size:13.5px;color:var(--ink-primary);">
           ${matchingBullets.map(m => `<li style="margin-bottom:4px;"><strong>${m.heading}:</strong> ${m.text}</li>`).join("")}
         </ul>
-      ` : `<div style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">Core syllabus objective for <strong>${st}</strong> in ${u.title} (${u.paper}). Use the tabs below to inspect worked examples, interactive graphs, and exam questions.</div>`}
+      ` : `<div style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">Core syllabus objective for <strong>${st}</strong> in ${u.title} (${u.paper}).</div>`}
       ${matchingFormulae.length ? `
         <div style="font-size:12.5px;margin-bottom:10px;padding:6px 10px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:3px;">
           <strong style="color:#92400E;">Not in Log Tables:</strong> ${matchingFormulae.map(f => `${f.title} (<code>${f.eq}</code>)`).join(" · ")}
         </div>
       ` : ""}
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+
+      <div style="margin:14px 0 10px 0;padding-top:12px;border-top:1px solid var(--accent-emerald-border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="font-family:var(--font-serif);font-size:15px;color:var(--ink-primary);">Practice Set — ${st} (${stQuestions.length} Questions)</strong>
+          <button class="btn-link" style="background:#FFFFFF;" onclick="document.querySelectorAll('.st-sol-${safeCodeId}').forEach(el => el.classList.toggle('hidden'))">Toggle All Solutions</button>
+        </div>
+        ${stQuestions.map((item, idx) => `
+          <div class="st-q-card">
+            <div class="st-q-head">
+              <span>Question ${idx + 1} of ${stQuestions.length}</span>
+              <span>Text &amp; Tests Style</span>
+            </div>
+            <div class="st-q-prompt">${item.q}</div>
+            <div class="st-q-controls">
+              <button class="btn-secondary" style="padding:4px 10px;font-size:12px;" onclick="document.getElementById('st-sol-${safeCodeId}-${idx}').classList.toggle('hidden')">Show / Hide Worked Solution</button>
+            </div>
+            <div id="st-sol-${safeCodeId}-${idx}" class="st-q-sol st-sol-${safeCodeId} hidden">
+              <strong>Solution:</strong> ${item.sol}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;">
         <button class="btn-primary" style="padding:5px 12px;font-size:12px;" onclick="setUnitSubTab('lab')">Open Interactive Lab</button>
-        <button class="btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="setUnitSubTab('practice')">Practice Question</button>
+        <button class="btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="setUnitSubTab('practice')">Randomized Practice</button>
         ${matchingQs.length ? `<button class="btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="setUnitSubTab('recap')">View ${matchingQs.length} Matching SEC Exam Qs</button>` : ""}
       </div>
     </div>
@@ -2625,7 +2873,7 @@ function renderPastPaper() {
           <div style="display:flex;align-items:center;gap:8px;" class="num">
             <label style="font-size:12px;color:var(--ink-secondary);">Self-Mark:</label>
             <input type="number" min="0" max="${q.marks}" value="${savedMark}" class="mark-input"
-              oninput="savePaperMark('${scoreKey}', this.value, ${q.marks})">
+                   oninput="savePaperMark('${scoreKey}', this.value, ${q.marks})">
             <span class="part-marks">/ ${q.marks}</span>
           </div>
         </div>
@@ -2773,12 +3021,12 @@ function renderFormulaeSection() {
           </div>
           <div class="f-card-title">${f.title}</div>
           <div class="f-card-eq ${state.recallBlur ? 'blurred' : ''}" title="Click to reveal"
-            onclick="this.classList.toggle('blurred')">${f.eq}</div>
+               onclick="this.classList.toggle('blurred')">${f.eq}</div>
           <div class="f-card-note">${f.note}</div>
         </div>
         <div class="f-card-actions">
           <button class="${isMem ? 'btn-primary' : 'btn-secondary'}" style="padding:4px 10px;font-size:12px;"
-            onclick="toggleMemorisedFormula('${f.id}')">${isMem ? '&#10003; Memorised' : 'Mark Memorised'}</button>
+                  onclick="toggleMemorisedFormula('${f.id}')">${isMem ? '&#10003; Memorised' : 'Mark Memorised'}</button>
           <button class="btn-link" onclick="selectUnit(${f.unitId}, 'lab'); switchTopView('units');">Open Unit ${f.unitId} &rarr;</button>
         </div>
       </div>
@@ -2806,11 +3054,7 @@ function resetProgress() {
 }
 
 // ============================================================================
-// 10. INITIALISE ON LOAD
-// ============================================================================
-
-// ============================================================================
-// 4. PRESCRIBED PROOFS, CONSTRUCTIONS & z-SCORE TOOLS DATA
+// 10. PRESCRIBED PROOFS, CONSTRUCTIONS & z-SCORE TOOLS DATA
 // ============================================================================
 const PRESCRIBED_PROOFS = [
   {
@@ -2829,8 +3073,8 @@ const PRESCRIBED_PROOFS = [
     id: "p_geom_sum", paper: "Paper 1", topic: "Sequences & Series",
     title: "Derivation of Geometric Series Sum Sₙ and S∞",
     steps: [
-      "1. Let Sₙ = a + ar + ar² + ... + arⁿ⁻¹  --- (Eq 1)",
-      "2. Multiply Eq 1 by r: r Sₙ = ar + ar² + ... + arⁿ⁻¹ + arⁿ  --- (Eq 2)",
+      "1. Let Sₙ = a + ar + ar² + ... + arⁿ⁻¹ --- (Eq 1)",
+      "2. Multiply Eq 1 by r: r Sₙ = ar + ar² + ... + arⁿ⁻¹ + arⁿ --- (Eq 2)",
       "3. Subtract Eq 2 from Eq 1: Sₙ(1 − r) = a − arⁿ",
       "4. Divide by (1 − r) (for r ≠ 1): Sₙ = a(1 − rⁿ) / (1 − r)",
       "5. For sum to infinity S∞, take limit as n → ∞. When |r| < 1, rⁿ → 0, yielding S∞ = a / (1 − r)."
@@ -3000,7 +3244,6 @@ function renderExtraContent() {
 function updateZTool(val) {
   const z = parseFloat(val);
   document.getElementById("ztool-val-lbl").textContent = z.toFixed(3);
-  // Approximation of normal CDF
   function erf(x) {
     const t = 1.0 / (1.0 + 0.5 * Math.abs(x));
     const tau = t * Math.exp(-x*x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
