@@ -302,6 +302,42 @@
     font-size: 13px;
     color: var(--ink-secondary);
   }
+  .subtopic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .subtopic-pill {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-secondary);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.15s ease;
+  }
+  .subtopic-pill:hover {
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+    background: var(--accent-emerald-bg);
+  }
+  .subtopic-pill.active {
+    background: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .subtopic-drawer {
+    background: var(--accent-emerald-bg);
+    border: 1px solid var(--accent-emerald-border);
+    border-left: 3px solid var(--accent-emerald);
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
 
   /* Sub-tabs inside Unit */
   .sub-tabs {
@@ -1637,6 +1673,7 @@ const state = {
   topView: "units",
   paperFilter: "all",
   selectedUnitId: 1,
+  selectedSubtopic: null,
   unitSubTab: "notes",
   completedUnits: JSON.parse(localStorage.getItem("lchl_completed_units") || "[]"),
   practiceCorrect: Number(localStorage.getItem("lchl_practice_correct") || 0),
@@ -2193,7 +2230,7 @@ function renderSidebar() {
       <button class="unit-item ${active}" onclick="selectUnit(${u.id})">
         <div>
           <div class="unit-item-title num">${u.id}. ${u.title}</div>
-          <div class="unit-item-sub">${u.subtopics.split("·").slice(0, 2).join("·")}</div>
+          <div class="unit-item-sub">${u.subtopics.split("·").slice(0, 2).map(s => s.trim()).join(" · ")}</div>
         </div>
         <div style="display:flex;align-items:center;gap:5px;">
           ${done ? '<span class="badge-done" title="Completed">&#10003;</span>' : ''}
@@ -2204,8 +2241,9 @@ function renderSidebar() {
   }).join("");
 }
 
-function selectUnit(id, tab = "notes") {
+function selectUnit(id, tab = "notes", subtopic = null) {
   state.selectedUnitId = id;
+  state.selectedSubtopic = subtopic;
   state.unitSubTab = tab;
   const u = UNITS.find(x => x.id === id);
   if (!state.labParams[id]) {
@@ -2233,6 +2271,7 @@ function renderUnitDetail() {
   const isDone = state.completedUnits.includes(u.id);
   const unitFormulae = NON_TABLE_FORMULAE.filter(f => f.unitId === u.id);
   const unitSecQs = SEC_PAPERS.filter(q => q.unitIds.includes(u.id));
+  const subtopicList = u.subtopics.split("·").map(s => s.trim()).filter(Boolean);
 
   let bodyHtml = "";
 
@@ -2356,15 +2395,23 @@ function renderUnitDetail() {
 
   sheet.innerHTML = `
     <div class="unit-header">
-      <div>
+      <div style="flex:1;min-width:260px;">
         <div class="kicker">Unit ${u.id} of 22 · ${u.paper}</div>
         <h2 class="unit-title">${u.title}</h2>
-        <div class="subtopics-line">${u.subtopics}</div>
+        <div class="subtopic-pills">
+          <button class="subtopic-pill ${!state.selectedSubtopic ? 'active' : ''}" onclick="selectSubtopic(null)">All Subtopics (${subtopicList.length})</button>
+          ${subtopicList.map(st => {
+            const safeSt = st.replace(/'/g, "\'");
+            const isActive = state.selectedSubtopic === st;
+            return `<button class="subtopic-pill ${isActive ? 'active' : ''}" onclick="selectSubtopic('${safeSt}')">${st}</button>`;
+          }).join("")}
+        </div>
       </div>
       <button class="${isDone ? 'btn-primary' : 'btn-secondary'}" onclick="toggleUnitComplete(${u.id})">
         ${isDone ? '&#10003; Unit Completed' : 'Mark Unit Complete'}
       </button>
     </div>
+    ${renderSubtopicDrawer(u, state.selectedSubtopic, unitFormulae, unitSecQs)}
 
     <div class="sub-tabs">
       <button class="sub-tab ${state.unitSubTab === 'notes' ? 'active' : ''}" onclick="setUnitSubTab('notes')">1. Study Notes &amp; Example</button>
@@ -2374,6 +2421,67 @@ function renderUnitDetail() {
     </div>
 
     ${bodyHtml}
+  `;
+}
+
+
+function selectSubtopic(st) {
+  state.selectedSubtopic = (state.selectedSubtopic === st) ? null : st;
+  renderUnitDetail();
+}
+
+function renderSubtopicDrawer(u, st, unitFormulae, unitSecQs) {
+  if (!st) return "";
+  const codeMatch = st.match(/^(\d+\.\d+)\s+(.*)$/);
+  const code = codeMatch ? codeMatch[1] : "";
+  const label = codeMatch ? codeMatch[2] : st;
+  const keywords = label.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/).filter(w => w.length > 3 && !["with","from","into","that","this","lines","graphs"].includes(w));
+
+  const matchingBullets = [];
+  u.notes.forEach(n => {
+    n.bullets.forEach(b => {
+      const low = (n.heading + " " + b).toLowerCase();
+      if (keywords.some(kw => low.includes(kw))) {
+        matchingBullets.push({ heading: n.heading, text: b });
+      }
+    });
+  });
+
+  const matchingFormulae = unitFormulae.filter(f => {
+    const low = (f.title + " " + f.note).toLowerCase();
+    return keywords.some(kw => low.includes(kw));
+  });
+
+  const matchingQs = unitSecQs.filter(q => {
+    const low = (q.title + " " + q.parts.map(p => p.text).join(" ")).toLowerCase();
+    return keywords.some(kw => low.includes(kw));
+  });
+
+  return `
+    <div class="subtopic-drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
+        <div>
+          <span class="badge-paper" style="background:#FFFFFF;margin-right:6px;">Subtopic ${code || u.id}</span>
+          <strong style="font-family:var(--font-serif);font-size:16px;color:var(--accent-emerald);">${label}</strong>
+        </div>
+        <button class="btn-link" style="background:#FFFFFF;" onclick="selectSubtopic(null)">Close Subtopic Focus &times;</button>
+      </div>
+      ${matchingBullets.length ? `
+        <ul style="margin:6px 0 10px 0;padding-left:18px;font-size:13.5px;color:var(--ink-primary);">
+          ${matchingBullets.map(m => `<li style="margin-bottom:4px;"><strong>${m.heading}:</strong> ${m.text}</li>`).join("")}
+        </ul>
+      ` : `<div style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:10px;">Core syllabus objective for <strong>${st}</strong> in ${u.title} (${u.paper}). Use the tabs below to inspect worked examples, interactive graphs, and exam questions.</div>`}
+      ${matchingFormulae.length ? `
+        <div style="font-size:12.5px;margin-bottom:10px;padding:6px 10px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:3px;">
+          <strong style="color:#92400E;">Not in Log Tables:</strong> ${matchingFormulae.map(f => `${f.title} (<code>${f.eq}</code>)`).join(" · ")}
+        </div>
+      ` : ""}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button class="btn-primary" style="padding:5px 12px;font-size:12px;" onclick="setUnitSubTab('lab')">Open Interactive Lab</button>
+        <button class="btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="setUnitSubTab('practice')">Practice Question</button>
+        ${matchingQs.length ? `<button class="btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="setUnitSubTab('recap')">View ${matchingQs.length} Matching SEC Exam Qs</button>` : ""}
+      </div>
+    </div>
   `;
 }
 
