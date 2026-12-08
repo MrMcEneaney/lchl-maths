@@ -703,6 +703,7 @@
         <button class="nav-tab active" id="nav-units" onclick="switchTopView('units')">1. Curriculum Units &amp; Topic Recaps (22 Units)</button>
         <button class="nav-tab" id="nav-papers" onclick="switchTopView('papers')">2. Full SEC Past Papers Archive (2025–2021)</button>
         <button class="nav-tab" id="nav-formulae" onclick="switchTopView('formulae')">3. Formulae Not in Log Tables (24)</button>
+        <button class="nav-tab" id="nav-extra" onclick="switchTopView('extra')">4. Proofs, Constructions &amp; Tools</button>
       </div>
       <a class="btn-link" href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener">Official SEC Archive (examinations.ie) &#8599;</a>
     </nav>
@@ -782,6 +783,27 @@
 
     <div class="formula-cards-grid" id="formula-cards-grid"></div>
   </section>
+
+  <!-- VIEW 4: PROOFS, CONSTRUCTIONS & TOOLS -->
+  <section id="view-extra" class="sheet hidden">
+    <div class="unit-header">
+      <div>
+        <div class="kicker">High-Yield Exam Bank &amp; Interactive Tools</div>
+        <h2 class="unit-title">Prescribed Proofs, Constructions, z-Score Lookup &amp; Marking Strategies</h2>
+        <div class="subtopics-line">Comprehensive step-by-step proofs, geometric constructions, normal distribution lookup tables, and SEC partial credit scales.</div>
+      </div>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab active" id="ext-tab-proofs" onclick="switchExtraTab('proofs')">1. Prescribed Proofs Bank</button>
+      <button class="sub-tab" id="ext-tab-constructions" onclick="switchExtraTab('constructions')">2. Geometry Constructions</button>
+      <button class="sub-tab" id="ext-tab-ztool" onclick="switchExtraTab('ztool')">3. z-Score &amp; Normal Lookup</button>
+      <button class="sub-tab" id="ext-tab-strategy" onclick="switchExtraTab('strategy')">4. SEC Marking Scales &amp; Strategy</button>
+    </div>
+
+    <div id="ext-content-area"></div>
+  </section>
+  
 
 </main>
 
@@ -1635,9 +1657,49 @@ const state = {
 // ============================================================================
 function buildExactSvg(type, params) {
   const W = 540, H = 310;
-  const pad = { l: 44, r: 22, t: 22, b: 36 };
+  const pad = { l: 48, r: 24, t: 24, b: 36 };
   const pw = W - pad.l - pad.r;
   const ph = H - pad.t - pad.b;
+
+  function niceStep(range, targetTicks = 6) {
+    if (range <= 0 || !Number.isFinite(range)) return 1;
+    const rough = range / targetTicks;
+    const pow10 = Math.pow(10, Math.floor(Math.log10(rough)));
+    const norm = rough / pow10;
+    let nice = 1;
+    if (norm < 1.5) nice = 1;
+    else if (norm < 3.5) nice = 2;
+    else if (norm < 7.5) nice = 5;
+    else nice = 10;
+    return nice * pow10;
+  }
+
+  function autoRange(fn, xmin, xmax, minSpan = 6, includeZero = true) {
+    let lo = includeZero ? 0 : Infinity;
+    let hi = includeZero ? 0 : -Infinity;
+    const N = 120;
+    for (let i = 0; i <= N; i++) {
+      const x = xmin + (i / N) * (xmax - xmin);
+      const y = fn(x);
+      if (Number.isFinite(y)) {
+        if (y < lo) lo = y;
+        if (y > hi) hi = y;
+      }
+    }
+    if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = -5; hi = 5; }
+    if (hi - lo < minSpan) {
+      const mid = (hi + lo) / 2;
+      lo = mid - minSpan / 2;
+      hi = mid + minSpan / 2;
+    }
+    const margin = (hi - lo) * 0.14;
+    lo -= margin;
+    hi += margin;
+    const step = niceStep(hi - lo, 6);
+    const niceMin = Math.floor(lo / step) * step;
+    const niceMax = Math.ceil(hi / step) * step;
+    return { ymin: niceMin, ymax: niceMax, yStep: step };
+  }
 
   function makeMapper(xmin, xmax, ymin, ymax) {
     const sx = x => pad.l + ((x - xmin) / (xmax - xmin)) * pw;
@@ -1645,59 +1707,69 @@ function buildExactSvg(type, params) {
     return { sx, sy, xmin, xmax, ymin, ymax };
   }
 
-  function drawAxes(m, xStep = 1, yStep = 1) {
+  function drawAxes(m, xStep = 1, yStep = 1, xFormat = null) {
     let out = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>`;
-    // Grid lines
-    for (let x = Math.ceil(m.xmin / xStep) * xStep; x <= m.xmax; x += xStep) {
+    out += `<defs><clipPath id="plot-clip"><rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+    const xStart = Math.ceil(m.xmin / xStep) * xStep;
+    for (let x = xStart; x <= m.xmax + 1e-9; x += xStep) {
       const px = m.sx(x);
-      const isAxis = Math.abs(x) < 1e-6;
+      const isAxis = Math.abs(x) < xStep * 0.05;
       out += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${pad.t + ph}" stroke="${isAxis ? '#52525B' : '#F4F3EF'}" stroke-width="${isAxis ? 1.4 : 1}"/>`;
-      if (!isAxis && Math.abs(x % (xStep * 2)) < 1e-6 || xStep >= 1) {
-        out += `<text x="${px.toFixed(1)}" y="${H - 12}" font-size="10" fill="#71717A" text-anchor="middle" font-family="monospace">${Number(x.toFixed(1))}</text>`;
-      }
+      const lbl = xFormat ? xFormat(x) : (Math.abs(x) < 1e-9 ? "0" : Number(x.toFixed(2)));
+      out += `<text x="${px.toFixed(1)}" y="${H - 12}" font-size="10" fill="#71717A" text-anchor="middle" font-family="monospace">${lbl}</text>`;
     }
-    for (let y = Math.ceil(m.ymin / yStep) * yStep; y <= m.ymax; y += yStep) {
+    const yStart = Math.ceil(m.ymin / yStep) * yStep;
+    for (let y = yStart; y <= m.ymax + 1e-9; y += yStep) {
       const py = m.sy(y);
-      const isAxis = Math.abs(y) < 1e-6;
+      const isAxis = Math.abs(y) < yStep * 0.05;
       out += `<line x1="${pad.l}" y1="${py.toFixed(1)}" x2="${pad.l + pw}" y2="${py.toFixed(1)}" stroke="${isAxis ? '#52525B' : '#F4F3EF'}" stroke-width="${isAxis ? 1.4 : 1}"/>`;
-      if (!isAxis) {
-        out += `<text x="${pad.l - 7}" y="${(py + 3).toFixed(1)}" font-size="10" fill="#71717A" text-anchor="end" font-family="monospace">${Number(y.toFixed(1))}</text>`;
-      }
+      const lbl = Math.abs(y) < 1e-9 ? "0" : Number(y.toFixed(2));
+      out += `<text x="${pad.l - 7}" y="${(py + 3).toFixed(1)}" font-size="10" fill="#71717A" text-anchor="end" font-family="monospace">${lbl}</text>`;
     }
     return out;
   }
 
   function sampleCurve(m, fn, color = "#14532D", width = 2.2, dash = "") {
+    let segments = [];
     let pts = [];
-    const steps = 160;
+    const steps = 200;
+    const yPad = (m.ymax - m.ymin) * 0.35;
     for (let i = 0; i <= steps; i++) {
       const x = m.xmin + (i / steps) * (m.xmax - m.xmin);
       const y = fn(x);
-      if (Number.isFinite(y) && y >= m.ymin - 2 && y <= m.ymax + 2) {
-        const clampedY = Math.max(m.ymin, Math.min(m.ymax, y));
-        pts.push(`${m.sx(x).toFixed(1)},${m.sy(clampedY).toFixed(1)}`);
+      if (Number.isFinite(y) && y >= m.ymin - yPad && y <= m.ymax + yPad) {
+        pts.push(`${m.sx(x).toFixed(1)},${m.sy(y).toFixed(1)}`);
+      } else {
+        if (pts.length > 1) segments.push(pts.join(" "));
+        pts = [];
       }
     }
-    return `<polyline fill="none" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ""} points="${pts.join(" ")}"/>`;
+    if (pts.length > 1) segments.push(pts.join(" "));
+    return segments.map(s =>
+      `<polyline clip-path="url(#plot-clip)" fill="none" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ""} points="${s}"/>`
+    ).join("");
   }
 
   if (type === "quadratic") {
     const a = params.a ?? 1, h = params.h ?? 1, k = params.k ?? -4;
-    const m = makeMapper(-6, 6, -8, 8);
-    let svg = drawAxes(m, 1, 2);
-    svg += sampleCurve(m, x => a * (x - h) ** 2 + k, "#14532D", 2.4);
-    // Axis of symmetry
-    svg += `<line x1="${m.sx(h).toFixed(1)}" y1="${pad.t}" x2="${m.sx(h).toFixed(1)}" y2="${pad.t + ph}" stroke="#92400E" stroke-width="1.2" stroke-dasharray="4,4"/>`;
-    // Vertex
-    if (k >= -8 && k <= 8) {
-      svg += `<circle cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
-      svg += `<text x="${(m.sx(h) + 8).toFixed(1)}" y="${(m.sy(k) - 6).toFixed(1)}" font-size="11" font-weight="600" fill="#991B1B">Vertex (${h}, ${k})</text>`;
-    }
-    // Roots if real
+    const fn = x => a * (x - h) ** 2 + k;
+    const xHalf = Math.max(5, Math.abs(h) + 4);
+    const xmin = Math.floor(-xHalf), xmax = Math.ceil(xHalf);
+    const xStep = niceStep(xmax - xmin, 8);
+    const { ymin, ymax, yStep } = autoRange(fn, xmin, xmax, 8, true);
+    const m = makeMapper(xmin, xmax, ymin, ymax);
+    let svg = drawAxes(m, xStep, yStep);
+    svg += sampleCurve(m, fn, "#14532D", 2.4);
+    svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(h).toFixed(1)}" y1="${pad.t}" x2="${m.sx(h).toFixed(1)}" y2="${pad.t + ph}" stroke="#92400E" stroke-width="1.2" stroke-dasharray="4,4"/>`;
+    svg += `<circle cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
+    const labelY = a >= 0 ? Math.min(pad.t + ph - 8, m.sy(k) + 15) : Math.max(pad.t + 14, m.sy(k) - 8);
+    const labelX = h > (xmin + xmax) / 2 ? m.sx(h) - 8 : m.sx(h) + 8;
+    const anchor = h > (xmin + xmax) / 2 ? "end" : "start";
+    svg += `<text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#991B1B">Vertex (${h}, ${k})</text>`;
     if (a !== 0 && -k / a >= 0) {
       const d = Math.sqrt(-k / a);
       [h - d, h + d].forEach(r => {
-        if (r >= -6 && r <= 6) {
+        if (r >= xmin && r <= xmax) {
           svg += `<circle cx="${m.sx(r).toFixed(1)}" cy="${m.sy(0).toFixed(1)}" r="4" fill="#14532D"/>`;
         }
       });
@@ -1708,11 +1780,24 @@ function buildExactSvg(type, params) {
   if (type === "cubic_poly" || type === "tangent_deriv") {
     const a = params.a ?? 1, b = params.b ?? 0;
     const x0 = params.x0 ?? 1.25;
-    const m = makeMapper(-3.5, 3.5, -8, 8);
-    let svg = drawAxes(m, 1, 2);
     const fn = type === "cubic_poly" ? (x => x ** 3 - 3 * a * x + b) : (x => x ** 3 - 3 * x);
     const dfn = type === "cubic_poly" ? (x => 3 * x ** 2 - 3 * a) : (x => 3 * x ** 2 - 3);
+    const xExt = a > 0 ? Math.max(3.5, Math.ceil(Math.sqrt(a) * 2.1)) : 3.5;
+    const xmin = -xExt, xmax = xExt;
+    const xStep = niceStep(xmax - xmin, 7);
+    const { ymin, ymax, yStep } = autoRange(fn, xmin, xmax, 10, true);
+    const m = makeMapper(xmin, xmax, ymin, ymax);
+    let svg = drawAxes(m, xStep, yStep);
     svg += sampleCurve(m, fn, "#14532D", 2.4);
+    if (type === "cubic_poly" && a > 0) {
+      const tp = Math.sqrt(a);
+      [-tp, tp].forEach(xt => {
+        const yt = fn(xt);
+        svg += `<circle cx="${m.sx(xt).toFixed(1)}" cy="${m.sy(yt).toFixed(1)}" r="4" fill="#991B1B"/>`;
+        const dyOff = xt < 0 ? -7 : 14;
+        svg += `<text x="${m.sx(xt).toFixed(1)}" y="${(m.sy(yt) + dyOff).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#991B1B">(${xt.toFixed(2)}, ${yt.toFixed(1)})</text>`;
+      });
+    }
     if (type === "tangent_deriv") {
       svg += sampleCurve(m, dfn, "#92400E", 1.6, "5,4");
       const y0 = fn(x0), slope = dfn(x0);
@@ -1725,13 +1810,19 @@ function buildExactSvg(type, params) {
 
   if (type === "trig_wave" || type === "double_angle") {
     const a = params.a ?? 0, b = params.b ?? (params.k ?? 1), c = params.c ?? 1;
-    const m = makeMapper(0, 2 * Math.PI, -4.5, 4.5);
-    let svg = drawAxes(m, Math.PI / 2, 1);
+    const fn = type === "trig_wave" ? (x => a + b * Math.sin(c * x)) : (x => b * Math.sin(2 * x));
+    const { ymin, ymax, yStep } = autoRange(fn, 0, 2 * Math.PI, 4, true);
+    const m = makeMapper(0, 2 * Math.PI, ymin, ymax);
+    const piFmt = x => {
+      const k = Math.round(x / (Math.PI / 2));
+      return ["0", "π/2", "π", "3π/2", "2π"][k] ?? x.toFixed(1);
+    };
+    let svg = drawAxes(m, Math.PI / 2, yStep, piFmt);
     if (type === "trig_wave") {
       svg += `<line x1="${pad.l}" y1="${m.sy(a).toFixed(1)}" x2="${pad.l + pw}" y2="${m.sy(a).toFixed(1)}" stroke="#92400E" stroke-dasharray="4,4" stroke-width="1.2"/>`;
-      svg += sampleCurve(m, x => a + b * Math.sin(c * x), "#14532D", 2.4);
+      svg += sampleCurve(m, fn, "#14532D", 2.4);
     } else {
-      svg += sampleCurve(m, x => b * Math.sin(2 * x), "#14532D", 2.4);
+      svg += sampleCurve(m, fn, "#14532D", 2.4);
       svg += sampleCurve(m, x => b * Math.sin(x), "#71717A", 1.5, "4,4");
     }
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
@@ -1739,14 +1830,17 @@ function buildExactSvg(type, params) {
 
   if (type === "line_perp") {
     const slope = params.m ?? 0.75, c = params.c ?? -1, px = params.px ?? -2, py = params.py ?? 3;
-    const m = makeMapper(-6, 6, -5, 5);
-    let svg = drawAxes(m, 1, 1);
-    svg += sampleCurve(m, x => slope * x + c, "#14532D", 2.2);
-    // Foot of perpendicular onto mx - y + c = 0
     const denom = slope * slope + 1;
     const fx = (px + slope * (py - c)) / denom;
     const fy = slope * fx + c;
-    svg += `<line x1="${m.sx(px).toFixed(1)}" y1="${m.sy(py).toFixed(1)}" x2="${m.sx(fx).toFixed(1)}" y2="${m.sy(fy).toFixed(1)}" stroke="#991B1B" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+    const xBound = Math.max(6, Math.ceil(Math.max(Math.abs(px), Math.abs(fx)) + 2));
+    const yBound = Math.max(5, Math.ceil(Math.max(Math.abs(py), Math.abs(fy), Math.abs(c)) + 2));
+    const xStep = niceStep(xBound * 2, 8);
+    const yStep = niceStep(yBound * 2, 6);
+    const m = makeMapper(-xBound, xBound, -yBound, yBound);
+    let svg = drawAxes(m, xStep, yStep);
+    svg += sampleCurve(m, x => slope * x + c, "#14532D", 2.2);
+    svg += `<line clip-path="url(#plot-clip)" x1="${m.sx(px).toFixed(1)}" y1="${m.sy(py).toFixed(1)}" x2="${m.sx(fx).toFixed(1)}" y2="${m.sy(fy).toFixed(1)}" stroke="#991B1B" stroke-width="1.8" stroke-dasharray="4,3"/>`;
     svg += `<circle cx="${m.sx(px).toFixed(1)}" cy="${m.sy(py).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
     svg += `<circle cx="${m.sx(fx).toFixed(1)}" cy="${m.sy(fy).toFixed(1)}" r="3.5" fill="#18181B"/>`;
     svg += `<text x="${(m.sx(px)+8).toFixed(1)}" y="${(m.sy(py)-6).toFixed(1)}" font-size="11" fill="#991B1B">P(${px}, ${py})</text>`;
@@ -1755,12 +1849,13 @@ function buildExactSvg(type, params) {
 
   if (type === "circle_tangent") {
     const h = params.h ?? 1, k = params.k ?? 1, r = params.r ?? 3;
-    const m = makeMapper(-6, 6, -5, 5);
-    let svg = drawAxes(m, 1, 1);
+    const extent = Math.max(6, Math.ceil(Math.max(Math.abs(h), Math.abs(k)) + r + 1.5));
+    const step = niceStep(extent * 2, 8);
+    const m = makeMapper(-extent, extent, -extent, extent);
+    let svg = drawAxes(m, step, step);
     const rxPx = (r / (m.xmax - m.xmin)) * pw;
     const ryPx = (r / (m.ymax - m.ymin)) * ph;
-    svg += `<ellipse cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" rx="${rxPx.toFixed(1)}" ry="${ryPx.toFixed(1)}" fill="rgba(20,83,45,0.06)" stroke="#14532D" stroke-width="2.2"/>`;
-    // Tangent at top-right 45 deg point
+    svg += `<ellipse clip-path="url(#plot-clip)" cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" rx="${rxPx.toFixed(1)}" ry="${ryPx.toFixed(1)}" fill="rgba(20,83,45,0.06)" stroke="#14532D" stroke-width="2.2"/>`;
     const tx = h + r * Math.cos(Math.PI / 4), ty = k + r * Math.sin(Math.PI / 4);
     svg += `<line x1="${m.sx(h).toFixed(1)}" y1="${m.sy(k).toFixed(1)}" x2="${m.sx(tx).toFixed(1)}" y2="${m.sy(ty).toFixed(1)}" stroke="#71717A" stroke-width="1.2" stroke-dasharray="3,3"/>`;
     svg += sampleCurve(m, x => ty - (x - tx), "#991B1B", 1.8);
@@ -1771,15 +1866,15 @@ function buildExactSvg(type, params) {
 
   if (type === "argand") {
     const a = params.a ?? -2, b = params.b ?? 3;
-    const m = makeMapper(-5, 5, -5, 5);
-    let svg = drawAxes(m, 1, 1);
     const mod = Math.hypot(a, b);
-    const rxPx = (mod / 10) * pw, ryPx = (mod / 10) * ph;
+    const extent = Math.max(5, Math.ceil(mod + 1.2));
+    const step = niceStep(extent * 2, 8);
+    const m = makeMapper(-extent, extent, -extent, extent);
+    let svg = drawAxes(m, step, step);
+    const rxPx = (mod / (2 * extent)) * pw, ryPx = (mod / (2 * extent)) * ph;
     svg += `<ellipse cx="${m.sx(0).toFixed(1)}" cy="${m.sy(0).toFixed(1)}" rx="${rxPx.toFixed(1)}" ry="${ryPx.toFixed(1)}" fill="none" stroke="#D4D4D8" stroke-dasharray="4,4"/>`;
-    // Vector z
     svg += `<line x1="${m.sx(0).toFixed(1)}" y1="${m.sy(0).toFixed(1)}" x2="${m.sx(a).toFixed(1)}" y2="${m.sy(b).toFixed(1)}" stroke="#14532D" stroke-width="2.4"/>`;
     svg += `<circle cx="${m.sx(a).toFixed(1)}" cy="${m.sy(b).toFixed(1)}" r="5" fill="#14532D"/>`;
-    // Conjugate z-bar
     svg += `<line x1="${m.sx(0).toFixed(1)}" y1="${m.sy(0).toFixed(1)}" x2="${m.sx(a).toFixed(1)}" y2="${m.sy(-b).toFixed(1)}" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4,3"/>`;
     svg += `<circle cx="${m.sx(a).toFixed(1)}" cy="${m.sy(-b).toFixed(1)}" r="4" fill="#991B1B"/>`;
     svg += `<text x="${(m.sx(a)+8).toFixed(1)}" y="${(m.sy(b)-6).toFixed(1)}" font-size="11" font-weight="600" fill="#14532D">z = ${a} ${b>=0?'+':'−'} ${Math.abs(b)}i</text>`;
@@ -1827,7 +1922,6 @@ function buildExactSvg(type, params) {
       poly.push(`${m.sx(z2).toFixed(1)},${m.sy(0).toFixed(1)}`);
       svg += `<polygon points="${poly.join(" ")}" fill="rgba(20,83,45,0.18)"/>`;
     } else if (type === "hypothesis_z") {
-      // Shade tails |z| > 1.96
       [[-3.5, -1.96], [1.96, 3.5]].forEach(([a, b]) => {
         let poly = [`${m.sx(a).toFixed(1)},${m.sy(0).toFixed(1)}`];
         for (let i = 0; i <= 30; i++) {
@@ -1858,8 +1952,10 @@ function buildExactSvg(type, params) {
   if (type === "series_conv") {
     const a = params.a ?? 4, r = params.r ?? 0.5;
     const sInf = a / (1 - r);
-    const m = makeMapper(1, 10, 0, Math.max(10, sInf * 1.3));
-    let svg = drawAxes(m, 1, 2);
+    const ymax = Math.max(6, Math.ceil(sInf * 1.25));
+    const yStep = niceStep(ymax, 6);
+    const m = makeMapper(1, 10, 0, ymax);
+    let svg = drawAxes(m, 1, yStep);
     svg += `<line x1="${pad.l}" y1="${m.sy(sInf).toFixed(1)}" x2="${pad.l + pw}" y2="${m.sy(sInf).toFixed(1)}" stroke="#991B1B" stroke-dasharray="5,4" stroke-width="1.5"/>`;
     let sum = 0;
     for (let n = 1; n <= 10; n++) {
@@ -1883,8 +1979,10 @@ function buildExactSvg(type, params) {
 
   if (type === "amortisation") {
     const P = params.P ?? 250, rate = params.rate ?? 4;
-    const m = makeMapper(0, 25, 0, 420);
-    let svg = drawAxes(m, 5, 100);
+    const ymax = Math.ceil((P * 1.1) / 50) * 50;
+    const yStep = niceStep(ymax, 5);
+    const m = makeMapper(0, 25, 0, ymax);
+    let svg = drawAxes(m, 5, yStep);
     const i = Math.pow(1 + rate / 100, 1 / 12) - 1;
     const N = 300;
     const A = P * (i * Math.pow(1 + i, N)) / (Math.pow(1 + i, N) - 1);
@@ -1897,13 +1995,19 @@ function buildExactSvg(type, params) {
 
   if (type === "binomial") {
     const n = params.n ?? 8, p = params.p ?? 0.4;
-    const m = makeMapper(-0.5, n + 0.5, 0, 0.45);
-    let svg = drawAxes(m, 1, 0.1);
     function nCr(n, r) {
       let res = 1;
       for (let i = 1; i <= r; i++) res = res * (n - i + 1) / i;
       return res;
     }
+    let maxP = 0;
+    for (let r = 0; r <= n; r++) {
+      const prob = nCr(n, r) * Math.pow(p, r) * Math.pow(1 - p, n - r);
+      if (prob > maxP) maxP = prob;
+    }
+    const ymax = Math.max(0.25, Math.ceil(maxP * 1.2 * 10) / 10);
+    const m = makeMapper(-0.5, n + 0.5, 0, ymax);
+    let svg = drawAxes(m, n > 10 ? 2 : 1, niceStep(ymax, 5));
     for (let r = 0; r <= n; r++) {
       const prob = nCr(n, r) * Math.pow(p, r) * Math.pow(1 - p, n - r);
       const x0 = m.sx(r - 0.3), x1 = m.sx(r + 0.3), y0 = m.sy(0), y1 = m.sy(prob);
@@ -1914,18 +2018,22 @@ function buildExactSvg(type, params) {
 
   if (type === "transformations") {
     const h = params.h ?? 1.5, k = params.k ?? -2;
-    const m = makeMapper(-5, 5, -5, 5);
-    let svg = drawAxes(m, 1, 1);
+    const xBound = Math.max(5, Math.ceil(Math.abs(h) + 3.5));
+    const fn = x => (x - h) ** 2 + k;
+    const { ymin, ymax, yStep } = autoRange(x => Math.min(fn(x), x * x), -xBound, xBound, 8, true);
+    const m = makeMapper(-xBound, xBound, ymin, Math.max(ymax, 8));
+    let svg = drawAxes(m, niceStep(xBound * 2, 8), yStep);
     svg += sampleCurve(m, x => x * x, "#A1A1AA", 1.5, "4,4");
-    svg += sampleCurve(m, x => (x - h) ** 2 + k, "#14532D", 2.4);
+    svg += sampleCurve(m, fn, "#14532D", 2.4);
     svg += `<circle cx="${m.sx(h).toFixed(1)}" cy="${m.sy(k).toFixed(1)}" r="4.5" fill="#991B1B"/>`;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;">${svg}</svg>`;
   }
 
   if (type === "enlargement") {
     const k = params.k ?? 1.75;
-    const m = makeMapper(0, 10, 0, 8);
-    let svg = drawAxes(m, 1, 1);
+    const maxCoord = Math.max(6, Math.ceil(3 * k + 1));
+    const m = makeMapper(0, maxCoord, 0, maxCoord);
+    let svg = drawAxes(m, niceStep(maxCoord, 6), niceStep(maxCoord, 6));
     const pts1 = [[1,1],[3,1],[2,3]];
     const pts2 = pts1.map(([x,y]) => [x*k, y*k]);
     svg += `<polygon points="${pts1.map(([x,y])=>`${m.sx(x)},${m.sy(y)}`).join(" ")}" fill="rgba(24,24,27,0.08)" stroke="#18181B" stroke-width="1.6"/>`;
@@ -2052,12 +2160,13 @@ function updateMastheadStats() {
 
 function switchTopView(view) {
   state.topView = view;
-  ["units", "papers", "formulae"].forEach(v => {
+  ["units", "papers", "formulae", "extra"].forEach(v => {
     document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
     document.getElementById(`nav-${v}`).classList.toggle("active", v === view);
   });
   if (view === "papers") renderPastPaper();
   if (view === "formulae") renderFormulaeSection();
+  if (view === "extra") renderExtraContent();
 }
 
 function setPaperFilter(f) {
@@ -2529,6 +2638,217 @@ function resetProgress() {
 // ============================================================================
 // 10. INITIALISE ON LOAD
 // ============================================================================
+
+// ============================================================================
+// 4. PRESCRIBED PROOFS, CONSTRUCTIONS & z-SCORE TOOLS DATA
+// ============================================================================
+const PRESCRIBED_PROOFS = [
+  {
+    id: "p_irrational", paper: "Paper 1", topic: "Number / Proof by Contradiction",
+    title: "Proof by Contradiction that √2 is Irrational",
+    steps: [
+      "1. Assume to the contrary that √2 is rational. Then √2 = a/b where a, b ∈ ℤ, b ≠ 0, and a/b is in simplest form (gcd(a, b) = 1).",
+      "2. Square both sides: 2 = a² / b² ⇒ a² = 2b².",
+      "3. Since 2b² is even, a² is even, which implies that a must be even. Let a = 2k for some integer k.",
+      "4. Substitute a = 2k into a² = 2b²: (2k)² = 2b² ⇒ 4k² = 2b² ⇒ b² = 2k².",
+      "5. Since 2k² is even, b² is even, which implies that b must also be even.",
+      "6. Contradiction: both a and b are even, contradicting the assumption that gcd(a, b) = 1. Therefore, √2 cannot be rational and must be irrational."
+    ]
+  },
+  {
+    id: "p_geom_sum", paper: "Paper 1", topic: "Sequences & Series",
+    title: "Derivation of Geometric Series Sum Sₙ and S∞",
+    steps: [
+      "1. Let Sₙ = a + ar + ar² + ... + arⁿ⁻¹  --- (Eq 1)",
+      "2. Multiply Eq 1 by r: r Sₙ = ar + ar² + ... + arⁿ⁻¹ + arⁿ  --- (Eq 2)",
+      "3. Subtract Eq 2 from Eq 1: Sₙ(1 − r) = a − arⁿ",
+      "4. Divide by (1 − r) (for r ≠ 1): Sₙ = a(1 − rⁿ) / (1 − r)",
+      "5. For sum to infinity S∞, take limit as n → ∞. When |r| < 1, rⁿ → 0, yielding S∞ = a / (1 − r)."
+    ]
+  },
+  {
+    id: "p_amort", paper: "Paper 1", topic: "Financial Maths",
+    title: "Derivation of the Amortisation Formula",
+    steps: [
+      "1. Let P be present value (loan amount), A be fixed monthly repayment, and i be periodic interest rate.",
+      "2. Future value of loan compound growth is P(1 + i)ᵗ.",
+      "3. Future value of all repayments is an annuity: A + A(1+i) + A(1+i)² + ... + A(1+i)ᵗ⁻¹ = A[(1+i)ᵗ − 1] / i.",
+      "4. Equate loan future value to annuity future value: P(1 + i)ᵗ = A [(1+i)ᵗ − 1] / i.",
+      "5. Rearrange for repayment A: A = P [i(1 + i)ᵗ] / [(1 + i)ᵗ − 1]."
+    ]
+  },
+  {
+    id: "p_demoivre", paper: "Paper 1", topic: "Complex Numbers",
+    title: "Proof of De Moivre's Theorem by Mathematical Induction for n ∈ ℕ",
+    steps: [
+      "1. Statement P(n): [r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ).",
+      "2. Base Case n = 1: [r(cos θ + i sin θ)]¹ = r¹(cos(1·θ) + i sin(1·θ)), which is true.",
+      "3. Inductive Hypothesis: Assume true for n = k: [r(cos θ + i sin θ)]ᵏ = rᵏ(cos kθ + i sin kθ).",
+      "4. Inductive Step for n = k + 1: [r(cos θ + i sin θ)]ᵏ⁺¹ = [rᵏ(cos kθ + i sin kθ)] · [r(cos θ + i sin θ)].",
+      "5. Multiply moduli (rᵏ · r = rᵏ⁺¹) and add arguments using compound angle identities: cos(kθ + θ) + i sin(kθ + θ) = cos((k+1)θ) + i sin((k+1)θ).",
+      "6. By induction, P(n) holds for all n ∈ ℕ."
+    ]
+  },
+  {
+    id: "p_th11_12", paper: "Paper 2", topic: "Geometry (Theorem 12)",
+    title: "Formal Proof of Theorem 12 (Line Parallel to One Side of Triangle)",
+    steps: [
+      "1. Given: Triangle ABC where line DE is parallel to BC, intersecting AB at D and AC at E.",
+      "2. To Prove: |AD| / |DB| = |AE| / |EC|.",
+      "3. Construction: Join DC and BE. Draw perpendiculars from D to AC and E to AB.",
+      "4. Proof: Consider triangles ADE and BDE. Area(ADE) = ½ · |AD| · h₁; Area(BDE) = ½ · |DB| · h₁.",
+      "5. Ratio of areas: Area(ADE) / Area(BDE) = |AD| / |DB|.",
+      "6. Similarly, considering triangles ADE and CDE, Area(ADE) / Area(CDE) = |AE| / |EC|.",
+      "7. Since triangles BDE and CDE share base DE and lie between same parallel lines DE and BC, their areas are equal.",
+      "8. Therefore, |AD| / |DB| = |AE| / |EC| Q.E.D."
+    ]
+  },
+  {
+    id: "p_cosp", paper: "Paper 2", topic: "Trigonometry",
+    title: "Derivation of cos(A − B) from Unit Circle Distance Formula",
+    steps: [
+      "1. On the unit circle, consider points P₁(cos A, sin A) and P₂(cos B, sin B) corresponding to angles A and B.",
+      "2. The angle between P₁ and P₂ is (A − B).",
+      "3. Compute squared Euclidean distance between P₁ and P₂: |P₁P₂|² = (cos A − cos B)² + (sin A − sin B)².",
+      "4. Expand: |P₁P₂|² = cos²A − 2cos A cos B + cos²B + sin²A − 2sin A sin B + sin²B.",
+      "5. Using trig identity cos²θ + sin²θ = 1: |P₁P₂|² = 2 − 2(cos A cos B + sin A sin B).",
+      "6. Using cosine rule on origin triangle with side length 1: |P₁P₂|² = 1² + 1² − 2(1)(1)cos(A − B) = 2 − 2 cos(A − B).",
+      "7. Equating both expressions: 2 − 2 cos(A − B) = 2 − 2(cos A cos B + sin A sin B) ⇒ cos(A − B) = cos A cos B + sin A sin B."
+    ]
+  }
+];
+
+const GEOMETRY_CONSTRUCTIONS = [
+  { num: 16, title: "Circumcentre and Circumcircle of a Triangle", desc: "Construct perpendicular bisectors of any two sides of triangle ABC. Their intersection is the circumcentre O. With centre O and radius OA, draw the circumcircle passing through all three vertices." },
+  { num: 17, title: "Incentre and Incircle of a Triangle", desc: "Construct angle bisectors for any two interior angles of triangle ABC. Their intersection is the incentre I. Drop a perpendicular from I to any side to find radius r, then draw the incircle." },
+  { num: 18, title: "Centroid and Orthocentre of a Triangle", desc: "Centroid G: bisect sides to draw medians from vertices to midpoints (meet at 2:1 ratio). Orthocentre H: drop altitudes (perpendiculars from vertices to opposite sides) to find intersection H." },
+  { num: 19, title: "Division of a Line Segment into n Equal Parts or Ratio a:b", desc: "Draw a ray at an acute angle from endpoint A. Mark off (a + b) equal unit lengths along the ray using a compass. Connect the last mark to B, then draw parallel lines through intermediate division marks to divide AB in ratio a:b." },
+  { num: 20, title: "Construction of Surd Lengths (√2, √3, √5)", desc: "Construct a right-angled triangle with legs 1 and 1; hypotenuse is √2. Using √2 and 1 as legs of next triangle gives √3, and so on. Alternatively, use semicircle mean proportional method." }
+];
+
+const SEC_MARKING_GUIDES = [
+  { scale: "10A / 10B / 10C / 10D", name: "10-Mark Question Scales", desc: "10A (0, 10): All or nothing. 10B (0, 5, 10): Low partial credit at first meaningful step. 10C (0, 4, 7, 10): Low partial (substitute/differentiate), High partial (algebraic simplification before final answer). 10D (0, 3, 7, 9, 10): Low, Mid, High partial steps." },
+  { scale: "15C / 15D", name: "15-Mark Question Scales", desc: "15C (0, 7, 11, 15): Low partial for correct formula or initial substitution. High partial for fully completed numerical expression before arithmetic evaluation. 15D (0, 4, 8, 12, 15): Four distinct assessment tiers rewarding intermediate progress." },
+  { scale: "20D", name: "20-Mark Question Scales (Section B)", desc: "0, 5, 10, 15, 20: Rewards structural breakdown in long-form applications (e.g., setting up quadratic equations, finding turning points, or establishing integrals)." }
+];
+
+let extraTab = "proofs";
+function switchExtraTab(t) {
+  extraTab = t;
+  ["proofs", "constructions", "ztool", "strategy"].forEach(tab => {
+    document.getElementById(`ext-tab-${tab}`).classList.toggle("active", tab === t);
+  });
+  renderExtraContent();
+}
+
+function renderExtraContent() {
+  const area = document.getElementById("ext-content-area");
+  if (!area) return;
+
+  if (extraTab === "proofs") {
+    area.innerHTML = `
+      <div style="margin-bottom:16px;">
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 4px 0;">Prescribed Formal Proofs &amp; Derivations Bank</h3>
+        <div style="font-size:13px;color:var(--ink-secondary);">Memorise these step-by-step proofs examinable for 10–15 marks on Paper 1 and Paper 2.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr;gap:18px;">
+        ${PRESCRIBED_PROOFS.map(p => `
+          <div class="note-block">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="badge-paper">${p.paper} · ${p.topic}</span>
+            </div>
+            <h3 style="margin-bottom:10px;font-size:17px;">${p.title}</h3>
+            <ul style="padding-left:18px;font-size:14px;color:var(--ink-secondary);">
+              ${p.steps.map(s => `<li style="margin-bottom:6px;">${s}</li>`).join("")}
+            </ul>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (extraTab === "constructions") {
+    area.innerHTML = `
+      <div style="margin-bottom:16px;">
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 4px 0;">Syllabus Geometry Constructions (16–22)</h3>
+        <div style="font-size:13px;color:var(--ink-secondary);">Compass-and-straightedge geometric construction procedures required for Paper 2 construction questions.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        ${GEOMETRY_CONSTRUCTIONS.map(c => `
+          <div class="note-block">
+            <div style="font-size:11px;font-weight:700;color:var(--accent-emerald);text-transform:uppercase;margin-bottom:4px;">Construction ${c.num}</div>
+            <h3 style="font-size:16px;margin-bottom:8px;">${c.title}</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);margin:0;">${c.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (extraTab === "ztool") {
+    area.innerHTML = `
+      <div style="margin-bottom:16px;">
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 4px 0;">Interactive z-Score &amp; Normal Distribution Lookup Simulator</h3>
+        <div style="font-size:13px;color:var(--ink-secondary);">Simulates pages 36–37 of the SEC Formulae and Tables booklet. Compute tail probabilities and inverse cutoffs instantly.</div>
+      </div>
+      <div class="lab-grid">
+        <div class="controls-box">
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>z-Score Value</span>
+              <span class="num" id="ztool-val-lbl">1.645</span>
+            </div>
+            <input type="range" id="ztool-slider" min="-3" max="3" step="0.05" value="1.645" oninput="updateZTool(this.value)">
+          </div>
+          <table class="readout-table">
+            <tr><td>P(Z ≤ z) [Left Tail]</td><td id="zt-left">0.9500</td></tr>
+            <tr><td>P(Z > z) [Right Tail]</td><td id="zt-right">0.0500</td></tr>
+            <tr><td>P(−|z| < Z < |z|)</td><td id="zt-mid">0.9000</td></tr>
+          </table>
+        </div>
+        <div class="graph-frame" id="ztool-svg-container">
+          ${buildExactSvg("normal_curve", {z1: -1.645, z2: 1.645})}
+          <div class="graph-caption">Standard Normal Distribution N(0, 1) area shading</div>
+        </div>
+      </div>
+    `;
+  } else if (extraTab === "strategy") {
+    area.innerHTML = `
+      <div style="margin-bottom:16px;">
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 4px 0;">SEC Partial Credit Scales &amp; Examination Strategy</h3>
+        <div style="font-size:13px;color:var(--ink-secondary);">Understanding how State Examinations Commission examiners award Low, Mid, and High Partial marks.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr;gap:16px;">
+        ${SEC_MARKING_GUIDES.map(g => `
+          <div class="note-block">
+            <div style="font-size:12px;font-weight:700;color:var(--accent-amber);text-transform:uppercase;margin-bottom:4px;">${g.scale}</div>
+            <h3 style="font-size:16px;margin-bottom:6px;">${g.name}</h3>
+            <p style="font-size:14px;color:var(--ink-secondary);margin:0;">${g.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+}
+
+function updateZTool(val) {
+  const z = parseFloat(val);
+  document.getElementById("ztool-val-lbl").textContent = z.toFixed(3);
+  // Approximation of normal CDF
+  function erf(x) {
+    const t = 1.0 / (1.0 + 0.5 * Math.abs(x));
+    const tau = t * Math.exp(-x*x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? 1 - tau : tau - 1;
+  }
+  function normCdf(z) { return 0.5 * (1 + erf(z / Math.sqrt(2))); }
+  const left = normCdf(z);
+  const right = 1 - left;
+  const mid = normCdf(Math.abs(z)) - normCdf(-Math.abs(z));
+  document.getElementById("zt-left").textContent = left.toFixed(4);
+  document.getElementById("zt-right").textContent = right.toFixed(4);
+  document.getElementById("zt-mid").textContent = mid.toFixed(4);
+  document.getElementById("ztool-svg-container").innerHTML = `
+    ${buildExactSvg("normal_curve", {z1: -Math.abs(z), z2: Math.abs(z)})}
+    <div class="graph-caption">Standard Normal Distribution N(0, 1) area shading for z = ±${Math.abs(z).toFixed(2)}</div>
+  `;
+}
+
 updateMastheadStats();
 selectUnit(1, "notes");
 </script>
