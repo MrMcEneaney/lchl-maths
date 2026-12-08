@@ -2455,7 +2455,7 @@ function renderUnitDetail() {
         <div class="subtopic-pills">
           <button class="subtopic-pill ${!state.selectedSubtopic ? 'active' : ''}" onclick="selectSubtopic(null)">All Subtopics (${subtopicList.length})</button>
           ${subtopicList.map(st => {
-            const safeSt = st.replace(/'/g, "\'");
+            const safeSt = st.replace(/'/g, "\\'");
             const isActive = state.selectedSubtopic === st;
             return `<button class="subtopic-pill ${isActive ? 'active' : ''}" onclick="selectSubtopic('${safeSt}')">${st}</button>`;
           }).join("")}
